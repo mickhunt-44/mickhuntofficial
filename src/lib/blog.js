@@ -27,7 +27,7 @@ export function plain(md = '') {
 function clip(s, n = 155) {
   if (s.length <= n) return s;
   const cut = s.slice(0, n);
-  return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:\s]+$/, '') + '...';
+  return cut.slice(0, cut.lastIndexOf(' ')).replace(/[,;:.\s]+$/, '') + '...';
 }
 
 // Which framework pages each post should point to, by keyword.
@@ -48,13 +48,15 @@ export const POSTS = raw
     const text = plain(p.content);
     const words = text.split(' ').length;
     const cat = String(p.category || 'leadership').toLowerCase();
-    const hay = p.title + ' ' + text;
-    const frameworks = [...new Set(LINK_RULES.filter(([re]) => re.test(hay)).map(([, s]) => s))].slice(0, 2);
+    const head = p.title + ' ' + (p.excerpt || '');
+    let frameworks = [...new Set(LINK_RULES.filter(([re]) => re.test(head)).map(([, s]) => s))];
+    if (!frameworks.length) frameworks = [...new Set(LINK_RULES.filter(([re]) => re.test(text)).map(([, s]) => s))];
+    frameworks = frameworks.slice(0, 2);
     return {
       ...p,
       category: CATS[cat] || 'Leadership',
       catSlug: cat,
-      description: clip(plain(p.excerpt || '') || text),
+      description: clip((plain(p.excerpt || '') || text).replace(new RegExp('^' + p.title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '[\\s:.-]*', 'i'), '')),
       html: marked.parse(p.content),
       minutes: Math.max(1, Math.round(words / 230)),
       words,

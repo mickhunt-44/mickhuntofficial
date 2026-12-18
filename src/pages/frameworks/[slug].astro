@@ -10,7 +10,9 @@ export function getStaticPaths() {
 }
 const { f } = Astro.props;
 const keynote = KEYNOTES.find((k) => k.framework === f.slug);
-const posts = POSTS.filter((p) => p.frameworks.includes(f.slug)).slice(0, 3);
+const key = f.name.toLowerCase().replace(/[^a-z0-9 ]/g, '').split(' ').filter((w) => w.length > 3);
+const score = (p) => (p.frameworks[0] === f.slug ? 1 : 0) + (key.some((k) => p.title.toLowerCase().replace(/[^a-z0-9 ]/g, '').includes(k)) ? 2 : 0) + (/\bbed\b/i.test(p.title) && f.slug === 'the-bed-has-got-to-go' ? 3 : 0);
+const posts = POSTS.filter((p) => p.frameworks.includes(f.slug)).sort((a, b) => score(b) - score(a)).slice(0, 3);
 const others = FRAMEWORKS.filter((x) => x.slug !== f.slug).slice(0, 3);
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Frameworks', href: '/frameworks' }, { name: f.name, href: `/frameworks/${f.slug}` }];
 ---
