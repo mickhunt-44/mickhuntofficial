@@ -1,0 +1,54 @@
+---
+import Base from '../layouts/Base.astro';
+import { toolBySlug } from '../data/tools.js';
+import { bySlug } from '../data/frameworks.js';
+const { slug, title, description } = Astro.props;
+const t = toolBySlug[slug];
+const fw = bySlug[t.framework];
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Free tools', href: '/tools' }, { name: t.name, href: `/tools/${slug}` }];
+const app = { '@context': 'https://schema.org', '@type': 'WebApplication', name: t.name, description: t.short, url: `https://mickhuntofficial.com/tools/${slug}`, applicationCategory: 'BusinessApplication', operatingSystem: 'Any', offers: { '@type': 'Offer', price: '0', priceCurrency: 'USD' }, creator: { '@id': 'https://mickhuntofficial.com/#mick-hunt' } };
+---
+<Base title={title || t.name} description={description || t.short} crumbs={crumbs} jsonld={[app]}>
+  <section class="page-hero" style="padding:64px 0 48px">
+    <div class="wrap stack" style="max-width:860px">
+      <p class="eyebrow">Free {t.kind.toLowerCase()} · {t.time}</p>
+      <h1 style="font-size:clamp(42px,5.6vw,70px)">{t.name}</h1>
+      <p class="lede">{t.short}</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:56px">
+    <div class="narrow" style="max-width:900px">
+      <slot />
+      <div id="capture" hidden style="margin-top:40px">
+        <form class="form-box form" data-form="tool" data-done="Sent. Check your inbox, and watch for Mick's weekly note." style="display:grid">
+          <div class="full stack" style="gap:6px">
+            <p style="font-weight:800;font-size:20px;color:var(--bone)">Want a copy of your results?</p>
+            <p class="muted">We will email them to you, plus Mick's weekly leadership note. Unsubscribe anytime.</p>
+          </div>
+          <div class="field"><label for="cap-name">First name</label><input id="cap-name" name="first_name" autocomplete="given-name" /></div>
+          <div class="field"><label for="cap-email">Email</label><input id="cap-email" type="email" name="email" required autocomplete="email" /></div>
+          <input type="hidden" name="newsletter" value="yes" />
+          <input class="hp" tabindex="-1" autocomplete="off" name="website_url" aria-hidden="true" />
+          <div class="full"><button class="btn btn-gold" type="submit">Email me my results</button></div>
+          <p class="form-status" role="status"></p>
+        </form>
+      </div>
+      <div class="card" style="margin-top:40px">
+        <p class="eyebrow" style="font-size:12px">The framework behind this tool</p>
+        <a href={`/frameworks/${fw.slug}`} style="font-weight:800;font-size:22px">{fw.name}</a>
+        <p>{fw.short}</p>
+        <div class="btn-row"><a class="link-arrow" href="/tools">More free tools</a><a class="link-arrow" href="/programs/team-development">Use this with your team</a></div>
+      </div>
+    </div>
+  </section>
+</Base>
+<script>
+  // Tools call window.mhShowCapture(resultObject) when results are ready.
+  (window as any).mhShowCapture = (tool: string, result: Record<string, unknown>) => {
+    const box = document.getElementById('capture');
+    const form = box?.querySelector('form') as HTMLFormElement | null;
+    if (!box || !form) return;
+    form.dataset.extra = JSON.stringify({ tool, result });
+    box.hidden = false;
+  };
+</script>

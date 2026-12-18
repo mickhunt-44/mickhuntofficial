@@ -1,0 +1,50 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Field from '../../components/Field.astro';
+import CrmForm from '../../components/CrmForm.astro';
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Programs', href: '/programs' }, { name: 'Mick Factor Mentorship', href: '/programs/mentorship' }];
+const scores = [
+  { name: 'score_mindset', label: 'Mindset to dominate' },
+  { name: 'score_invest', label: 'Invest in yourself' },
+  { name: 'score_character', label: 'Character' },
+  { name: 'score_keep_going', label: 'Keep going' },
+];
+const ten = Array.from({ length: 10 }, (_, i) => String(i + 1));
+---
+<Base title="Mick Factor Mentorship" description="Mick Hunt personally mentors two leaders at a time. No fee. Application only. Built on The MICK Factor." crumbs={crumbs}>
+  <PageHero eyebrow="Two spots. No fee. Application only." title="The Mick Factor" gold="Mentorship." lede="Mick never had a leader to learn from until the right people opened the door. This is him opening it for two people at a time. It costs nothing. It will ask a lot." />
+  <section class="section">
+    <div class="wrap row" style="align-items:flex-start">
+      <div class="stack" style="position:sticky;top:110px">
+        <h2 style="font-size:clamp(32px,3.6vw,44px)">Built on <span class="gold">The MICK Factor.</span></h2>
+        <p class="lede">Mindset to dominate. Invest in yourself. Character. Keep going. You will score yourself on all four in the application. Be honest. The lowest score is where the work starts.</p>
+        <ul class="checks">
+          <li>Two mentees at a time, chosen by Mick</li>
+          <li>No fee. The price is commitment.</li>
+          <li>A short video introduction is part of the application</li>
+        </ul>
+        <a class="link-arrow" href="/frameworks/the-mick-factor">Read The MICK Factor</a>
+      </div>
+      <div class="form-box">
+        <h2 style="font-family:var(--body);text-transform:none;font-size:22px;font-weight:800;letter-spacing:0;margin-bottom:20px">Apply</h2>
+        <CrmForm form="mentorship" submit="Submit my application" doneTitle="Application received." doneText="Mick reviews every application. If you are selected, his team will reach out. Either way, keep going.">
+          <Field name="name" label="Full name" required full autocomplete="name" />
+          <Field name="email" label="Email" type="email" required autocomplete="email" />
+          <Field name="phone" label="Phone" type="tel" autocomplete="tel" />
+          <Field name="business_name" label="Business or employer" />
+          <Field name="website" label="Website" type="url" />
+          <Field name="what_you_do" label="What do you do?" type="textarea" full required />
+          <Field name="because" label="Finish this sentence: I do this BECAUSE..." type="textarea" full required />
+          <Field name="bottleneck" label="What is the biggest thing holding you back right now?" type="textarea" full required />
+          <Field name="expectations" label="What do you expect from a mentor?" type="textarea" full />
+          {scores.map((s) => <Field name={s.name} label={`${s.label}: score yourself 1 to 10`} type="select" required options={ten} />)}
+          <Field name="lowest_score_note" label="Why is your lowest score your lowest?" type="textarea" full />
+          <Field name="video_link" label="Link to a 2-minute video introducing yourself" type="url" full required hint="Unlisted YouTube, Loom or Google Drive link is fine." />
+          <Field name="commitment_ack" label="I understand this mentorship asks for real commitment and I am ready for it." type="checkbox" full />
+          <Field name="anything_else" label="Anything else Mick should know?" type="textarea" full />
+        </CrmForm>
+      </div>
+    </div>
+  </section>
+</Base>

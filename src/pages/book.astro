@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Field from '../components/Field.astro';
+import CrmForm from '../components/CrmForm.astro';
+import { LINKS } from '../lib/site.js';
+import { bookSchema } from '../lib/schema.js';
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Book', href: '/book' }];
+const inside = [
+  { t: 'For the leader nobody trained', d: 'Written for leaders who never had a mentor and are figuring it out alone. You are not behind. You just never had the blueprint.' },
+  { t: 'The Power of BECAUSE', d: 'The spine of the book. Replace "why" with BECAUSE and anchor every hard decision to something bigger than the moment.' },
+  { t: 'Real frameworks, real stories', d: 'The tools Mick built leading teams of 30 to more than 1,000 people, with the stories behind them.' },
+  { t: 'Foreword by Les Brown', d: 'The man who trained Mick, named The MICK Factor, and called him "The Chosen One."' },
+];
+---
+<Base title="How to Be a Good Leader When You've Never Had One" description="The USA TODAY bestseller by Mick Hunt (Wiley, 2025), with a foreword by Les Brown. The blueprint for modern leadership, for leaders who never had one." crumbs={crumbs} jsonld={[bookSchema()]} type="book">
+  <section class="section" style="padding-top:56px">
+    <div class="wrap row">
+      <div style="flex:0 1 380px;max-width:380px;margin:0 auto">
+        <img src="/img/book-cover.webp" alt="How to Be a Good Leader When You've Never Had One, by Mick Hunt, foreword by Les Brown" width="579" height="866" style="width:100%;height:auto;border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.5)" fetchpriority="high" />
+      </div>
+      <div class="stack" style="flex-grow:1.4">
+        <p class="eyebrow">USA TODAY bestseller · Wiley, 2025</p>
+        <h1 style="font-size:clamp(42px,5.4vw,70px)">How to Be a Good Leader <span class="gold">When You've Never Had One</span></h1>
+        <p class="lede">The blueprint for modern leadership. For every leader who got the title before anyone showed them the job.</p>
+        <div class="btn-row">
+          <a class="btn btn-gold btn-lg" href={LINKS.book} rel="noopener">Get the book</a>
+          <a class="btn btn-ghost btn-lg" href="#bulk">Bulk orders for your team</a>
+        </div>
+        <p class="small muted">Foreword by Les Brown.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-navy">
+    <div class="wrap stack-lg">
+      <div class="stack" style="max-width:760px">
+        <p class="eyebrow">Inside the book</p>
+        <h2>You are not behind. <span class="gold">You just never had the blueprint.</span></h2>
+      </div>
+      <div class="grid" style="--min:250px">{inside.map((i) => <div class="card"><h3>{i.t}</h3><p>{i.d}</p></div>)}</div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap row">
+      <figure>
+        <img class="rounded" src="/img/les-brown-book.webp" alt="Les Brown and Mick Hunt holding the book at Lead Loud" loading="lazy" style="width:100%;aspect-ratio:7/6;object-fit:cover" />
+        <figcaption>Les Brown and Mick at Lead Loud.</figcaption>
+      </figure>
+      <div class="stack" id="bulk" style="scroll-margin-top:100px">
+        <p class="eyebrow">Bulk orders and book-plus-keynote</p>
+        <h2 style="font-size:clamp(32px,3.6vw,44px)">Put the book in every leader's hands.</h2>
+        <p class="lede">Ordering for a team, a conference or a leadership program? Tell us how many. Pair it with a keynote or the Leadership Foundations program and every participant gets a copy.</p>
+        <CrmForm form="general" submit="Ask about bulk orders" extra={{ topic: 'Bulk book order' }} doneTitle="Thank you." doneText="Mick's team will follow up about your bulk order.">
+          <Field name="name" label="Name" required autocomplete="name" />
+          <Field name="email" label="Email" type="email" required autocomplete="email" />
+          <Field name="company" label="Organization" />
+          <Field name="quantity" label="How many copies?" type="number" />
+          <Field name="message" label="Anything else?" type="textarea" full />
+        </CrmForm>
+      </div>
+    </div>
+  </section>
+  <CtaBand title="Bring the book" gold="to the stage." text="Every keynote can include signed books for your audience." />
+</Base>

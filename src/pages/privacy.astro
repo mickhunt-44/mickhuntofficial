@@ -1,0 +1,27 @@
+---
+import Base from '../layouts/Base.astro';
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Privacy', href: '/privacy' }];
+---
+<Base title="Privacy Policy" description="How Mick Hunt Official LLC collects, uses and protects the information you share on mickhuntofficial.com." crumbs={crumbs}>
+  <section class="section" style="padding-top:48px">
+    <div class="narrow prose">
+      <h1 class="h2" style="color:var(--bone)">Privacy Policy</h1>
+      <p class="small muted">Last updated December 18, 2026</p>
+      <p>This policy explains how Mick Hunt Official LLC ("we", "us") handles information on mickhuntofficial.com.</p>
+      <h2>What we collect</h2>
+      <p>We collect what you choose to give us through forms on this site: your name, email, phone, organization, role and the details you write in, along with the page you were on and, if you arrived from a campaign link, the campaign details in that link. If you use one of our free tools and ask for a copy of your results, we store those results with your email.</p>
+      <p>We do not use advertising cookies. The site stores campaign details in your browser's local storage so we know how you found us if you later send a form. You can clear this at any time in your browser settings.</p>
+      <h2>How we use it</h2>
+      <ul><li>To respond to your inquiry, application or request</li><li>To send the weekly leadership note, if you asked for it</li><li>To understand which pages and campaigns bring people to the site</li></ul>
+      <p>We do not sell your information. We do not share it with anyone outside our team and the service providers that host this website and our database, who process it only on our behalf.</p>
+      <h2>Your choices</h2>
+      <p>Every email we send has an unsubscribe link, or you can <a href="/unsubscribe">unsubscribe here</a>. To see, correct or delete the information we hold about you, <a href="/contact">contact us</a> and we will take care of it.</p>
+      <h2>Security and retention</h2>
+      <p>Your information is stored in a secured database that only authorized members of our team can access. We keep it for as long as we have a working relationship with you, or until you ask us to delete it.</p>
+      <h2>Children</h2>
+      <p>This site is for adults. We do not knowingly collect information from anyone under 18.</p>
+      <h2>Changes</h2>
+      <p>If we change this policy we will update the date above.</p>
+    </div>
+  </section>
+</Base>

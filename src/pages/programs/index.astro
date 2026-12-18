@@ -1,0 +1,42 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { PROGRAMS } from '../../data/content.js';
+import { TRACKS } from '../../data/programs.js';
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Programs', href: '/programs' }];
+---
+<Base title="Leadership Development Programs" description="Company-exclusive leadership development from Mick Hunt, built on the E.Q.U.I.P. 360 assessment. Plus The Power Circle and the Mick Factor Mentorship." crumbs={crumbs}>
+  <PageHero eyebrow="Programs" title="Keynotes inspire a room." gold="Programs change a team." lede="Every program is built for one company at a time. Your people, your real situations, your standard. Never a mixed cohort." />
+  <section class="section">
+    <div class="wrap grid" style="--min:270px">
+      {PROGRAMS.map((p) => (
+        <a class="card" href={p.href || `/programs/${p.slug}`}>
+          <span class="tag">{p.kicker}</span>
+          <h2 class="h3">{p.name}</h2>
+          <p>{p.short}</p>
+          <span class="link-arrow push">Learn more</span>
+        </a>
+      ))}
+    </div>
+  </section>
+  <section class="section bg-navy">
+    <div class="wrap stack-lg">
+      <div class="stack" style="max-width:760px">
+        <p class="eyebrow">For your team</p>
+        <h2>Four tracks. <span class="gold">Built around your company.</span></h2>
+      </div>
+      <div class="grid" style="--min:270px">
+        {TRACKS.map((t) => (
+          <a class="card" href={`/programs/team-development#${t.slug}`}>
+            <span class="tag">{t.length}</span>
+            <h3>{t.name}</h3>
+            <p>{t.for}</p>
+          </a>
+        ))}
+      </div>
+      <div class="btn-row"><a class="btn btn-gold" href="/programs/team-development#start">Build your program</a></div>
+    </div>
+  </section>
+  <CtaBand title="Your team is watching" gold="how you lead." text="Start with a conversation about where your leaders are and where they need to be." primary={{ href: '/programs/team-development#start', label: 'Start the conversation' }} secondary={{ href: '/speaking', label: 'See keynotes' }} />
+</Base>

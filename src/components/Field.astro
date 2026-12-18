@@ -1,0 +1,26 @@
+---
+// One labeled form field. type: text, email, tel, url, date, number, select, textarea, checkbox
+const { name, label, type = 'text', required = false, options = [], full = false, placeholder = '', hint = '', value = '', autocomplete } = Astro.props;
+const id = 'f-' + name + '-' + Math.random().toString(36).slice(2, 6);
+---
+{type === 'checkbox' ? (
+  <label class={`check ${full ? 'full' : ''}`}>
+    <input type="checkbox" name={name} checked={!!value} />
+    <span>{label}</span>
+  </label>
+) : (
+  <div class={`field ${full ? 'full' : ''}`}>
+    <label for={id}>{label}{!required && <span class="opt"> (optional)</span>}</label>
+    {type === 'textarea' ? (
+      <textarea id={id} name={name} required={required} placeholder={placeholder}>{value}</textarea>
+    ) : type === 'select' ? (
+      <select id={id} name={name} required={required}>
+        <option value="">Choose one</option>
+        {options.map((o) => <option value={typeof o === 'string' ? o : o.value}>{typeof o === 'string' ? o : o.label}</option>)}
+      </select>
+    ) : (
+      <input id={id} name={name} type={type} required={required} placeholder={placeholder} value={value} autocomplete={autocomplete} />
+    )}
+    {hint && <span class="small muted">{hint}</span>}
+  </div>
+)}

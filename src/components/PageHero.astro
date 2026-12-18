@@ -1,0 +1,13 @@
+---
+const { eyebrow, title, gold = '', lede = '' } = Astro.props;
+---
+<section class="page-hero">
+  <div class="wrap">
+    <div class="stack">
+      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+      <h1>{title} {gold && <span class="gold">{gold}</span>}</h1>
+      {lede && <p class="lede">{lede}</p>}
+      <slot />
+    </div>
+  </div>
+</section>

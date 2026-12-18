@@ -1,0 +1,91 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { KEYNOTES } from '../data/content.js';
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Speaking', href: '/speaking' }, { name: 'Speaker kit', href: '/speaker-kit' }];
+
+const bios = [
+  {
+    id: 'short',
+    label: 'Short bio (50 words)',
+    text: "Mick Hunt is a keynote speaker, USA TODAY bestselling author of How to Be a Good Leader When You've Never Had One, and founder of The Intelligent Agent, an AI platform for property and casualty insurance. He hosts the Mick Unplugged podcast and helps leaders hold the human standard while AI changes the work.",
+  },
+  {
+    id: 'medium',
+    label: 'Medium bio (150 words)',
+    text: "Mick Hunt is the voice of modern leadership. He is a keynote speaker, the USA TODAY bestselling author of How to Be a Good Leader When You've Never Had One (Wiley, foreword by Les Brown), and the founder of The Intelligent Agent, an AI platform built for property and casualty insurance agencies.\n\nWith more than 25 years of experience leading teams of 30 to over 1,000 people, Mick teaches leaders how to raise the human standard while technology changes the work. His clients include Fortune 500 companies and government organizations, and his frameworks include The Human Standard, Lead Loud and The B.E.D. Has Got to Go.\n\nMick hosts Mick Unplugged, a Signal Award-winning podcast with more than one million monthly listens. He is a member of the Forbes Business Council and Forbes Coaches Council, a 2025 SC 500 honoree, and serves on the Robert Irvine Foundation council.",
+  },
+  {
+    id: 'intro',
+    label: 'Introduction script (read by the host, about 60 seconds)',
+    text: "Our next speaker never had a leader to learn from. At ten years old, sitting on the edge of his bed, he made his mother a promise that he would change her life. He kept it.\n\nSince then, he has led teams of more than a thousand people, written a USA TODAY bestselling book on leadership with a foreword by Les Brown, built an AI company, and learned from mentors like Daymond John, Robert Irvine and Chris Voss.\n\nToday he is going to show us why AI isn't coming for leadership. It's exposing it.\n\nPlease welcome Mick Hunt.",
+  },
+];
+
+const photos = [
+  { src: '/img/hero-mick-speaking.webp', alt: 'Mick Hunt speaking on stage', label: 'On stage, portrait' },
+  { src: '/img/les-brown-book.webp', alt: 'Mick Hunt and Les Brown with the book', label: 'With Les Brown and the book' },
+  { src: '/img/fireside-host.webp', alt: 'Mick Hunt hosting a fireside conversation', label: 'Fireside host' },
+  { src: '/img/book-cover.webp', alt: "How to Be a Good Leader When You've Never Had One book cover", label: 'Book cover' },
+];
+---
+<Base title="Speaker Kit" description="Mick Hunt speaker kit: bios, an introduction script, keynote descriptions and photos for event organizers." crumbs={crumbs}>
+  <PageHero eyebrow="For event organizers" title="Speaker" gold="kit." lede="Everything you need to promote and introduce Mick. Copy what you need. If you need something that is not here, just ask." />
+
+  <section class="section">
+    <div class="narrow stack-lg">
+      {bios.map((b) => (
+        <div class="card solid">
+          <div class="row" style="gap:12px;justify-content:space-between;align-items:center">
+            <h2 style="font-family:var(--body);text-transform:none;font-size:20px;font-weight:800;letter-spacing:0;flex:1 1 auto">{b.label}</h2>
+            <button class="btn btn-outline copy" type="button" data-copy={b.id} style="flex:0 0 auto;padding:10px 16px;font-size:14px">Copy</button>
+          </div>
+          <div id={`bio-${b.id}`} class="prose" style="font-size:17px">
+            {b.text.split('\n\n').map((p) => <p>{p}</p>)}
+          </div>
+        </div>
+      ))}
+
+      <div class="stack">
+        <h2 style="font-size:36px">Keynote descriptions</h2>
+        {KEYNOTES.map((k) => (
+          <div class="card">
+            <h3>{k.title}</h3>
+            <p><b style="color:var(--bone)">{k.hook}</b> {k.detail}</p>
+          </div>
+        ))}
+      </div>
+
+      <div class="stack">
+        <h2 style="font-size:36px">Photos</h2>
+        <p class="muted">Right-click or long-press to save. For print-resolution files, <a href="/contact?topic=media">ask Mick's team</a>.</p>
+        <div class="grid" style="--min:220px">
+          {photos.map((p) => (
+            <figure>
+              <a href={p.src} download><img class="rounded" src={p.src} alt={p.alt} loading="lazy" style="aspect-ratio:4/5;object-fit:cover;width:100%" /></a>
+              <figcaption>{p.label}</figcaption>
+            </figure>
+          ))}
+        </div>
+      </div>
+
+      <div class="card solid stack">
+        <h2 style="font-family:var(--body);text-transform:none;font-size:20px;font-weight:800;letter-spacing:0">Name and title</h2>
+        <p>Please use <b style="color:var(--bone)">Mick Hunt</b>, keynote speaker and USA TODAY bestselling author. Book title: <i>How to Be a Good Leader When You've Never Had One</i> (Wiley, 2025).</p>
+        <div class="btn-row"><a class="btn btn-gold" href="/speaking#book">Book Mick for your event</a></div>
+      </div>
+    </div>
+  </section>
+  <script>
+    document.querySelectorAll('[data-copy]').forEach((b) =>
+      b.addEventListener('click', async () => {
+        const el = document.getElementById('bio-' + b.dataset.copy);
+        try {
+          await navigator.clipboard.writeText(el.innerText);
+          b.textContent = 'Copied';
+          setTimeout(() => (b.textContent = 'Copy'), 1800);
+        } catch {}
+      })
+    );
+  </script>
+</Base>

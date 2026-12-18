@@ -1,0 +1,54 @@
+---
+import ToolShell from '../../components/ToolShell.astro';
+---
+<ToolShell slug="sales-comp-calculator" title="Sales Comp Plan Calculator" description="Free sales compensation calculator from Mick Hunt. See rep earnings at every attainment level, pay mix, commission rate and cost of sale.">
+  <form class="card solid form" id="sc" style="padding:36px;display:grid">
+    <div class="field"><label for="sc-base">Base salary ($)</label><input id="sc-base" name="base" type="number" min="0" step="any" value="60000" required /></div>
+    <div class="field"><label for="sc-var">Variable pay at 100% of quota ($)</label><input id="sc-var" name="variable" type="number" min="0" step="any" value="60000" required /></div>
+    <div class="field"><label for="sc-quota">Annual quota ($ revenue)</label><input id="sc-quota" name="quota" type="number" min="1" step="any" value="1000000" required /></div>
+    <div class="field"><label for="sc-acc">Accelerator above 100% (x)</label><input id="sc-acc" name="accel" type="number" min="1" max="4" step="0.1" value="1.5" required /></div>
+    <div class="field"><label for="sc-th">No variable below (% of quota)</label><input id="sc-th" name="threshold" type="number" min="0" max="100" step="5" value="50" /></div>
+    <div class="field"><label for="sc-cap">Cap on variable (x of target, 0 for none)</label><input id="sc-cap" name="cap" type="number" min="0" max="10" step="0.5" value="0" /></div>
+    <div class="full"><button class="btn btn-gold btn-lg" type="submit">Build my comp table</button></div>
+  </form>
+  <div id="sc-out" hidden aria-live="polite" style="margin-top:24px"></div>
+  <script>
+    const f = document.getElementById('sc') as HTMLFormElement;
+    const out = document.getElementById('sc-out')!;
+    const v = (n: string) => +(f.elements.namedItem(n) as HTMLInputElement).value;
+    const usd = (n: number) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const base = v('base'), variable = v('variable'), quota = v('quota'), accel = v('accel'), th = v('threshold') / 100, cap = v('cap');
+      const rate = variable / quota;
+      const pay = (a: number) => {
+        if (a < th) return 0;
+        let x = a <= 1 ? variable * a : variable + variable * (a - 1) * accel;
+        if (cap > 0) x = Math.min(x, variable * cap);
+        return x;
+      };
+      const levels = [0.5, 0.75, 1, 1.25, 1.5, 2];
+      const ote = base + variable;
+      const mix = Math.round((base / ote) * 100);
+      const rows = levels.map((a) => {
+        const vp = pay(a), total = base + vp, rev = quota * a;
+        return `<tr${a === 1 ? ' style="background:rgba(217,164,60,.08)"' : ''}><td>${Math.round(a * 100)}%</td><td>${usd(rev)}</td><td>${usd(vp)}</td><td><b>${usd(total)}</b></td><td>${((total / rev) * 100).toFixed(1)}%</td></tr>`;
+      }).join('');
+      const notes: string[] = [];
+      if (quota / ote < 4) notes.push('Quota is less than 4x on-target earnings. Many sales leaders aim higher; make sure the plan pays for itself.');
+      if (accel < 1.25) notes.push('A small accelerator gives top performers little reason to push past 100%. Your best reps notice.');
+      if (cap > 0) notes.push('Caps tell your best people when to stop selling. Use them carefully.');
+      out.hidden = false;
+      out.innerHTML = `<div class="card solid" style="padding:36px;border-color:#D9A43C">
+        <p class="eyebrow" style="font-size:12px">On-target earnings</p>
+        <p class="kicker-num">${usd(ote)}</p>
+        <p style="color:#FAFAF7;font-size:18px">Pay mix <b>${mix}/${100 - mix}</b> base to variable. Commission rate <b>${(rate * 100).toFixed(1)}%</b> of revenue up to quota, <b>${(rate * accel * 100).toFixed(1)}%</b> above it.</p>
+        <div style="overflow-x:auto"><table class="table" style="margin-top:8px;min-width:520px"><thead><tr><th>Attainment</th><th>Revenue</th><th>Variable</th><th>Total pay</th><th>Cost of sale</th></tr></thead><tbody>${rows}</tbody></table></div>
+        ${notes.length ? `<ul class="checks" style="margin-top:12px">${notes.map((n) => `<li>${n}</li>`).join('')}</ul>` : ''}
+        <p style="margin-top:8px">Comp plans do not motivate people. Clarity does. Make sure every rep can explain theirs in one sentence.</p>
+      </div>`;
+      out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      (window as any).mhShowCapture?.('sales-comp-calculator', { base, variable, quota, accel, ote, mix });
+    });
+  </script>
+</ToolShell>

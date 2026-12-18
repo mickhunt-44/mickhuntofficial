@@ -1,0 +1,170 @@
+---
+// Generic scenario quiz. mode: 'style' (options map to a style key), 'score' (options score 0-3 per dimension), 'likert' (1-5 agreement per letter).
+const { id, mode, data, tool } = Astro.props;
+---
+<div class="quiz" id={id} data-mode={mode} data-tool={tool}>
+  <script type="application/json" set:html={JSON.stringify(data)} />
+  <div class="quiz-start card solid" style="padding:36px">
+    <slot />
+    <div class="btn-row"><button class="btn btn-gold btn-lg q-begin" type="button">Begin</button></div>
+  </div>
+  <div class="quiz-run" hidden>
+    <div style="height:6px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden;margin-bottom:28px"><div class="q-bar" style="height:100%;width:0;background:var(--gold);transition:width .25s"></div></div>
+    <p class="eyebrow q-count" style="font-size:12px"></p>
+    <h2 class="q-text" style="font-family:var(--body);text-transform:none;font-weight:800;font-size:clamp(22px,2.6vw,28px);line-height:1.35;letter-spacing:0;margin:12px 0 24px"></h2>
+    <div class="q-opts stack" style="gap:12px" role="group"></div>
+    <div class="btn-row" style="margin-top:20px"><button class="btn btn-ghost q-back" type="button" style="padding:10px 18px;font-size:14px">Back</button></div>
+  </div>
+  <div class="quiz-result" hidden aria-live="polite"></div>
+</div>
+<style>
+  .q-opt{display:block;width:100%;text-align:left;font:inherit;font-size:17px;line-height:1.5;color:var(--bone);background:rgba(255,255,255,.03);border:1px solid rgba(250,250,247,.2);border-radius:8px;padding:18px 20px;cursor:pointer;transition:border-color .12s,background .12s}
+  .q-opt:hover,.q-opt:focus-visible{border-color:var(--gold);background:rgba(217,164,60,.08)}
+  .q-opt[aria-pressed=true]{border-color:var(--gold);background:rgba(217,164,60,.14)}
+  .likert{display:grid;grid-template-columns:repeat(5,1fr);gap:8px}
+  .likert .q-opt{text-align:center;padding:14px 6px;font-size:14px}
+  @media (max-width:560px){.likert{grid-template-columns:1fr}}
+  .bar-row{display:grid;grid-template-columns:180px 1fr 48px;gap:14px;align-items:center;font-size:15px}
+  .bar-track{height:12px;background:rgba(255,255,255,.08);border-radius:99px;overflow:hidden}
+  .bar-fill{height:100%;background:var(--gold);border-radius:99px}
+  @media (max-width:560px){.bar-row{grid-template-columns:1fr 44px}.bar-row .bar-track{grid-column:1/-1;order:3}}
+</style>
+<script>
+  type Opt = [string, string | number];
+  document.querySelectorAll<HTMLElement>('.quiz').forEach((root) => {
+    const data = JSON.parse(root.querySelector('script[type="application/json"]')!.textContent || '{}');
+    const mode = root.dataset.mode!;
+    const tool = root.dataset.tool!;
+    const start = root.querySelector<HTMLElement>('.quiz-start')!;
+    const run = root.querySelector<HTMLElement>('.quiz-run')!;
+    const result = root.querySelector<HTMLElement>('.quiz-result')!;
+    const bar = root.querySelector<HTMLElement>('.q-bar')!;
+    const count = root.querySelector<HTMLElement>('.q-count')!;
+    const text = root.querySelector<HTMLElement>('.q-text')!;
+    const opts = root.querySelector<HTMLElement>('.q-opts')!;
+    const back = root.querySelector<HTMLButtonElement>('.q-back')!;
+    const qs: any[] = data.questions;
+    const answers: any[] = new Array(qs.length);
+    let i = 0;
+    const LIKERT = ['Strongly disagree', 'Disagree', 'Not sure', 'Agree', 'Strongly agree'];
+    const shuffle = <T,>(a: T[]) => a.map((v) => [Math.random(), v] as [number, T]).sort((x, y) => x[0] - y[0]).map((x) => x[1]);
+    const order = qs.map((q) => (mode === 'likert' ? null : shuffle(q.o as Opt[])));
+
+    function render() {
+      bar.style.width = `${(i / qs.length) * 100}%`;
+      count.textContent = `${mode === 'likert' ? 'Statement' : 'Scenario'} ${i + 1} of ${qs.length}`;
+      opts.innerHTML = '';
+      opts.className = mode === 'likert' ? 'q-opts likert' : 'q-opts stack';
+      if (mode === 'likert') {
+        text.textContent = qs[i][1];
+        LIKERT.forEach((l, n) => addOpt(l, n + 1));
+      } else {
+        text.textContent = qs[i].q;
+        (order[i] as Opt[]).forEach(([label, val]) => addOpt(label, val));
+      }
+      back.hidden = i === 0;
+      (opts.querySelector('button') as HTMLButtonElement)?.focus({ preventScroll: true });
+    }
+    function addOpt(label: string, val: string | number) {
+      const b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'q-opt';
+      b.textContent = label;
+      b.setAttribute('aria-pressed', String(answers[i] === val));
+      b.addEventListener('click', () => {
+        answers[i] = val;
+        i++;
+        if (i >= qs.length) finish();
+        else render();
+      });
+      opts.appendChild(b);
+    }
+    function bars(rows: [string, number, number][]) {
+      return `<div class="stack" style="gap:14px">${rows
+        .map(([label, v, max]) => `<div class="bar-row"><span>${label}</span><div class="bar-track"><div class="bar-fill" style="width:${Math.round((v / max) * 100)}%"></div></div><b style="text-align:right">${Math.round((v / max) * 100)}%</b></div>`)
+        .join('')}</div>`;
+    }
+    function finish() {
+      run.hidden = true;
+      result.hidden = false;
+      let html = '';
+      let payload: Record<string, unknown> = {};
+      if (mode === 'style') {
+        const tally: Record<string, number> = {};
+        Object.keys(data.styles).forEach((k) => (tally[k] = 0));
+        answers.forEach((a) => tally[a]++);
+        const sorted = Object.entries(tally).sort((a, b) => b[1] - a[1]);
+        const top = sorted[0][0];
+        const second = sorted.find(([k]) => k !== 'owner' && k !== top);
+        const ownerPct = Math.round((tally.owner / qs.length) * 100);
+        html = `<div class="card solid" style="padding:36px;border-color:var(--gold)">
+          <p class="eyebrow" style="font-size:12px">Your pressure style</p>
+          <h2 style="font-size:clamp(36px,4.4vw,54px)">${data.styles[top].name}</h2>
+          <p style="font-size:18px;color:var(--bone)">${data.styles[top].text}</p>
+          <p class="kicker-num" style="margin-top:10px">${ownerPct}%</p>
+          <p>of your answers were Owner answers: decide with enough, say it plainly, own the outcome.</p>
+          ${second && top === 'owner' ? `<p><b style="color:var(--bone)">Watch for:</b> ${data.styles[second[0]].name}. ${data.styles[second[0]].text}</p>` : ''}
+        </div>
+        <div class="card" style="margin-top:20px"><p class="eyebrow" style="font-size:12px">Your full profile</p>${bars(sorted.map(([k, v]) => [data.styles[k].name, v, qs.length]))}</div>`;
+        payload = { style: data.styles[top].name, owner_pct: ownerPct, tally };
+      } else if (mode === 'score') {
+        const sums: Record<string, number> = {};
+        const max: Record<string, number> = {};
+        qs.forEach((q, n) => {
+          sums[q.d] = (sums[q.d] || 0) + Number(answers[n]);
+          max[q.d] = (max[q.d] || 0) + 3;
+        });
+        const rows = Object.keys(data.dims).map((d) => [d, sums[d] / max[d]] as [string, number]).sort((a, b) => a[1] - b[1]);
+        const total = Math.round((Object.values(sums).reduce((a, b) => a + b, 0) / Object.values(max).reduce((a, b) => a + b, 0)) * 100);
+        const gap = rows[0][0];
+        const strong = rows[rows.length - 1][0];
+        html = `<div class="card solid" style="padding:36px;border-color:var(--gold)">
+          <p class="eyebrow" style="font-size:12px">Your EI score</p>
+          <p class="kicker-num">${total}</p>
+          <p style="font-size:18px;color:var(--bone)">Your biggest gap is <b class="gold">${data.dims[gap].name}</b>. Your strongest area is <b>${data.dims[strong].name}</b>.</p>
+          <p><b style="color:var(--bone)">Close the gap:</b> ${data.dims[gap].tip}</p>
+        </div>
+        <div class="card" style="margin-top:20px"><p class="eyebrow" style="font-size:12px">By dimension</p>${bars(Object.keys(data.dims).map((d) => [data.dims[d].name, sums[d], max[d]]))}</div>`;
+        payload = { score: total, gap: data.dims[gap].name, strongest: data.dims[strong].name, dims: Object.fromEntries(Object.keys(data.dims).map((d) => [d, Math.round((sums[d] / max[d]) * 100)])) };
+      } else {
+        const sums: Record<string, number> = { B: 0, E: 0, D: 0 };
+        const cnt: Record<string, number> = { B: 0, E: 0, D: 0 };
+        qs.forEach((q, n) => {
+          sums[q[0]] += Number(answers[n]);
+          cnt[q[0]]++;
+        });
+        const pct = (k: string) => Math.round(((sums[k] - cnt[k]) / (cnt[k] * 4)) * 100);
+        const top = ['B', 'E', 'D'].sort((a, b) => pct(b) - pct(a))[0];
+        html = `<div class="card solid" style="padding:36px;border-color:var(--gold)">
+          <p class="eyebrow" style="font-size:12px">What is keeping you in the bed</p>
+          <h2 style="font-size:clamp(36px,4.4vw,54px)">${data.letters[top].name}</h2>
+          <p style="font-size:18px;color:var(--bone)">${data.letters[top].text}</p>
+          <p class="muted">Most people do not get rid of their B.E.D. They just remake it. Start with the letter above.</p>
+        </div>
+        <div class="card" style="margin-top:20px"><p class="eyebrow" style="font-size:12px">How much each letter is holding you back</p>${bars(['B', 'E', 'D'].map((k) => [data.letters[k].name, pct(k), 100]))}</div>`;
+        payload = { top: data.letters[top].name, beliefs: pct('B'), excuses: pct('E'), decisions: pct('D') };
+      }
+      result.innerHTML = html + `<div class="btn-row" style="margin-top:20px"><button class="btn btn-ghost q-again" type="button">Take it again</button></div>`;
+      result.querySelector('.q-again')!.addEventListener('click', () => {
+        answers.fill(undefined);
+        i = 0;
+        result.hidden = true;
+        run.hidden = false;
+        render();
+      });
+      result.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      (window as any).mhShowCapture?.(tool, payload);
+    }
+    root.querySelector('.q-begin')!.addEventListener('click', () => {
+      start.hidden = true;
+      run.hidden = false;
+      render();
+    });
+    back.addEventListener('click', () => {
+      if (i > 0) {
+        i--;
+        render();
+      }
+    });
+  });
+</script>

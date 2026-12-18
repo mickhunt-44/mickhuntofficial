@@ -1,0 +1,11 @@
+---
+import ToolShell from '../../components/ToolShell.astro';
+import QuizTool from '../../components/QuizTool.astro';
+import { PRESSURE } from '../../data/tools.js';
+---
+<ToolShell slug="pressure-test" title="Leadership Pressure Test" description="Free leadership pressure test from Mick Hunt. 10 high-stakes scenarios reveal your pressure style: Owner, Controller, Protector or Waiter.">
+  <QuizTool id="pt" mode="style" tool="pressure-test" data={PRESSURE}>
+    <h2 class="h3">How do you lead when it counts?</h2>
+    <p>Ten real scenarios. Every option costs something. Pick what you would actually do, not what you think you should do. You will see your pressure style and what to work on next.</p>
+  </QuizTool>
+</ToolShell>

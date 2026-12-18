@@ -1,0 +1,51 @@
+---
+import ToolShell from '../../components/ToolShell.astro';
+import { bySlug } from '../../data/frameworks.js';
+const parts = bySlug['the-dependability-standard'].parts;
+---
+<ToolShell slug="standard-calculator" title="Dependability Score: Free Leadership Scorecard" description="Score yourself on Mick Hunt's Dependability Standard: capacity, capability, clarity and consistency. Compare how you see yourself with how others experience you.">
+  <form class="card solid" id="dep" style="padding:36px;gap:28px">
+    <p class="lede" style="color:var(--bone)">Score yourself 1 to 10 on each. Then, if you are brave, score how the people who depend on you would rate you.</p>
+    {parts.map((p, i) => (
+      <fieldset style="border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:10px">
+        <legend style="font-weight:800;font-size:20px;color:var(--bone)">{p.name}</legend>
+        <p class="muted" style="color:var(--mist)">{p.text}</p>
+        <label class="small">You: <b class="gold" data-out={`s${i}`}>5</b>
+          <input type="range" min="1" max="10" value="5" name={`s${i}`} style="width:100%;accent-color:#D9A43C" />
+        </label>
+        <label class="small">Them: <b style="color:var(--carolina)" data-out={`o${i}`}>5</b>
+          <input type="range" min="1" max="10" value="5" name={`o${i}`} style="width:100%;accent-color:#4B9CD3" />
+        </label>
+      </fieldset>
+    ))}
+    <div class="btn-row"><button class="btn btn-gold btn-lg" type="submit">See my score</button></div>
+  </form>
+  <div id="dep-out" hidden aria-live="polite" style="margin-top:24px"></div>
+  <script define:vars={{ names: parts.map((p) => p.name) }}>
+    const f = document.getElementById('dep');
+    const out = document.getElementById('dep-out');
+    f.querySelectorAll('input[type=range]').forEach((r) => r.addEventListener('input', () => (f.querySelector(`[data-out="${r.name}"]`).textContent = r.value)));
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const s = names.map((_, i) => +f[`s${i}`].value);
+      const o = names.map((_, i) => +f[`o${i}`].value);
+      const total = s.reduce((a, b) => a + b, 0);
+      const others = o.reduce((a, b) => a + b, 0);
+      const gaps = names.map((n, i) => ({ n, gap: s[i] - o[i], low: Math.min(s[i], o[i]) }));
+      const focus = [...gaps].sort((a, b) => a.low - b.low || b.gap - a.gap)[0];
+      const blind = [...gaps].sort((a, b) => b.gap - a.gap)[0];
+      const band = (x) => (x >= 34 ? 'Built to win' : x >= 26 ? 'Dependable, with a gap' : x >= 18 ? 'Inconsistent' : 'Hard to depend on');
+      out.hidden = false;
+      out.innerHTML = `<div class="card solid" style="padding:36px;border-color:#D9A43C">
+        <p class="eyebrow" style="font-size:12px">Your Dependability Score</p>
+        <p class="kicker-num">${total}<span style="font-size:32px;color:#B8BECC"> / 40</span></p>
+        <h2 style="font-size:34px">${band(total)}</h2>
+        <p style="color:#FAFAF7;font-size:18px">How others would score you: <b style="color:#4B9CD3">${others} / 40</b>.</p>
+        <p><b style="color:#FAFAF7">Your 30-day focus:</b> ${focus.n}. It is your lowest score from either side.</p>
+        ${blind.gap > 1 ? `<p><b style="color:#FAFAF7">Possible blind spot:</b> you rate your ${blind.n.toLowerCase()} ${blind.gap} points higher than others would. Ask two people directly.</p>` : '<p>Your view and theirs line up closely. That self-awareness is an asset.</p>'}
+      </div>`;
+      out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.mhShowCapture && window.mhShowCapture('standard-calculator', { score: total, others, focus: focus.n, self: s, them: o });
+    });
+  </script>
+</ToolShell>

@@ -1,0 +1,33 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { QUESTIONS } from '../../data/content.js';
+import { faqSchema } from '../../lib/schema.js';
+export function getStaticPaths() {
+  return QUESTIONS.map((q) => ({ params: { slug: q.slug }, props: { q } }));
+}
+const { q } = Astro.props;
+const others = QUESTIONS.filter((x) => x.slug !== q.slug).slice(0, 5);
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Questions', href: '/q' }, { name: q.q, href: `/q/${q.slug}` }];
+const desc = q.a.length > 158 ? q.a.slice(0, q.a.lastIndexOf(' ', 152)) + '...' : q.a;
+---
+<Base title={q.q} description={desc} crumbs={crumbs} jsonld={[faqSchema([q])]} type="article">
+  <section class="section" style="padding-top:48px">
+    <div class="narrow stack-lg">
+      <div class="stack">
+        <p class="eyebrow">Mick Hunt answers</p>
+        <h1 style="font-size:clamp(38px,5vw,62px)">{q.q}</h1>
+      </div>
+      <p style="font-size:21px;line-height:1.65;color:var(--bone)">{q.a}</p>
+      {q.more.length > 0 && <div class="prose">{q.more.map((m) => <p>{m}</p>)}</div>}
+      <div class="btn-row">{q.links.map((l, i) => <a class={i === 0 ? 'btn btn-gold' : 'btn btn-outline'} href={l.href}>{l.label}</a>)}</div>
+      <hr class="divider" />
+      <div class="stack">
+        <h2 style="font-size:26px">More questions</h2>
+        {others.map((o) => <a class="link-arrow" href={`/q/${o.slug}`}>{o.q}</a>)}
+        <a class="small muted" href="/q">All questions</a>
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

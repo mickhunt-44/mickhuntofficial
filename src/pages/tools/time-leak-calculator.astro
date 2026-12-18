@@ -1,0 +1,50 @@
+---
+import ToolShell from '../../components/ToolShell.astro';
+const leaks = [
+  ['waiting', 'Waiting on decisions or approvals', 2],
+  ['priorities', 'Unclear or changing priorities', 2],
+  ['meetings', 'Meetings that did not need to happen', 2],
+  ['rework', 'Rework and fixing avoidable mistakes', 2],
+];
+---
+<ToolShell slug="time-leak-calculator" title="Time Leak Calculator" description="Free calculator from Mick Hunt. See what slow decisions, unclear priorities, unnecessary meetings and rework cost your team every year in hours and dollars.">
+  <form class="card solid form" id="tl" style="padding:36px;display:grid">
+    <div class="field"><label for="tl-team">People on the team</label><input id="tl-team" name="team" type="number" min="1" value="12" required /></div>
+    <div class="field"><label for="tl-sal">Average annual salary ($)</label><input id="tl-sal" name="salary" type="number" min="0" step="any" value="70000" required /></div>
+    <p class="full" style="font-weight:800;color:var(--bone);margin-top:8px">Hours lost per person, per week, to:</p>
+    {leaks.map(([k, l, v]) => <div class="field"><label for={`tl-${k}`}>{l}</label><input id={`tl-${k}`} name={k} type="number" min="0" max="40" step="0.5" value={v} /></div>)}
+    <label class="check full"><input type="checkbox" name="loaded" checked /> <span>Include benefits and overhead (salary x 1.3)</span></label>
+    <div class="full"><button class="btn btn-gold btn-lg" type="submit">Show me the leak</button></div>
+  </form>
+  <div id="tl-out" hidden aria-live="polite" style="margin-top:24px"></div>
+  <script define:vars={{ leaks }}>
+    const f = document.getElementById('tl');
+    const out = document.getElementById('tl-out');
+    const usd = (n) => n.toLocaleString('en-US', { style: 'currency', currency: 'USD', maximumFractionDigits: 0 });
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const team = +f.team.value, salary = +f.salary.value, mult = f.loaded.checked ? 1.3 : 1;
+      const hourly = (salary * mult) / 2080;
+      const weeks = 48;
+      const rows = leaks.map(([k, label]) => ({ label, hours: +f[k].value * team * weeks }));
+      const hours = rows.reduce((a, r) => a + r.hours, 0);
+      const cost = hours * hourly;
+      const big = [...rows].sort((a, b) => b.hours - a.hours)[0];
+      const fte = hours / (40 * weeks);
+      out.hidden = false;
+      out.innerHTML = `<div class="card solid" style="padding:36px;border-color:#D9A43C">
+        <p class="eyebrow" style="font-size:12px">Your team is leaking</p>
+        <p class="kicker-num">${usd(cost)}</p>
+        <p style="color:#FAFAF7;font-size:18px">a year. That is <b>${Math.round(hours).toLocaleString()} hours</b>, or about <b>${fte.toFixed(1)} full-time people</b> doing nothing but waiting, guessing, meeting and redoing.</p>
+        <p><b style="color:#FAFAF7">Biggest leak:</b> ${big.label.toLowerCase()} (${usd(big.hours * hourly)} a year).</p>
+        <table class="table" style="margin-top:8px"><thead><tr><th>Leak</th><th>Hours a year</th><th>Cost a year</th></tr></thead><tbody>
+        ${rows.map((r) => `<tr><td>${r.label}</td><td>${Math.round(r.hours).toLocaleString()}</td><td>${usd(r.hours * hourly)}</td></tr>`).join('')}
+        </tbody></table>
+        <p class="small muted" style="margin-top:8px">Assumes ${weeks} working weeks and 2,080 paid hours a year. Your numbers, your inputs.</p>
+        <p style="margin-top:8px">Most of this is not a people problem. It is a decision problem. Decide loud, say it once, and stop paying the tax.</p>
+      </div>`;
+      out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      window.mhShowCapture && window.mhShowCapture('time-leak-calculator', { team, salary, hours: Math.round(hours), annual_cost: Math.round(cost), biggest: big.label });
+    });
+  </script>
+</ToolShell>

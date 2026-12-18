@@ -1,0 +1,13 @@
+---
+const { title = 'Leadership is not a privilege.', gold = "It's an obligation.", text = 'Bring that standard to your next conference, leadership summit or sales kickoff.', primary = { href: '/speaking#book', label: 'Book Mick to Speak' }, secondary = { href: '/programs', label: 'Bring Mick to your team' } } = Astro.props;
+---
+<section class="cta-band">
+  <div class="narrow stack">
+    <h2 class="h1" style="font-size:clamp(42px,6vw,72px)">{title} <span class="gold">{gold}</span></h2>
+    <p class="lede">{text}</p>
+    <div class="btn-row" style="justify-content:center">
+      <a class="btn btn-gold btn-lg" href={primary.href}>{primary.label}</a>
+      {secondary && <a class="btn btn-ghost btn-lg" href={secondary.href}>{secondary.label}</a>}
+    </div>
+  </div>
+</section>

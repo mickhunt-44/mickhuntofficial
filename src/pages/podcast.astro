@@ -1,0 +1,68 @@
+---
+import Base from '../layouts/Base.astro';
+import Field from '../components/Field.astro';
+import CrmForm from '../components/CrmForm.astro';
+import { LINKS } from '../lib/site.js';
+import { podcastSchema } from '../lib/schema.js';
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Podcast', href: '/podcast' }];
+const guests = ['Les Brown', 'Gary Vee', 'Daymond John', "Kevin O'Leary", 'Robert Irvine'];
+---
+<Base title="Mick Unplugged Podcast" description="Mick Unplugged is the Signal Award-winning podcast hosted by Mick Hunt, with 1M+ monthly listens. Raw conversations with Les Brown, Gary Vee, Daymond John and more." crumbs={crumbs} jsonld={[podcastSchema()]}>
+  <section class="section" style="padding-top:56px">
+    <div class="wrap row">
+      <div style="flex:0 1 420px;max-width:420px;margin:0 auto">
+        <img class="rounded" src="/img/podcast-cover.webp" alt="Mick Unplugged podcast cover" width="700" height="700" style="width:100%;height:auto" fetchpriority="high" />
+      </div>
+      <div class="stack" style="flex-grow:1.4">
+        <p class="eyebrow">Signal Award winner · 1M+ monthly listens</p>
+        <h1 style="font-size:clamp(46px,6vw,82px)">Mick <span class="gold">Unplugged.</span></h1>
+        <p class="lede">Raw, unfiltered conversations with the people who built something real. No scripts, no polish, just the truth about what it took.</p>
+        <p class="small" style="font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">{guests.join(' · ')} · and 200+ more</p>
+        <div class="btn-row">
+          <a class="btn btn-gold" href={LINKS.apple} rel="noopener">Apple Podcasts</a>
+          <a class="btn btn-ghost" href={LINKS.spotify} rel="noopener">Spotify</a>
+          <a class="btn btn-ghost" href={LINKS.youtube} rel="noopener">YouTube</a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-navy">
+    <div class="wrap row">
+      <figure><img class="rounded" src="/img/podcast-studio.webp" alt="Mick Hunt with a guest in the Mick Unplugged studio" loading="lazy" style="width:100%;aspect-ratio:3/2;object-fit:cover" /><figcaption>In the Mick Unplugged studio.</figcaption></figure>
+      <div class="stack">
+        <p class="eyebrow">Sponsors and partners</p>
+        <h2 style="font-size:clamp(32px,3.6vw,44px)">Put your brand in front of <span class="gold">leaders who act.</span></h2>
+        <p class="lede">Mick Unplugged reaches business owners, executives and ambitious leaders across Apple, Spotify and YouTube. Talk to us about sponsorships and brand partnerships.</p>
+        <div class="btn-row"><a class="btn btn-outline" href="/contact?topic=partnership">Partner with Mick Unplugged</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="guest" style="scroll-margin-top:80px">
+    <div class="narrow stack-lg" style="max-width:920px">
+      <div class="stack" style="text-align:center;align-items:center">
+        <p class="eyebrow">Be a guest</p>
+        <h2>Have a story worth telling?</h2>
+        <p class="lede" style="margin:0 auto">Mick looks for guests who built something real and will tell the truth about it. Every application is reviewed by the team.</p>
+      </div>
+      <div class="form-box">
+        <CrmForm form="podcast_guest" submit="Submit guest application" doneTitle="Application received." doneText="Thank you. The Mick Unplugged team reviews every application and will be in touch if it is a fit.">
+          <Field name="submitter_role" label="I am" type="select" required full options={['The guest', 'A publicist or manager for the guest']} />
+          <Field name="name" label="Guest full name" required autocomplete="name" />
+          <Field name="email" label="Email" type="email" required autocomplete="email" />
+          <Field name="company" label="Company or brand" />
+          <Field name="title" label="Guest role or title" />
+          <Field name="website" label="Website" type="url" />
+          <Field name="linkedin" label="LinkedIn URL" type="url" />
+          <Field name="core_message" label="What is the one message the guest wants listeners to walk away with?" type="textarea" full required />
+          <Field name="why_fit" label="Why is this a fit for Mick Unplugged?" type="textarea" full required />
+          <Field name="previous_podcasts" label="Recent podcast or media appearances" type="textarea" full />
+          <Field name="combined_followers" label="Combined social following" type="select" options={['Under 5,000', '5,000 to 25,000', '25,000 to 100,000', '100,000 to 500,000', '500,000+']} />
+          <Field name="most_active_platform" label="Most active platform" type="select" options={['LinkedIn', 'Instagram', 'YouTube', 'TikTok', 'X', 'Newsletter']} />
+          <Field name="will_promote" label="The guest will share the episode with their audience." type="checkbox" full />
+        </CrmForm>
+      </div>
+    </div>
+  </section>
+</Base>

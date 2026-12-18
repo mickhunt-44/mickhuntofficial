@@ -1,0 +1,23 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import { GLOSSARY } from '../data/content.js';
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Glossary', href: '/glossary' }];
+const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/(^-|-$)/g, '');
+const set = { '@context': 'https://schema.org', '@type': 'DefinedTermSet', name: "Mick Hunt's leadership glossary", url: 'https://mickhuntofficial.com/glossary', hasDefinedTerm: GLOSSARY.map((g) => ({ '@type': 'DefinedTerm', name: g.term, description: g.def, url: 'https://mickhuntofficial.com/glossary#' + slug(g.term) })) };
+---
+<Base title="Leadership Glossary" description="The language of Mick Hunt's leadership work: The Human Standard, The B.E.D., the 70% Rule, Lead Loud, receipts, trust equity and more." crumbs={crumbs} jsonld={[set]}>
+  <PageHero eyebrow="Glossary" title="The language of" gold="the work." lede="If you have heard Mick say it on stage, on the podcast or in the book, the definition lives here." />
+  <section class="section">
+    <div class="narrow">
+      <dl style="margin:0">
+        {GLOSSARY.map((g) => (
+          <div id={slug(g.term)} style="border-bottom:1px solid var(--line);padding:22px 0;scroll-margin-top:100px">
+            <dt style="font-weight:800;font-size:20px">{g.term}</dt>
+            <dd style="margin:8px 0 0;color:var(--mist);font-size:17px">{g.def} {g.href && <a href={g.href} style="white-space:nowrap">Read more &rarr;</a>}</dd>
+          </div>
+        ))}
+      </dl>
+    </div>
+  </section>
+</Base>

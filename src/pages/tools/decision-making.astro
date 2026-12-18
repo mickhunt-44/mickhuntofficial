@@ -1,0 +1,52 @@
+---
+import ToolShell from '../../components/ToolShell.astro';
+const checks = [
+  ['goal', 'I can say what this decision is for in one sentence.', 15],
+  ['options', 'I know the realistic options, including doing nothing.', 15],
+  ['risk', 'I know the biggest risk of each option.', 15],
+  ['people', 'I know who this affects and have heard from the key people.', 15],
+  ['cost', 'I know what waiting costs, in money, time or trust.', 15],
+  ['reverse', 'If I get it wrong, it can be corrected or reversed.', 10],
+  ['gut', 'If I had to choose right now, I know which way I would go.', 15],
+];
+---
+<ToolShell slug="decision-making" title="The 70% Decision Tool" description="Free decision-making tool based on Mick Hunt's 70% Rule. Find out if you already know enough to make the call, and write it as a decision you can say out loud.">
+  <form class="card solid" id="dm" style="padding:36px;gap:22px">
+    <div class="field"><label for="dm-q">What is the decision?</label><input id="dm-q" name="decision" required placeholder="Example: Do we move our renewal process to the new system this quarter?" /></div>
+    <fieldset style="border:0;padding:0;margin:0;display:flex;flex-direction:column;gap:14px">
+      <legend style="font-weight:800;font-size:18px;color:var(--bone);margin-bottom:10px">Check what is true right now</legend>
+      {checks.map(([k, label, w]) => <label class="check"><input type="checkbox" name={k} data-w={w} /> <span>{label}</span></label>)}
+    </fieldset>
+    <div class="btn-row"><button class="btn btn-gold btn-lg" type="submit">Am I ready to decide?</button></div>
+  </form>
+  <div id="dm-out" hidden aria-live="polite" style="margin-top:24px"></div>
+  <script>
+    const f = document.getElementById('dm') as HTMLFormElement;
+    const out = document.getElementById('dm-out')!;
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!f.reportValidity()) return;
+      const boxes = [...f.querySelectorAll<HTMLInputElement>('input[type=checkbox]')];
+      const pct = boxes.reduce((a, b) => a + (b.checked ? +b.dataset.w! : 0), 0);
+      const missing = boxes.filter((b) => !b.checked).map((b) => b.nextElementSibling!.textContent!.trim());
+      const decision = (f.elements.namedItem('decision') as HTMLInputElement).value.trim();
+      const d = new Date();
+      d.setDate(d.getDate() + 30);
+      const check = d.toLocaleDateString('en-US', { month: 'long', day: 'numeric' });
+      const ready = pct >= 70;
+      const esc = (s: string) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' })[c]!);
+      out.hidden = false;
+      out.innerHTML = `<div class="card solid" style="padding:36px;border-color:#D9A43C">
+        <p class="eyebrow" style="font-size:12px">You know about</p>
+        <p class="kicker-num">${pct}%</p>
+        <h2 style="font-size:34px">${ready ? 'Decide today.' : 'Close the gap fast, then decide.'}</h2>
+        <p style="color:#FAFAF7;font-size:18px">${ready ? 'You have enough to be responsible. You will never have enough to be comfortable. That gap is the job.' : 'You are under 70%. Do not wait for certainty. Get the missing pieces below this week, then make the call.'}</p>
+        ${missing.length ? `<p><b style="color:#FAFAF7">Still open:</b></p><ul class="checks">${missing.map((m) => `<li>${esc(m)}</li>`).join('')}</ul>` : ''}
+        <div class="card" style="margin-top:12px"><p class="eyebrow" style="font-size:12px">Decide Loud: say it like this</p>
+        <p style="color:#FAFAF7;font-size:18px">"On <b>${esc(decision)}</b>, here is the call: ______. We will review it on <b>${check}</b>, and if what we learn changes the answer, I will change it out loud."</p></div>
+      </div>`;
+      out.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      (window as any).mhShowCapture?.('decision-making', { readiness: pct, decision, missing });
+    });
+  </script>
+</ToolShell>

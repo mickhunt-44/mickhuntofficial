@@ -1,0 +1,22 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { FRAMEWORKS } from '../../data/frameworks.js';
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Frameworks', href: '/frameworks' }];
+const itemList = { '@context': 'https://schema.org', '@type': 'ItemList', name: "Mick Hunt's leadership frameworks", itemListElement: FRAMEWORKS.map((f, i) => ({ '@type': 'ListItem', position: i + 1, url: 'https://mickhuntofficial.com/frameworks/' + f.slug, name: f.name })) };
+---
+<Base title="Leadership Frameworks" description="Mick Hunt's leadership frameworks: The Human Standard, The B.E.D. Has Got to Go, Lead Loud, The Dependability Standard, The 70% Rule, The MICK Factor and more." crumbs={crumbs} jsonld={[itemList]}>
+  <PageHero eyebrow="Frameworks" title="Ideas you can" gold="use on Monday." lede="Every keynote, program and book chapter runs on these. Each one is short enough to remember and specific enough to act on." />
+  <section class="section">
+    <div class="wrap grid" style="--min:300px">
+      {FRAMEWORKS.map((f, i) => (
+        <a class="card" href={`/frameworks/${f.slug}`}>
+          <span class={`tag ${f.badge ? 'new' : ''}`}>{f.badge || `Framework ${String(i + 1).padStart(2, '0')}`}</span>
+          <h2 class="h3" style="font-size:28px">{f.name}</h2>
+          <p>{f.short}</p>
+          <span class="link-arrow push">Read it</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

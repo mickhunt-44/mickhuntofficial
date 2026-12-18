@@ -1,0 +1,137 @@
+---
+import '../styles/global.css';
+import { SITE, NAV, FOOTER, LINKS } from '../lib/site.js';
+import { personSchema, websiteSchema, breadcrumbSchema } from '../lib/schema.js';
+
+const {
+  title,
+  description = SITE.description,
+  image = SITE.ogImage,
+  type = 'website',
+  jsonld = [],
+  crumbs = null,
+  noindex = false,
+  bare = false,
+} = Astro.props;
+
+const path = Astro.url.pathname.replace(/\/$/, '') || '/';
+const canonical = new URL(path, SITE.url).href;
+const fullTitle = title ? `${title} | Mick Hunt` : `Mick Hunt | The Voice of Modern Leadership`;
+const ogImage = new URL(image, SITE.url).href;
+const schemas = [personSchema(), websiteSchema(), ...(crumbs ? [breadcrumbSchema(crumbs)] : []), ...jsonld];
+const active = (href) => path === href || path.startsWith(href + '/');
+---
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{fullTitle}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  {noindex && <meta name="robots" content="noindex, nofollow" />}
+  <meta name="theme-color" content="#0A0E1A" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preload" href="/fonts/anton.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/archivo.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="alternate" type="application/rss+xml" title="Mick Hunt articles" href="/rss.xml" />
+  <meta property="og:site_name" content="Mick Hunt" />
+  <meta property="og:type" content={type} />
+  <meta property="og:title" content={title || fullTitle} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogImage} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content={title || fullTitle} />
+  <meta name="twitter:description" content={description} />
+  <meta name="twitter:image" content={ogImage} />
+  {schemas.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+  <slot name="head" />
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  {!bare && (
+    <header class="site-header">
+      <nav class="nav" aria-label="Main">
+        <a class="brand" href="/" aria-label="Mick Hunt, home">
+          <img class="mh" src="/img/mh-primary.png" alt="" width="200" height="138" />
+          <span class="div" aria-hidden="true"></span>
+          <img class="sig" src="/img/signature-swoosh.webp" alt="Mick Hunt" width="520" height="238" />
+        </a>
+        <div class="nav-links">
+          {NAV.map((n) => <a href={n.href} aria-current={active(n.href) ? 'page' : undefined}>{n.label}</a>)}
+        </div>
+        <a class="btn btn-gold nav-cta" href="/speaking#book">Book Mick to Speak</a>
+        <details class="menu">
+          <summary aria-label="Open menu">
+            <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="#FAFAF7" stroke-width="2" aria-hidden="true"><path d="M3 6h18M3 12h18M3 18h18" /></svg>
+          </summary>
+          <div class="menu-panel">
+            {NAV.map((n) => <a href={n.href}>{n.label}</a>)}
+            <a href="/tools">Free tools</a>
+            <a href="/contact">Contact</a>
+            <a class="btn btn-gold" href="/speaking#book">Book Mick to Speak</a>
+          </div>
+        </details>
+      </nav>
+    </header>
+  )}
+  {crumbs && (
+    <div class="wrap" style="padding-top:22px">
+      <nav class="crumbs" aria-label="Breadcrumb">
+        {crumbs.map((c, i) => (
+          <>
+            {i > 0 && <span aria-hidden="true">/</span>}
+            {i < crumbs.length - 1 ? <a href={c.href}>{c.name}</a> : <span aria-current="page">{c.name}</span>}
+          </>
+        ))}
+      </nav>
+    </div>
+  )}
+  <main id="main">
+    <slot />
+  </main>
+  {!bare && (
+    <footer class="site-footer">
+      <div class="wrap">
+        <div class="footer-top">
+          <div class="stack">
+            <img src="/img/mh-foil.png" alt="MH monogram" width="200" height="138" style="height:46px;width:auto;align-self:flex-start" />
+            <p>The Voice of Modern Leadership. Keynote speaker, USA TODAY bestselling author and founder of The Intelligent Agent.</p>
+            <p class="small">Proud council member, <a href={LINKS.robertIrvineFoundation} rel="noopener">Robert Irvine Foundation</a>.</p>
+            <form class="newsletter" data-form="newsletter" data-done="You're in. Watch your inbox." style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+              <label class="sr-only" for="nl-email">Email address</label>
+              <input id="nl-email" type="email" name="email" required placeholder="Your email for the weekly note" style="flex:1 1 200px;font:inherit;font-size:15px;padding:12px 14px;border-radius:6px;border:1px solid rgba(250,250,247,.22);background:rgba(255,255,255,.04);color:#FAFAF7" />
+              <input class="hp" tabindex="-1" autocomplete="off" name="website_url" aria-hidden="true" />
+              <button class="btn btn-gold" type="submit" style="padding:12px 18px;font-size:15px">Subscribe</button>
+              <p class="form-status small" role="status" style="flex-basis:100%"></p>
+            </form>
+          </div>
+          {FOOTER.map((col) => (
+            <div>
+              <h2>{col.title}</h2>
+              <ul>{col.links.map((l) => <li><a href={l.href}>{l.label}</a></li>)}</ul>
+            </div>
+          ))}
+        </div>
+        <div class="footer-bottom">
+          <span>&copy; {new Date().getFullYear()} Mick Hunt Official LLC</span>
+          <span style="display:flex;gap:22px;flex-wrap:wrap">
+            <a href={LINKS.linkedin} rel="noopener">LinkedIn</a>
+            <a href={LINKS.instagram} rel="noopener">Instagram</a>
+            <a href={LINKS.youtube} rel="noopener">YouTube</a>
+            <a href="/privacy">Privacy</a>
+            <a href="/terms">Terms</a>
+          </span>
+        </div>
+      </div>
+    </footer>
+  )}
+  <script>
+    import { wireForms, wireVideos } from '../lib/client.js';
+    wireForms();
+    wireVideos();
+  </script>
+</body>
+</html>

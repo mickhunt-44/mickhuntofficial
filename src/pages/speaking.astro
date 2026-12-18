@@ -1,0 +1,152 @@
+---
+import Base from '../layouts/Base.astro';
+import Video from '../components/Video.astro';
+import Field from '../components/Field.astro';
+import CrmForm from '../components/CrmForm.astro';
+import { VIDEOS, STATS } from '../lib/site.js';
+import { KEYNOTES, FORMATS, SPEAKING_FAQ } from '../data/content.js';
+import { faqSchema, serviceSchema } from '../lib/schema.js';
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Speaking', href: '/speaking' }];
+---
+<Base
+  title="Keynote Speaker on Leadership and AI"
+  description="Book Mick Hunt, keynote speaker on leadership, AI and high performance. The Human Standard, Lead Loud, Built to Win and more. Check availability."
+  crumbs={crumbs}
+  jsonld={[faqSchema(SPEAKING_FAQ), serviceSchema('Keynote speaking', 'Keynotes, fireside conversations and workshops on leadership, AI and performance by Mick Hunt.', '/speaking')]}
+>
+  <section class="section" style="padding-top:56px" id="reel">
+    <div class="wrap row">
+      <div class="stack">
+        <p class="eyebrow">Keynote speaker</p>
+        <h1 style="font-size:clamp(44px,6vw,76px)">Your people don't need another pep talk. <span class="gold">They need a standard.</span></h1>
+        <p class="lede">Mick Hunt has led teams of 30 to more than 1,000, built an AI company, and spoken to rooms as large as 15,000. He brings all three to the stage: the story, the framework and the plan for Monday.</p>
+        <div class="btn-row">
+          <a class="btn btn-gold btn-lg" href="#book">Check availability</a>
+          <a class="btn btn-ghost btn-lg" href="/speaker-kit">Speaker kit</a>
+        </div>
+      </div>
+      <div style="flex-grow:1.3">
+        <Video url={VIDEOS.sizzle} still="/img/sizzle-still.webp" alt="Mick Hunt on stage, from the 2026 keynote sizzle reel" title="2026 keynote sizzle reel" label="The 2026 sizzle reel" eager />
+      </div>
+    </div>
+  </section>
+
+  <section class="bg-navy">
+    <div class="wrap stats" style="padding-top:48px;padding-bottom:48px">
+      {STATS.map((s) => <div class="stat"><div class="v">{s.value}</div><div class="l">{s.label}</div></div>)}
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap stack-lg">
+      <div class="stack" style="max-width:760px">
+        <p class="eyebrow">Signature keynotes</p>
+        <h2>Four talks. <span class="gold">One standard.</span></h2>
+        <p class="lede">Each keynote is customized to your audience after a prep call. The big moment lands early, Q&amp;A runs throughout, and everyone leaves with a framework they can use the next day.</p>
+      </div>
+      {KEYNOTES.map((k, i) => (
+        <article id={k.slug} class="card solid" style="padding:40px;scroll-margin-top:100px">
+          <div class="row" style="gap:40px;align-items:flex-start">
+            <div class="stack" style="flex-grow:1.4">
+              <span class={`tag ${i === 0 ? 'new' : ''}`}>{k.tag}</span>
+              <h3 style="font-size:clamp(32px,3.4vw,44px)">{k.title}</h3>
+              <p class="gold" style="font-size:20px;font-weight:700">{k.hook}</p>
+              <p style="font-size:17px">{k.detail}</p>
+              <p class="small muted"><b style="color:var(--bone)">Best for:</b> {k.audiences}</p>
+            </div>
+            <div class="stack" style="flex-basis:300px">
+              <p class="eyebrow" style="font-size:12px">Your people leave with</p>
+              <ul class="checks">{k.takeaways.map((t) => <li>{t}</li>)}</ul>
+              <div class="btn-row" style="margin-top:8px">
+                <a class="btn btn-gold" href={`#book`} data-keynote={k.title}>Book this keynote</a>
+                <a class="link-arrow small" href={`/frameworks/${k.framework}`}>The framework</a>
+              </div>
+            </div>
+          </div>
+        </article>
+      ))}
+    </div>
+  </section>
+
+  <section class="section bg-navy">
+    <div class="wrap row">
+      <div>
+        <Video url={VIDEOS.firesideIrvine} still="/img/fireside-host.webp" alt="Mick Hunt hosting a fireside conversation on stage at Lead Loud" title="Fireside with Robert Irvine" label="Mick as fireside host at Lead Loud" />
+      </div>
+      <div class="stack">
+        <p class="eyebrow">Formats</p>
+        <h2 style="font-size:clamp(34px,4vw,48px)">On the main stage, in the chair, or in the room with your leaders.</h2>
+        <div class="stack" style="gap:18px">
+          {FORMATS.map((f) => (
+            <div style="border-top:1px solid var(--line);padding-top:16px">
+              <h3 style="font-family:var(--body);text-transform:none;font-size:19px;font-weight:800;letter-spacing:0">{f.name}</h3>
+              <p class="muted" style="margin-top:6px;color:var(--mist)">{f.text}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap row" style="align-items:flex-start">
+      <div class="stack" style="position:sticky;top:110px">
+        <p class="eyebrow">What organizers get</p>
+        <h2 style="font-size:clamp(34px,4vw,48px)">Easy to book. <span class="gold">Impossible to forget.</span></h2>
+        <ul class="checks">
+          <li>A prep call so the talk fits your audience, not a generic deck</li>
+          <li>Examples from your industry, and a native speaker for insurance audiences</li>
+          <li>Q&amp;A woven through the talk, not crammed at the end</li>
+          <li>A speaker kit with bios, photos and intro script ready to go</li>
+          <li>Discounts for nonprofits, school districts and military organizations</li>
+        </ul>
+      </div>
+      <div class="faq">
+        <h2 class="sr-only">Frequently asked questions</h2>
+        {SPEAKING_FAQ.map((f) => (
+          <details>
+            <summary>{f.q}</summary>
+            <p class="a">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-navy" id="book" style="scroll-margin-top:80px">
+    <div class="narrow stack-lg" style="max-width:920px">
+      <div class="stack center" style="text-align:center">
+        <p class="eyebrow">Check availability</p>
+        <h2>Tell us about your event.</h2>
+        <p class="lede" style="margin:0 auto">Mick's team reviews every inquiry personally and comes back with availability and options.</p>
+      </div>
+      <div class="form-box">
+        <CrmForm form="speaking" submit="Send my inquiry" doneTitle="Inquiry received." doneText="Thank you. Mick's team will review your event and get back to you with availability and next steps.">
+          <Field name="first_name" label="First name" required autocomplete="given-name" />
+          <Field name="last_name" label="Last name" required autocomplete="family-name" />
+          <Field name="email" label="Work email" type="email" required autocomplete="email" />
+          <Field name="phone" label="Phone" type="tel" autocomplete="tel" />
+          <Field name="company" label="Organization" required autocomplete="organization" />
+          <Field name="title" label="Your role" autocomplete="organization-title" />
+          <Field name="event_name" label="Event name" />
+          <Field name="event_date" label="Event date" type="date" />
+          <Field name="location" label="City, or virtual" />
+          <Field name="audience_size" label="Audience size" type="select" options={['Under 100', '100 to 250', '250 to 500', '500 to 1,000', '1,000 to 5,000', '5,000+']} />
+          <Field name="format" label="Format" type="select" options={['Keynote', 'Fireside host or moderator', 'Workshop', 'Executive session', 'Virtual keynote', 'Not sure yet']} />
+          <Field name="keynote" label="Keynote of interest" type="select" options={[...KEYNOTES.map((k) => k.title), 'Custom topic', 'Not sure yet']} />
+          <Field name="budget" label="Speaker budget" type="select" options={['Under $10,000', '$10,000 to $20,000', '$20,000 to $30,000', '$30,000+', 'Nonprofit, school or military', 'Not sure yet']} />
+          <Field name="heard_from" label="How did you hear about Mick?" />
+          <Field name="message" label="What should your audience walk away with?" type="textarea" full />
+        </CrmForm>
+      </div>
+    </div>
+  </section>
+  <script>
+    document.querySelectorAll('[data-keynote]').forEach((a) =>
+      a.addEventListener('click', () => {
+        const sel = document.querySelector('select[name=keynote]');
+        if (sel) sel.value = a.dataset.keynote;
+      })
+    );
+  </script>
+</Base>

@@ -1,0 +1,25 @@
+---
+import Base from '../layouts/Base.astro';
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Terms', href: '/terms' }];
+---
+<Base title="Terms of Use" description="Terms of use for mickhuntofficial.com." crumbs={crumbs}>
+  <section class="section" style="padding-top:48px">
+    <div class="narrow prose">
+      <h1 class="h2" style="color:var(--bone)">Terms of Use</h1>
+      <p class="small muted">Last updated December 18, 2026</p>
+      <p>By using mickhuntofficial.com you agree to these terms.</p>
+      <h2>Content</h2>
+      <p>The articles, frameworks, tools, images and videos on this site belong to Mick Hunt Official LLC unless stated otherwise. You may share links and quote short passages with credit to Mick Hunt and a link back to this site. Please do not republish whole pages or use the frameworks commercially without permission.</p>
+      <h2>Free tools</h2>
+      <p>The free tools on this site are for reflection and education. Results are not professional, legal, financial or medical advice. Calculators use the numbers you enter and simple assumptions that are shown with the result.</p>
+      <h2>Inquiries and applications</h2>
+      <p>Sending an inquiry or application does not create a contract or guarantee availability, acceptance or a reply. Speaking engagements and programs are confirmed only by a signed agreement.</p>
+      <h2>Links</h2>
+      <p>This site links to other websites, such as podcast platforms and event pages. We are not responsible for their content or policies.</p>
+      <h2>Liability</h2>
+      <p>The site is provided as is. To the extent the law allows, Mick Hunt Official LLC is not liable for any loss that comes from using it.</p>
+      <h2>Contact</h2>
+      <p>Questions about these terms? <a href="/contact">Contact us</a>.</p>
+    </div>
+  </section>
+</Base>

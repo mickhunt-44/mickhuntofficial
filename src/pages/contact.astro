@@ -1,0 +1,39 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Field from '../components/Field.astro';
+import CrmForm from '../components/CrmForm.astro';
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Contact', href: '/contact' }];
+const routes = [
+  { href: '/speaking#book', t: 'Book Mick to speak', d: 'Keynotes, fireside chats and workshops.' },
+  { href: '/programs/team-development#start', t: 'Develop your leaders', d: 'Company-exclusive programs.' },
+  { href: '/media', t: 'Media and press', d: 'Interviews, quotes and bios.' },
+  { href: '/podcast#guest', t: 'Be a podcast guest', d: 'Apply for Mick Unplugged.' },
+];
+---
+<Base title="Contact Mick Hunt" description="Contact Mick Hunt's team about speaking, leadership development, media, partnerships or anything else." crumbs={crumbs}>
+  <PageHero eyebrow="Contact" title="Let's" gold="talk." lede="Pick the fastest route below, or send a note and Mick's team will get it where it needs to go." />
+  <section class="section">
+    <div class="wrap stack-lg">
+      <div class="grid" style="--min:240px">{routes.map((r) => <a class="card" href={r.href}><h2 class="h3" style="font-size:24px">{r.t}</h2><p>{r.d}</p><span class="link-arrow push">Go</span></a>)}</div>
+      <div class="narrow form-box" style="max-width:860px;width:100%">
+        <h2 style="font-family:var(--body);text-transform:none;font-size:22px;font-weight:800;letter-spacing:0;margin-bottom:20px">Send a message</h2>
+        <CrmForm form="general" submit="Send message" doneTitle="Message received." doneText="Thank you. Mick's team will get back to you.">
+          <Field name="name" label="Name" required autocomplete="name" />
+          <Field name="email" label="Email" type="email" required autocomplete="email" />
+          <Field name="company" label="Organization" autocomplete="organization" />
+          <Field name="phone" label="Phone" type="tel" autocomplete="tel" />
+          <Field name="topic" label="Topic" type="select" full required options={['Speaking', 'Leadership development', 'AI readiness', 'Media', 'Partnership or sponsorship', 'Podcast', 'Book', 'Something else']} />
+          <Field name="message" label="Message" type="textarea" full required />
+          <Field name="newsletter" label="Send me Mick's weekly leadership note." type="checkbox" full />
+        </CrmForm>
+      </div>
+    </div>
+  </section>
+  <script>
+    const t = new URLSearchParams(location.search).get('topic');
+    const map = { media: 'Media', partnership: 'Partnership or sponsorship', speaking: 'Speaking', book: 'Book' };
+    const sel = document.querySelector('select[name=topic]');
+    if (t && sel && map[t]) sel.value = map[t];
+  </script>
+</Base>

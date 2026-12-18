@@ -1,0 +1,66 @@
+---
+import Base from '../layouts/Base.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { STATS, CREDENTIALS, LINKS } from '../lib/site.js';
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'About', href: '/about' }];
+const mentors = [
+  { name: 'Les Brown', text: 'Trained Mick, named The MICK Factor, wrote the foreword to his book, and called him "The Chosen One." Mick has hosted the Les Brown Power Tour.' },
+  { name: 'Daymond John', text: 'Shark Tank investor and FUBU founder. Built a global brand out of his mother\'s house in Queens. His lesson anchors Beliefs in The B.E.D. Has Got to Go.' },
+  { name: 'Chris Voss', text: 'Former FBI lead international kidnapping negotiator. At his table, an excuse meant somebody did not come home.' },
+  { name: 'Robert Irvine', text: 'Chef, entrepreneur and Mick\'s best friend and accountability partner. Every decision should bring impact. Mick serves on the Robert Irvine Foundation council.' },
+];
+---
+<Base title="About Mick Hunt" description="Mick Hunt never had a leader to learn from. He became one: 25+ years leading teams, a USA TODAY bestselling book, an AI company and a podcast with 1M+ monthly listens." crumbs={crumbs}>
+  <section class="section" style="padding-top:56px">
+    <div class="wrap row">
+      <div class="stack">
+        <p class="eyebrow">About Mick</p>
+        <h1 style="font-size:clamp(44px,6vw,76px)">December 24th, <span class="gold">1988.</span></h1>
+        <p class="lede">A ten-year-old boy sits on the edge of his bed, watching his mother cry. That night he makes her a promise: he is going to change her life.</p>
+        <p class="lede">Nobody handed him a blueprint. Nobody showed him how to lead. He decided anyway.</p>
+      </div>
+      <figure>
+        <img class="rounded" src="/img/hero-mick-speaking.webp" alt="Mick Hunt speaking on stage" width="1100" height="1466" style="aspect-ratio:4/5;object-fit:cover;width:100%;object-position:60% 20%" fetchpriority="high" />
+      </figure>
+    </div>
+  </section>
+
+  <section class="section bg-navy">
+    <div class="narrow prose">
+      <p class="pull" style="color:var(--bone)">He never had a leader. <span class="gold">So he became one.</span></p>
+      <p>Mick Hunt spent more than 25 years leading teams, from groups of 30 to organizations of more than 1,000 people. He learned leadership the hard way: by doing it before anyone taught him, then by putting himself in rooms with people who had done it better.</p>
+      <p>Those rooms changed everything. Les Brown trained him. Daymond John, Chris Voss and Robert Irvine became mentors, and then friends. One dinner with the three of them, after they had all come off the same stage, turned into the most important mentoring session of his life. It is the story at the center of his keynote, <a href="/speaking#you-are-a-leader-regardless-of-title">You Are a Leader. Regardless of Title.</a></p>
+      <p>In 2025 Wiley published his book, <a href="/book">How to Be a Good Leader When You've Never Had One</a>, with a foreword by Les Brown. It became a USA TODAY bestseller. It was written for the leader he used to be: talented, ambitious, and figuring it out alone.</p>
+      <p>Today Mick builds two things: leaders and AI. He founded <a href={LINKS.tia} rel="noopener">The Intelligent Agent</a>, an AI platform for property and casualty insurance agencies. That work is why his message about AI is neither fear nor hype. He sees every day what the machine can do, and what it never will. That is <a href="/frameworks/the-human-standard">The Human Standard</a>.</p>
+      <p>He hosts <a href="/podcast">Mick Unplugged</a>, a Signal Award-winning podcast with more than a million monthly listens, and he is building <a href="/events">Gravity Greenville</a>, a nonprofit that brings world-class founders and leaders to the Upstate of South Carolina, where he lives. He is a proud UNC grad.</p>
+      <blockquote>Leadership is not a privilege. It's an obligation.</blockquote>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap stack-lg">
+      <div class="stack" style="max-width:760px">
+        <p class="eyebrow">The people who shaped him</p>
+        <h2>No blueprint. <span class="gold">Then the right rooms.</span></h2>
+      </div>
+      <div class="grid" style="--min:260px">
+        {mentors.map((m) => <div class="card"><h3>{m.name}</h3><p>{m.text}</p></div>)}
+      </div>
+      <div class="grid" style="--min:280px">
+        <figure><img class="rounded" src="/img/les-brown-fireside.webp" alt="Les Brown speaking on stage beside Mick Hunt" loading="lazy" style="aspect-ratio:3/2;object-fit:cover;width:100%" /><figcaption>With Les Brown at Lead Loud</figcaption></figure>
+        <figure><img class="rounded" src="/img/daymond-john.webp" alt="Mick Hunt with Daymond John" loading="lazy" style="aspect-ratio:3/2;object-fit:cover;width:100%" /><figcaption>With Daymond John</figcaption></figure>
+        <figure><img class="rounded" src="/img/robert-irvine.webp" alt="Mick Hunt with Robert Irvine" loading="lazy" style="aspect-ratio:3/2;object-fit:cover;width:100%" /><figcaption>With Robert Irvine</figcaption></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-navy">
+    <div class="wrap stack-lg">
+      <div class="stats">{STATS.map((s) => <div class="stat"><div class="v">{s.value}</div><div class="l">{s.label}</div></div>)}</div>
+      <div class="creds">{CREDENTIALS.map((c) => <span>{c}</span>)}</div>
+      <p class="muted small">Mick has hosted the Les Brown Power Tour and serves on the Robert Irvine Foundation council. He is a member of the Forbes Business Council and Forbes Coaches Council.</p>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>

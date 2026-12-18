@@ -1,0 +1,245 @@
+// Keynotes, programs, Q&A answers and the glossary.
+
+export const KEYNOTES = [
+  {
+    slug: 'the-human-standard',
+    title: 'The Human Standard',
+    tag: 'New for 2026',
+    hook: 'AI raised the floor. Now what is a leader for?',
+    summary: 'What leaders still owe their people when AI does more of the work.',
+    detail:
+      'Harvard and BCG handed 758 consultants AI. The weakest performers jumped 43%. When a machine can make anyone sound capable, sounding capable stops being the job. This keynote gives leadership teams the four standards that only people can hold: understanding, judgment, care and ownership. Mick builds AI for a living, so this is not fear and it is not hype. It is the playbook for a culture where AI raises capability, not just presentation.',
+    takeaways: ['The four human standards AI cannot carry for you', 'How to tell real capability from polished output', 'A team agreement for using AI with your name on it'],
+    audiences: 'Executive teams, all-hands, association conferences, AI and innovation summits',
+    framework: 'the-human-standard',
+  },
+  {
+    slug: 'you-are-a-leader-regardless-of-title',
+    title: 'You Are a Leader. Regardless of Title.',
+    tag: 'For every level',
+    hook: 'Ownership is not a promotion. It is a decision.',
+    summary: 'Built on The B.E.D. Has Got to Go: rewrite your beliefs, eliminate your excuses, make bold decisions.',
+    detail:
+      'At ten years old, Mick sat on the edge of his bed and made a decision nobody asked him to make. This keynote takes that moment, and a dinner with Daymond John, Chris Voss and Robert Irvine, and turns it into a working framework for every seat in the room, from the CEO to the newest hire. Most organizations do not change. They remake the bed. This is how you get rid of it.',
+    takeaways: ['Spot the outdated belief your team still runs on', 'Kill the excuse that sounds like "not right now"', 'The 70% Rule for making decisions without waiting for permission'],
+    audiences: 'Mixed-level audiences, company meetings, industry conferences, frontline and managers together',
+    framework: 'the-bed-has-got-to-go',
+  },
+  {
+    slug: 'lead-loud',
+    title: 'Lead Loud',
+    tag: 'Signature',
+    hook: 'Decide Loud. Say It Loud. Prove It Loud.',
+    summary: 'The playbook for leaders who refuse to whisper.',
+    detail:
+      'Quiet leadership feels safe and costs a fortune. Teams fill silence with guesses, and guesses turn into politics. Lead Loud, delivered in Greenville at the FutureX Capital Summit, gives leaders three moves for visible, accountable leadership, anchored by mentor stories from Daymond John, Chris Voss and Robert Irvine.',
+    takeaways: ['How to make decisions people can see', 'How to say it so it cannot be misquoted', 'How to prove it in public, on a date'],
+    audiences: 'Leadership summits, founder and entrepreneur events, executive offsites',
+    framework: 'lead-loud',
+  },
+  {
+    slug: 'built-to-win',
+    title: 'Built to Win',
+    tag: 'The Dependability Standard',
+    hook: 'What is it like to depend on you?',
+    summary: 'Capacity. Capability. Clarity. Consistency.',
+    detail:
+      'Talent gets you noticed. Dependability gets you trusted with more. Built to Win brings the player perspective and the coach perspective together, with insight from Mick\'s friend and mentor Coach Dave Merritt, into a standard business leaders and entrepreneurs can measure and train.',
+    takeaways: ['The four Cs of dependability', 'Why talent without consistency stalls careers', 'A 30-day plan to close your biggest gap'],
+    audiences: 'Sales kickoffs, business leaders and entrepreneurs, high-performance teams',
+    framework: 'the-dependability-standard',
+  },
+];
+
+export const FORMATS = [
+  { name: 'Keynote', text: '45 to 60 minutes. Big moment early, Q&A woven through, a framework they use the next day.' },
+  { name: 'Fireside host and moderator', text: 'Mick has interviewed Les Brown, Daymond John, Robert Irvine and 200+ leaders on stage and on Mick Unplugged. He keeps big names on track and makes the room feel the conversation.' },
+  { name: 'Workshop', text: 'Half or full day. The keynote framework, applied to your real situations, with your people doing the work.' },
+  { name: 'Executive session', text: 'A closed-door working session with your leadership team, built on E.Q.U.I.P. 360.' },
+];
+
+export const SPEAKING_FAQ = [
+  { q: 'How far in advance should we book Mick?', a: 'Three to six months is ideal for conferences. Mick does take shorter-notice dates when the calendar allows, so ask either way.' },
+  { q: 'What does it cost to book Mick Hunt?', a: 'Fees depend on the format, date, location and how much customization you need. Send the inquiry form and Mick\'s team will come back with options. Nonprofits, school districts and military organizations should mention it; discounts are available.' },
+  { q: 'Can the keynote be customized for our industry?', a: 'Yes. Every keynote is built around your audience. Mick runs a prep call with your team, and examples are drawn from your industry. He co-founded an insurance agency and builds AI for property and casualty insurance, so insurance audiences get a native speaker.' },
+  { q: 'Does Mick speak virtually?', a: 'Yes. Mick records and broadcasts from his own studio, so virtual keynotes and hybrid events are produced to a broadcast standard.' },
+  { q: 'What does Mick need from us?', a: 'A prep call, a clear picture of your audience and outcome, and a handheld or lavalier mic. Mick runs Q&A throughout the talk rather than only at the end, so a roaming mic helps.' },
+];
+
+export const PROGRAMS = [
+  {
+    slug: 'team-development',
+    name: 'Leadership development for your team',
+    kicker: 'Company-exclusive',
+    short: 'Programs built around one company, never a mixed cohort, powered by the E.Q.U.I.P. 360 assessment.',
+  },
+  {
+    slug: 'ai-readiness',
+    name: 'AI readiness for leadership teams',
+    kicker: 'AI + Leadership',
+    short: 'Decide what AI should do in your business, what only people can do, and the standard for both.',
+    href: '/ai-leadership',
+  },
+  {
+    slug: 'power-circle',
+    name: 'The Power Circle',
+    kicker: 'By application',
+    short: 'A small, high-trust room of proven leaders, with direct access to Mick.',
+  },
+  {
+    slug: 'mentorship',
+    name: 'Mick Factor Mentorship',
+    kicker: 'Two spots. No fee.',
+    short: 'Mick personally mentors two leaders at a time. Apply if you are ready to be pushed.',
+  },
+];
+
+// Question pages at /q/<slug>. Answers are written to be quoted.
+export const QUESTIONS = [
+  {
+    slug: 'who-is-mick-hunt',
+    q: 'Who is Mick Hunt?',
+    a: 'Mick Hunt is a keynote speaker, USA TODAY bestselling author and AI founder known as the voice of modern leadership. He wrote How to Be a Good Leader When You\'ve Never Had One (Wiley, 2025, foreword by Les Brown), hosts the Mick Unplugged podcast, and founded The Intelligent Agent, an AI platform for property and casualty insurance agencies. He has more than 25 years of experience leading teams of 30 to over 1,000 people and is a member of the Forbes Business Council and Forbes Coaches Council.',
+    more: ['Mick grew up without a leader to learn from. At ten years old he made a promise to change his mother\'s life, and he has spent his career learning leadership from mentors including Les Brown, Daymond John, Robert Irvine and Chris Voss.', 'He was named an SC 500 honoree in 2025, sits on the Robert Irvine Foundation council, and has hosted the Les Brown Power Tour. He lives in South Carolina.'],
+    links: [{ href: '/about', label: 'Read Mick\'s full story' }, { href: '/speaking', label: 'See his keynotes' }],
+  },
+  {
+    slug: 'what-is-the-human-standard',
+    q: 'What is The Human Standard?',
+    a: 'The Human Standard is Mick Hunt\'s framework for leading in the age of AI. It names four things leaders still owe each other when a machine can do more of the work: understanding what they say, exercising judgment, caring about the person affected, and owning the consequences.',
+    more: ['The core question is: as technology becomes more capable, what will we demand of ourselves? It is also the title of Mick\'s 2026 keynote and masterclass.'],
+    links: [{ href: '/frameworks/the-human-standard', label: 'The Human Standard framework' }, { href: '/ai-leadership', label: 'AI + Leadership' }],
+  },
+  {
+    slug: 'how-should-leaders-introduce-ai-to-their-teams',
+    q: 'How should leaders introduce AI to their teams?',
+    a: 'Start with the work, not the tool. Mick Hunt teaches leaders to name the specific work that needs to get better and how they will know it did, before buying anything. Then set a standard for AI-assisted work: if your name is on it, you understand it, you made the judgment call, you considered who it affects, and you own the result.',
+    more: ['A faster first draft is only useful if it helps the whole job. If someone spends the afternoon correcting it, the work has simply moved. Measure the outcome, not the activity.'],
+    links: [{ href: '/blog/before-you-buy-another-ai-tool', label: 'Before you buy another AI tool, ask this question' }, { href: '/ai-leadership', label: 'AI readiness for leadership teams' }],
+  },
+  {
+    slug: 'what-is-the-bed-framework',
+    q: 'What is the B.E.D. framework?',
+    a: 'The B.E.D. Has Got to Go is Mick Hunt\'s framework for real change. B.E.D. stands for Beliefs, Excuses and Decisions. Its core idea is that most people and organizations do not get rid of their B.E.D., they remake it: a new system or org chart on top of the same beliefs, the same excuses and the same indecision.',
+    more: ['A belief says "we\'re fine." An excuse says "not right now." A decision says what will happen and by when. The framework ends with receipts: one belief, one excuse and one decision, each with a number and a date.'],
+    links: [{ href: '/frameworks/the-bed-has-got-to-go', label: 'The B.E.D. Has Got to Go' }],
+  },
+  {
+    slug: 'what-is-the-70-percent-rule',
+    q: 'What is the 70% rule for decision making?',
+    a: 'The 70% Rule is Mick Hunt\'s decision principle: you only ever need about 70% of the information to make a responsible decision. Waiting for 100% means you never decide. 70% is enough to be responsible but not enough to be comfortable, and leading means acting in that gap.',
+    more: ['Set a checkpoint when you decide, and correct the call in the open if the remaining 30% changes the answer.'],
+    links: [{ href: '/frameworks/the-70-percent-rule', label: 'The 70% Rule' }, { href: '/tools/decision-making', label: 'Try the decision tool' }],
+  },
+  {
+    slug: 'what-is-the-dependability-standard',
+    q: 'What is The Dependability Standard?',
+    a: 'The Dependability Standard is Mick Hunt\'s framework built on one question: what is it like to depend on you? It measures four things: Capacity, Capability, Clarity and Consistency. It anchors his Built to Win keynote.',
+    more: ['Score yourself on each, ask the people who depend on you to score you, and work on the biggest gap.'],
+    links: [{ href: '/frameworks/the-dependability-standard', label: 'The Dependability Standard' }, { href: '/tools/standard-calculator', label: 'Score yourself' }],
+  },
+  {
+    slug: 'what-is-the-power-of-because',
+    q: 'What is The Power of BECAUSE?',
+    a: 'The Power of BECAUSE is Mick Hunt\'s framework for purpose-driven performance. It replaces "why" with BECAUSE. "Why" is a question that invites doubt; BECAUSE is an answer that forces a stand. Leaders anchor their hardest decisions and sacrifices to a BECAUSE bigger than the moment.',
+    more: ['It is the spine of his book, How to Be a Good Leader When You\'ve Never Had One.'],
+    links: [{ href: '/frameworks/the-power-of-because', label: 'The Power of BECAUSE' }],
+  },
+  {
+    slug: 'what-is-the-mick-factor',
+    q: 'What is The MICK Factor?',
+    a: 'The MICK Factor is Mick Hunt\'s foundational mindset framework, named by Les Brown. It stands for a Mindset to dominate, Investing in yourself, Character that holds under pressure, and Keep going when most people quit.',
+    more: [],
+    links: [{ href: '/frameworks/the-mick-factor', label: 'The MICK Factor' }],
+  },
+  {
+    slug: 'what-is-equip-360',
+    q: 'What is E.Q.U.I.P. 360?',
+    a: 'E.Q.U.I.P. 360 is the leadership assessment Mick Hunt built. The name stands for Emotional Quotient Under Intelligent Pressure. It identifies 20 Leadership Identity Types across four families (Regulators, Connectors, Drivers and Strategists) and produces Individual, Team Leader and Team Overview reports.',
+    more: ['It is built to show how a leader behaves under pressure, because that is the version of them the team experiences.'],
+    links: [{ href: '/frameworks/equip-360', label: 'E.Q.U.I.P. 360' }, { href: '/programs/team-development', label: 'Leadership development' }],
+  },
+  {
+    slug: 'what-is-modern-leadership',
+    q: 'What is modern leadership?',
+    a: 'Modern leadership, as Mick Hunt defines it, is leadership that holds a human standard while technology changes the work. It is measured by how dependable a leader is, how visibly they decide, and how well their people perform when the leader is not in the room. Titles and charisma matter less than standards, ownership and emotional intelligence under pressure.',
+    more: ['Mick teaches that leadership is not a privilege. It is an obligation.'],
+    links: [{ href: '/frameworks', label: 'All of Mick\'s frameworks' }],
+  },
+  {
+    slug: 'how-to-lead-with-emotional-intelligence',
+    q: 'How do you lead with emotional intelligence?',
+    a: 'Lead yourself before you lead anyone else. Mick Hunt teaches leaders to recognize their triggers, regulate breath, tone and pace, and choose the response that serves the team rather than the one that relieves the leader. Emotional intelligence is a trainable skill, and it matters most under pressure.',
+    more: [],
+    links: [{ href: '/frameworks/the-emotion-of-leadership', label: 'The Emotion of Leadership' }, { href: '/tools/ei-gap-report', label: 'Take the EI Gap Report' }],
+  },
+  {
+    slug: 'how-to-perform-under-pressure',
+    q: 'How do leaders perform under pressure?',
+    a: 'Pressure does not create character; it reveals preparation. Mick Hunt\'s approach is to identify the few moments that decide the outcome, rehearse the exact words and actions for them out loud, and have a physical routine for when the heart rate climbs.',
+    more: [],
+    links: [{ href: '/frameworks/performing-when-it-matters-most', label: 'Performing Optimally When It Matters Most' }, { href: '/tools/pressure-test', label: 'Take the Pressure Test' }],
+  },
+  {
+    slug: 'how-to-give-difficult-feedback',
+    q: 'How do you give difficult feedback?',
+    a: 'Say the last 10%. Most leaders deliver the first 90% of a hard truth and leave out the part that would change the outcome. Mick Hunt teaches leaders to name the behavior, the impact and the standard plainly, then stay in the conversation long enough to agree on what happens next.',
+    more: [],
+    links: [{ href: '/blog/hard-conversations-without-destroying-relationships', label: 'Hard conversations without destroying relationships' }],
+  },
+  {
+    slug: 'how-to-build-a-high-performing-team',
+    q: 'How do you build a high-performing team?',
+    a: 'Set standards, not expectations. Expectations are what you hope people will do; standards are what they have to do to stay on the team. Mick Hunt adds three more pieces: know each person better than they know themselves, make decisions visibly, and build a team that performs when you are not in the room.',
+    more: [],
+    links: [{ href: '/blog/build-team-that-does-not-need-you', label: 'Build a team that does not need you' }, { href: '/frameworks/four-leadership-traits', label: 'The Four Leadership Traits' }],
+  },
+  {
+    slug: 'difference-between-management-and-leadership',
+    q: 'What is the difference between management and leadership?',
+    a: 'Management keeps the work running. Leadership decides where the work should go and gets people to want to go there. Mick Hunt teaches that anyone can lead regardless of title, because leadership starts with owning decisions, not with a promotion.',
+    more: [],
+    links: [{ href: '/speaking', label: 'You Are a Leader. Regardless of Title.' }],
+  },
+  {
+    slug: 'how-much-does-it-cost-to-book-mick-hunt',
+    q: 'How much does it cost to book Mick Hunt to speak?',
+    a: 'Mick Hunt\'s speaking fee depends on the format, date, location and level of customization. The fastest way to get an exact answer is the booking inquiry at mickhuntofficial.com/speaking. Discounts are available for nonprofits, school districts and military organizations.',
+    more: [],
+    links: [{ href: '/speaking#book', label: 'Check availability' }],
+  },
+];
+
+export const GLOSSARY = [
+  { term: 'The Human Standard', def: 'What leaders still owe each other when a machine can do more of the work: understanding, judgment, care and ownership.', href: '/frameworks/the-human-standard' },
+  { term: 'The B.E.D. Has Got to Go', def: 'Beliefs, Excuses, Decisions. Most people do not get rid of their B.E.D., they just remake it.', href: '/frameworks/the-bed-has-got-to-go' },
+  { term: 'Remaking the bed', def: 'Changing the surface (a new system, comp plan or org chart) while keeping the same beliefs, excuses and indecision underneath.', href: '/frameworks/the-bed-has-got-to-go' },
+  { term: 'Expired truth', def: 'An outdated belief. It was true once, which is why nobody questions it.', href: '/frameworks/the-bed-has-got-to-go' },
+  { term: 'The 70% Rule', def: 'You only need about 70% of the information to decide. Enough to be responsible, not enough to be comfortable.', href: '/frameworks/the-70-percent-rule' },
+  { term: 'Lead Loud', def: 'Decide Loud, Say It Loud, Prove It Loud. Visible, accountable leadership.', href: '/frameworks/lead-loud' },
+  { term: 'The Dependability Standard', def: 'Capacity, Capability, Clarity and Consistency, under one question: what is it like to depend on you?', href: '/frameworks/the-dependability-standard' },
+  { term: 'The MICK Factor', def: 'Mindset to dominate, Invest in yourself, Character, Keep going. Named by Les Brown.', href: '/frameworks/the-mick-factor' },
+  { term: 'The Power of BECAUSE', def: 'Replace "why" with BECAUSE. "Why" invites doubt. BECAUSE forces a stand.', href: '/frameworks/the-power-of-because' },
+  { term: 'E.Q.U.I.P. 360', def: 'Emotional Quotient Under Intelligent Pressure. Mick\'s leadership assessment with 20 Leadership Identity Types in four families.', href: '/frameworks/equip-360' },
+  { term: 'The Emotion of Leadership', def: 'Lead yourself before you lead anyone else. Composure is a trained skill.', href: '/frameworks/the-emotion-of-leadership' },
+  { term: 'The Emotion of Sales', def: 'Win on connection, not pressure. Diagnose the emotion driving the buyer.', href: '/frameworks/the-emotion-of-sales' },
+  { term: 'Performing Optimally When It Matters Most', def: 'Engineer, regulate and rehearse for the moments that decide the outcome.', href: '/frameworks/performing-when-it-matters-most' },
+  { term: 'How You Do Small Things Is How You Do All Things', def: 'Standards are not set in big moments. They are exposed by them.', href: '/frameworks/small-things-all-things' },
+  { term: 'Receipts', def: 'Proof, not opinion. In Mick\'s rooms you do not argue your point. You show your work, with a number and a date.' },
+  { term: 'Composure Under Fire', def: 'Regulating breath, tone and body language in the moments that decide everything. Composure is proof you rehearsed.' },
+  { term: 'Quiet Confidence', def: 'Holding the room without raising your voice. What is left when a leader stops trying to prove themselves and starts serving.' },
+  { term: "Owner's Mindset", def: 'Thinking like the person who signs the check, even when you do not. Owners do not wait for permission.' },
+  { term: 'Discretionary Effort', def: 'The work people give when they choose to, not when they have to. Culture is the gap between the two.' },
+  { term: 'Leadership Tax', def: 'The comfort, popularity or sleep a leader pays to make the hard call. Pay it anyway.' },
+  { term: 'Trust Equity', def: 'The credibility a leader builds or burns every time they keep or break their word.' },
+  { term: 'Emotional Hygiene', def: 'Resetting your emotional state before you walk into the room. Nobody notices until you skip it.' },
+  { term: 'Coaching Up', def: 'Giving the leader above you the truth they need in a way they can receive it.' },
+  { term: 'Coaching Down', def: 'Elevating your people until they no longer need you in the room.' },
+  { term: 'The Last 10%', def: 'The part of a hard truth most leaders leave out. It is the part that changes the outcome.' },
+  { term: 'Standards Over Expectations', def: 'Expectations are what you hope people will do. Standards are what they have to do to stay on the team.' },
+  { term: 'The 1% Rule', def: 'Getting one percent better at the things nobody is watching, compounded over a year.' },
+  { term: 'The Sales Athlete', def: 'A rep who treats the pipeline like a competitive season: tape study, conditioning, rehearsal and a game-day routine.' },
+  { term: "Buyer's Truth", def: 'The real reason behind the deal that the buyer almost never says on the first call.' },
+  { term: 'Pipeline Hygiene', def: 'Clean stages, clean dates, clean next steps. The only pipeline you can forecast.' },
+  { term: 'Closing With Conviction', def: 'Selling from your BECAUSE, not from a script.' },
+];

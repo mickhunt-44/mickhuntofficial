@@ -1,0 +1,11 @@
+---
+import ToolShell from '../../components/ToolShell.astro';
+import QuizTool from '../../components/QuizTool.astro';
+import { EI } from '../../data/tools.js';
+---
+<ToolShell slug="ei-gap-report" title="EI Gap Report: Free Emotional Intelligence Test" description="Free emotional intelligence assessment from Mick Hunt. 12 leadership situations score your self-awareness, regulation, empathy under stress and social navigation.">
+  <QuizTool id="ei" mode="score" tool="ei-gap-report" data={EI}>
+    <h2 class="h3">Where is your EQ costing you?</h2>
+    <p>Twelve situations across four dimensions: self-awareness, emotional regulation, empathy under stress and social navigation. You will get a score, your biggest gap, and one move to close it.</p>
+  </QuizTool>
+</ToolShell>

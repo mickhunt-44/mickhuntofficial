@@ -1,0 +1,40 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import Field from '../../components/Field.astro';
+import CrmForm from '../../components/CrmForm.astro';
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Programs', href: '/programs' }, { name: 'The Power Circle', href: '/programs/power-circle' }];
+---
+<Base title="The Power Circle" description="The Power Circle is Mick Hunt's small, application-only room for proven leaders. Access, proximity and elevation, with direct guidance from Mick." crumbs={crumbs}>
+  <PageHero eyebrow="By application only" title="The Power" gold="Circle." lede="A small, high-trust room for leaders who have already proven they can build. Access, proximity and elevation, with direct guidance from Mick." />
+  <section class="section">
+    <div class="wrap row" style="align-items:flex-start">
+      <div class="stack">
+        <h2 style="font-size:clamp(32px,3.6vw,44px)">You are the smartest person in most rooms. <span class="gold">That is the problem.</span></h2>
+        <p class="lede">The Power Circle puts you in a room where that is no longer true. Peers who will tell you the last 10%. A standard you have to rise to. And Mick in the room.</p>
+        <ul class="checks">
+          <li><b style="color:var(--bone)">Access.</b> Direct time with Mick on the decisions in front of you.</li>
+          <li><b style="color:var(--bone)">Proximity.</b> A small group of leaders you would never meet in an open program.</li>
+          <li><b style="color:var(--bone)">Elevation.</b> A standard that holds you accountable, with receipts.</li>
+        </ul>
+        <p class="muted small">Membership is limited and every applicant speaks with Mick's team first. Details, including investment, are shared on that call.</p>
+      </div>
+      <div class="form-box">
+        <h2 style="font-family:var(--body);text-transform:none;font-size:22px;font-weight:800;letter-spacing:0;margin-bottom:20px">Apply for The Power Circle</h2>
+        <CrmForm form="power_circle" submit="Submit application" doneTitle="Application received." doneText="Mick's team reviews every application personally. If it is a fit, you will hear from us to schedule a call.">
+          <Field name="first_name" label="First name" required autocomplete="given-name" />
+          <Field name="last_name" label="Last name" required autocomplete="family-name" />
+          <Field name="email" label="Email" type="email" required full autocomplete="email" />
+          <Field name="phone" label="Phone" type="tel" autocomplete="tel" />
+          <Field name="company" label="Company" required autocomplete="organization" />
+          <Field name="role" label="Your role" full />
+          <Field name="linkedin" label="LinkedIn URL" type="url" full />
+          <Field name="current_situation" label="Where are you right now in your business or career?" type="textarea" full required />
+          <Field name="goals" label="What do you want the next 12 months to look like?" type="textarea" full required />
+          <Field name="investment_readiness" label="Are you ready to invest in yourself this year?" type="select" full required options={['Yes, I am ready now', 'Yes, within the next 90 days', 'I want to learn more first']} />
+          <Field name="how_heard" label="How did you hear about The Power Circle?" full />
+        </CrmForm>
+      </div>
+    </div>
+  </section>
+</Base>

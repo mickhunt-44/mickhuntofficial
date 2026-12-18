@@ -1,0 +1,51 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { POSTS, fmtDate } from '../../lib/blog.js';
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Articles', href: '/blog' }];
+const cats = [...new Set(POSTS.map((p) => p.category))];
+const [lead, ...rest] = POSTS;
+---
+<Base title="Leadership Articles" description="Articles by Mick Hunt on leadership, AI, emotional intelligence, team building, sales and mindset." crumbs={crumbs}>
+  <PageHero eyebrow="Articles" title="Leadership," gold="unplugged." lede="Short reads on the decisions, standards and habits that separate leaders people follow from leaders people tolerate." />
+  <section class="section" style="padding-top:56px">
+    <div class="wrap stack-lg">
+      <a class="card solid" href={`/blog/${lead.slug}`} style="padding:44px">
+        <span class="tag new">Latest · {lead.category} · {lead.minutes} min read</span>
+        <h2 style="font-size:clamp(32px,4vw,50px)">{lead.title}</h2>
+        <p style="font-size:19px;max-width:760px">{lead.description}</p>
+        <span class="link-arrow">Read the article</span>
+      </a>
+      <div class="btn-row" role="group" aria-label="Filter by topic">
+        <button class="pill filter" type="button" data-cat="all" aria-pressed="true" style="background:var(--gold);color:var(--midnight);cursor:pointer">All</button>
+        {cats.map((c) => <button class="pill filter" type="button" data-cat={c} aria-pressed="false" style="background:none;cursor:pointer">{c}</button>)}
+      </div>
+      <div class="grid" style="--min:300px" id="posts">
+        {rest.map((p) => (
+          <a class="card" href={`/blog/${p.slug}`} data-cat={p.category}>
+            <span class="tag">{p.category} · {p.minutes} min read</span>
+            <h3 style="font-family:var(--body);text-transform:none;font-weight:800;font-size:21px;line-height:1.28;letter-spacing:0">{p.title}</h3>
+            <p>{p.description}</p>
+            <span class="small muted push">{fmtDate(p.published_at)}</span>
+          </a>
+        ))}
+      </div>
+    </div>
+  </section>
+  <script>
+    const btns = document.querySelectorAll('.filter');
+    btns.forEach((b) =>
+      b.addEventListener('click', () => {
+        btns.forEach((x) => {
+          const on = x === b;
+          x.setAttribute('aria-pressed', String(on));
+          x.style.background = on ? 'var(--gold)' : 'none';
+          x.style.color = on ? 'var(--midnight)' : 'var(--gold)';
+        });
+        document.querySelectorAll('#posts [data-cat]').forEach((c) => {
+          c.hidden = b.dataset.cat !== 'all' && c.dataset.cat !== b.dataset.cat;
+        });
+      })
+    );
+  </script>
+</Base>

@@ -1,0 +1,29 @@
+---
+import Base from '../layouts/Base.astro';
+---
+<Base title="Unsubscribe" description="Unsubscribe from Mick Hunt's emails." noindex>
+  <section class="section">
+    <div class="narrow stack" style="max-width:640px">
+      <h1 class="h2">Unsubscribe</h1>
+      <p class="lede">Enter your email and we will stop sending you the weekly note. No hard feelings.</p>
+      <form id="unsub" class="stack" style="gap:14px">
+        <div class="field"><label for="u-email">Email</label><input id="u-email" type="email" name="email" required autocomplete="email" /></div>
+        <div class="btn-row"><button class="btn btn-gold" type="submit">Unsubscribe</button></div>
+        <p class="form-status" role="status"></p>
+      </form>
+    </div>
+  </section>
+  <script>
+    import { SUPABASE } from '../lib/site.js';
+    const f = document.getElementById('unsub') as HTMLFormElement;
+    const input = f.querySelector('input') as HTMLInputElement;
+    const q = new URLSearchParams(location.search).get('email');
+    if (q) input.value = q;
+    f.addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const s = f.querySelector('.form-status')!;
+      const r = await fetch(`${SUPABASE.url}/rest/v1/rpc/site_unsubscribe`, { method: 'POST', headers: { 'Content-Type': 'application/json', apikey: SUPABASE.key }, body: JSON.stringify({ p_email: input.value }) });
+      s.textContent = r.ok ? 'Done. You are unsubscribed.' : 'Something went wrong. Please try again or contact us.';
+    });
+  </script>
+</Base>

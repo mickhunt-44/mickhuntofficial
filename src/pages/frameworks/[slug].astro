@@ -1,0 +1,68 @@
+---
+import Base from '../../layouts/Base.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { FRAMEWORKS } from '../../data/frameworks.js';
+import { KEYNOTES } from '../../data/content.js';
+import { POSTS } from '../../lib/blog.js';
+import { definedTermSchema } from '../../lib/schema.js';
+export function getStaticPaths() {
+  return FRAMEWORKS.map((f) => ({ params: { slug: f.slug }, props: { f } }));
+}
+const { f } = Astro.props;
+const keynote = KEYNOTES.find((k) => k.framework === f.slug);
+const posts = POSTS.filter((p) => p.frameworks.includes(f.slug)).slice(0, 3);
+const others = FRAMEWORKS.filter((x) => x.slug !== f.slug).slice(0, 3);
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Frameworks', href: '/frameworks' }, { name: f.name, href: `/frameworks/${f.slug}` }];
+---
+<Base title={`${f.name}: Mick Hunt's Framework`} description={f.def.length > 158 ? f.def.slice(0, f.def.lastIndexOf(' ', 152)) + '...' : f.def} crumbs={crumbs} jsonld={[definedTermSchema(f)]} type="article">
+  <section class="page-hero">
+    <div class="wrap stack" style="max-width:900px">
+      <p class="eyebrow">{f.badge || 'Framework'}</p>
+      <h1 style="font-size:clamp(42px,6vw,76px)">{f.name}</h1>
+      <p class="lede" style="font-size:22px;color:var(--bone)">{f.short}</p>
+    </div>
+  </section>
+  <section class="section" style="padding-top:64px">
+    <div class="narrow stack-lg">
+      <div class="card solid" style="border-left:3px solid var(--gold)">
+        <p class="eyebrow" style="font-size:12px">Definition</p>
+        <p style="font-size:19px;color:var(--bone);line-height:1.65">{f.def}</p>
+      </div>
+      <div class="prose">{f.body.map((p) => <p>{p}</p>)}</div>
+      {f.quote && <p class="pull">"{f.quote}"</p>}
+      <div class="grid" style="--min:220px">
+        {f.parts.map((p, i) => (
+          <div class="card">
+            <span class="num">{String(i + 1).padStart(2, '0')}</span>
+            <h2 class="h3" style="font-size:24px">{p.name}</h2>
+            <p>{p.text}</p>
+          </div>
+        ))}
+      </div>
+      {f.use && (
+        <div class="card solid">
+          <p class="eyebrow" style="font-size:12px">Use it this week</p>
+          <ol class="prose" style="margin:0;padding-left:1.3em;font-size:17px">{f.use.map((u) => <li>{u}</li>)}</ol>
+        </div>
+      )}
+      <div class="btn-row">
+        {f.tool && <a class="btn btn-gold" href={`/tools/${f.tool}`}>Try the free tool</a>}
+        {f.cta && <a class="btn btn-gold" href={f.cta.href}>{f.cta.label}</a>}
+        {keynote && <a class="btn btn-outline" href={`/speaking#${keynote.slug}`}>The keynote: {keynote.title}</a>}
+        {!keynote && !f.cta && <a class="btn btn-outline" href="/speaking#book">Bring this to your team</a>}
+      </div>
+      {posts.length > 0 && (
+        <div class="stack">
+          <h2 style="font-size:28px">Read more</h2>
+          {posts.map((p) => <a class="link-arrow" href={`/blog/${p.slug}`}>{p.title}</a>)}
+        </div>
+      )}
+      <hr class="divider" />
+      <div class="stack">
+        <h2 style="font-size:28px">More frameworks</h2>
+        <div class="grid" style="--min:220px">{others.map((o) => <a class="card" href={`/frameworks/${o.slug}`}><h3 style="font-size:22px">{o.name}</h3><p>{o.short}</p></a>)}</div>
+      </div>
+    </div>
+  </section>
+  <CtaBand />
+</Base>

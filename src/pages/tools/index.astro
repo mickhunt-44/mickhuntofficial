@@ -1,0 +1,21 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import { TOOLS } from '../../data/tools.js';
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Free tools', href: '/tools' }];
+---
+<Base title="Free Leadership Tools" description="Free leadership tools from Mick Hunt: the Pressure Test, EI Gap Report, B.E.D. Check, Dependability Score, 70% Decision Tool, Time Leak and Sales Comp calculators." crumbs={crumbs}>
+  <PageHero eyebrow="Free tools" title="Find the gap." gold="Then close it." lede="Seven tools built on Mick's frameworks. No login. Your results show up right away." />
+  <section class="section">
+    <div class="wrap grid" style="--min:300px">
+      {TOOLS.map((t) => (
+        <a class="card" href={`/tools/${t.slug}`}>
+          <span class="tag">{t.kind} · {t.time}</span>
+          <h2 class="h3" style="font-size:28px">{t.name}</h2>
+          <p>{t.short}</p>
+          <span class="link-arrow push">Start</span>
+        </a>
+      ))}
+    </div>
+  </section>
+</Base>

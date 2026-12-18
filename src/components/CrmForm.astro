@@ -1,0 +1,18 @@
+---
+// Wraps fields in a form that posts to the CRM (site_submit). Shows a thank-you panel after.
+const { form, submit = 'Send', doneTitle = 'Got it.', doneText = 'Thank you. You will hear back soon.', extra = null, note = null } = Astro.props;
+const id = 'done-' + form + '-' + Math.random().toString(36).slice(2, 6);
+---
+<form class="form" data-form={form} data-done-target={id} data-extra={extra ? JSON.stringify(extra) : undefined} novalidate={false}>
+  <slot />
+  <input class="hp" tabindex="-1" autocomplete="off" name="website_url" aria-hidden="true" />
+  <div class="full btn-row">
+    <button class="btn btn-gold btn-lg" type="submit">{submit}</button>
+    {note && <span class="small muted">{note}</span>}
+  </div>
+  <p class="form-status" role="status" aria-live="polite"></p>
+</form>
+<div class="form-done" id={id}>
+  <h3 class="h3">{doneTitle}</h3>
+  <p class="lede" style="margin-top:12px">{doneText}</p>
+</div>

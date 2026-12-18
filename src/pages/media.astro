@@ -1,0 +1,42 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Field from '../components/Field.astro';
+import CrmForm from '../components/CrmForm.astro';
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Media', href: '/media' }];
+const topics = [
+  'What AI is exposing about leadership, and what leaders still owe their people',
+  'How to lead when you never had a leader to learn from',
+  'Why most companies "transform" by remaking the bed',
+  'The 70% Rule: why leaders fail from deciding late, not deciding wrong',
+  'What Les Brown, Daymond John, Chris Voss and Robert Irvine taught him',
+  'Building an AI company in property and casualty insurance',
+];
+---
+<Base title="Media and Press" description="Media resources for Mick Hunt: interview topics, bios, photos and a press request form." crumbs={crumbs}>
+  <PageHero eyebrow="Media" title="Interviews, quotes" gold="and press." lede="Mick is available for interviews, podcasts, panels and expert commentary on leadership, AI and high performance." />
+  <section class="section">
+    <div class="wrap row" style="align-items:flex-start">
+      <div class="stack">
+        <h2 style="font-size:36px">Interview topics</h2>
+        <ul class="checks">{topics.map((t) => <li>{t}</li>)}</ul>
+        <div class="card solid" style="margin-top:12px">
+          <h3 style="font-family:var(--body);text-transform:none;font-size:19px;font-weight:800;letter-spacing:0">Bios and photos</h3>
+          <p>Short and medium bios, an introduction script and photos live in the speaker kit.</p>
+          <a class="link-arrow" href="/speaker-kit">Open the speaker kit</a>
+        </div>
+      </div>
+      <div class="form-box">
+        <h2 style="font-family:var(--body);text-transform:none;font-size:22px;font-weight:800;letter-spacing:0;margin-bottom:20px">Media request</h2>
+        <CrmForm form="media" submit="Send request" doneTitle="Request received." doneText="Mick's team will get back to you about your request.">
+          <Field name="name" label="Name" required autocomplete="name" />
+          <Field name="email" label="Email" type="email" required autocomplete="email" />
+          <Field name="company" label="Outlet or show" required />
+          <Field name="deadline" label="Deadline" type="date" />
+          <Field name="request_type" label="Type of request" type="select" full options={['Interview', 'Podcast guest appearance', 'Expert quote', 'Panel or moderator', 'Other']} />
+          <Field name="message" label="Details" type="textarea" full required />
+        </CrmForm>
+      </div>
+    </div>
+  </section>
+</Base>

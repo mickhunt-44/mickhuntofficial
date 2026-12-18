@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import Video from '../components/Video.astro';
+import Field from '../components/Field.astro';
+import CrmForm from '../components/CrmForm.astro';
+import { VIDEOS, LINKS } from '../lib/site.js';
+import { bySlug } from '../data/frameworks.js';
+import { serviceSchema } from '../lib/schema.js';
+const hs = bySlug['the-human-standard'];
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'AI + Leadership', href: '/ai-leadership' }];
+const steps = [
+  { n: '01', t: 'Start with the work', d: 'Name the work that needs to get better and how you will know it did. Before any tool, any demo, any license.' },
+  { n: '02', t: 'Map who it touches', d: 'Walk the real workflow with the people who do it, including every workaround they have quietly built.' },
+  { n: '03', t: 'Set the human standard', d: 'Write down what your people still own when AI helps: understanding, judgment, care and ownership.' },
+  { n: '04', t: 'Pilot, measure, decide', d: 'Run one use case against one outcome. Keep it, change it or kill it, out loud. That is The 70% Rule.' },
+];
+---
+<Base title="AI and Leadership Speaker" description="Mick Hunt builds AI and builds leaders. Keynotes and working sessions that help leadership teams decide what AI should do and what only people can." crumbs={crumbs} jsonld={[serviceSchema('AI readiness for leadership teams', 'Keynotes and working sessions that help leadership teams adopt AI with a human standard.', '/ai-leadership')]}>
+  <section class="section" style="padding-top:56px">
+    <div class="wrap row">
+      <div class="stack">
+        <p class="eyebrow">AI + Leadership</p>
+        <h1 style="font-size:clamp(44px,6vw,80px)">AI raised the floor. <span class="gold">Leaders set the ceiling.</span></h1>
+        <p class="lede">Mick Hunt founded The Intelligent Agent, an AI platform for property and casualty insurance. He knows what the machine can do because he builds it. That is exactly why he teaches what it can't.</p>
+        <div class="btn-row">
+          <a class="btn btn-gold btn-lg" href="#talk">Talk to Mick's team</a>
+          <a class="btn btn-ghost btn-lg" href="#masterclass">Watch the masterclass</a>
+        </div>
+      </div>
+      <div style="flex-grow:1.3" id="masterclass">
+        <Video url={VIDEOS.humanStandard} still="/img/human-standard-still.webp" alt="Mick Hunt delivering The Human Standard masterclass" title="The Human Standard masterclass" label="The Human Standard masterclass · 4:46" eager />
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-navy">
+    <div class="wrap stack-lg">
+      <div class="stack" style="max-width:820px">
+        <p class="eyebrow">The Human Standard</p>
+        <h2>When anyone can sound smart, <span class="gold">sounding smart stops being the job.</span></h2>
+        <p class="lede">Harvard and BCG handed 758 consultants AI. The weakest performers jumped 43%. The question every leadership team now has to answer: as technology becomes more capable, what will we demand of ourselves?</p>
+      </div>
+      <div class="grid" style="--min:240px">
+        {hs.parts.map((p, i) => (
+          <div class="card">
+            <span class="num">0{i + 1}</span>
+            <h3>{p.name}</h3>
+            <p>{p.text}</p>
+          </div>
+        ))}
+      </div>
+      <a class="link-arrow" href="/frameworks/the-human-standard">The full framework</a>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap stack-lg">
+      <div class="stack" style="max-width:780px">
+        <p class="eyebrow">How Mick works with leadership teams</p>
+        <h2>Before you buy another AI tool, <span class="gold">ask this question.</span></h2>
+        <p class="lede">What work needs to get better, and how will we know it did? Mick's AI readiness sessions start there, then build the standard your people will hold.</p>
+      </div>
+      <div class="grid" style="--min:250px">
+        {steps.map((s) => <div class="card"><span class="num">{s.n}</span><h3>{s.t}</h3><p>{s.d}</p></div>)}
+      </div>
+      <div class="grid" style="--min:300px">
+        <div class="card solid"><span class="tag">Keynote</span><h3>The Human Standard</h3><p>For all-hands, conferences and AI summits. 45 to 60 minutes.</p><a class="link-arrow push" href="/speaking#the-human-standard">Keynote details</a></div>
+        <div class="card solid"><span class="tag">Working session</span><h3>AI readiness for leaders</h3><p>A half-day with your executive team to pick the first use cases, set the standard and assign owners.</p><a class="link-arrow push" href="#talk">Ask about a session</a></div>
+        <div class="card solid"><span class="tag">For P&amp;C insurance</span><h3>The Intelligent Agent</h3><p>AI agents built for property and casualty insurance agencies, from the company Mick founded.</p><a class="link-arrow push" href={LINKS.tia} rel="noopener">Visit The Intelligent Agent</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-navy" id="talk" style="scroll-margin-top:80px">
+    <div class="narrow stack-lg" style="max-width:920px">
+      <div class="stack" style="text-align:center;align-items:center">
+        <p class="eyebrow">Get your team AI-ready</p>
+        <h2>Where is your team with AI?</h2>
+        <p class="lede">Tell us where you are. Mick's team will come back with the right next step: a keynote, a working session, or a straight answer.</p>
+      </div>
+      <div class="form-box">
+        <CrmForm form="ai_readiness" submit="Send" doneTitle="Got it." doneText="Mick's team will review where you are and come back with a recommended next step.">
+          <Field name="first_name" label="First name" required autocomplete="given-name" />
+          <Field name="last_name" label="Last name" required autocomplete="family-name" />
+          <Field name="email" label="Work email" type="email" required autocomplete="email" />
+          <Field name="company" label="Company" required autocomplete="organization" />
+          <Field name="title" label="Your role" />
+          <Field name="team_size" label="Company size" type="select" options={['1 to 10', '11 to 50', '51 to 200', '201 to 1,000', '1,000+']} />
+          <Field name="ai_stage" label="Where are you with AI today?" type="select" full options={['Not using it yet', 'Individuals experimenting on their own', 'A few tools in use, no plan', 'Rolling it out with a plan', 'Using it widely and want a standard']} />
+          <Field name="message" label="What do you want AI to change in your business?" type="textarea" full />
+        </CrmForm>
+      </div>
+    </div>
+  </section>
+</Base>

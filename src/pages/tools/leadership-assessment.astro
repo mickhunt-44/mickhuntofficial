@@ -1,0 +1,11 @@
+---
+import ToolShell from '../../components/ToolShell.astro';
+import QuizTool from '../../components/QuizTool.astro';
+import { BED } from '../../data/tools.js';
+---
+<ToolShell slug="leadership-assessment" title="The B.E.D. Check: Free Leadership Assessment" description="Free leadership assessment from Mick Hunt. 12 statements reveal whether beliefs, excuses or decisions are holding you back.">
+  <QuizTool id="bed" mode="likert" tool="leadership-assessment" data={BED}>
+    <h2 class="h3">Are you getting rid of the bed, or just remaking it?</h2>
+    <p>Twelve statements. Answer how it really is, not how you want it to be. You will see which letter of B.E.D. (Beliefs, Excuses or Decisions) is keeping you stuck.</p>
+  </QuizTool>
+</ToolShell>

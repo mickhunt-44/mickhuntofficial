@@ -1,0 +1,14 @@
+---
+// Still image that turns into a player when a video URL exists in VIDEOS.
+const { url = null, still, alt, title, ratio = '16 / 9', label = null, id = null, position = 'center', eager = false } = Astro.props;
+const boxId = id || 'v-' + Math.random().toString(36).slice(2, 8);
+---
+<div class="media" id={boxId} style={`aspect-ratio:${ratio}`}>
+  <img src={still} alt={alt} loading={eager ? 'eager' : 'lazy'} style={`object-position:${position}`} />
+  {url ? (
+    <button class="play" type="button" data-video={url} data-target={boxId} data-title={title} aria-label={`Play ${title}`}>
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="#0A0E1A" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4" /></svg>
+    </button>
+  ) : null}
+  {label && <div class="label">{label}</div>}
+</div>
