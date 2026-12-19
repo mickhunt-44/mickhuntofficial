@@ -7,7 +7,7 @@ const cats = [...new Set(POSTS.map((p) => p.category))];
 const [lead, ...rest] = POSTS;
 ---
 <Base title="Leadership Articles" description="Articles by Mick Hunt on leadership, AI, emotional intelligence, team building, sales and mindset." crumbs={crumbs}>
-  <PageHero eyebrow="Articles" title="Leadership," gold="unplugged." lede="Short reads on the decisions, standards and habits that separate leaders people follow from leaders people tolerate." />
+  <PageHero image="/img/ai-mick-studio.webp" pos="50% 25%" eyebrow="Articles" title="Leadership," gold="unplugged." lede="Short reads on the decisions, standards and habits that separate leaders people follow from leaders people tolerate." />
   <section class="section" style="padding-top:56px">
     <div class="wrap stack-lg">
       <a class="card solid" href={`/blog/${lead.slug}`} style="padding:44px">

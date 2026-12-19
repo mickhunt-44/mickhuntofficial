@@ -67,33 +67,6 @@ export const SPEAKING_FAQ = [
   { q: 'What does Mick need from us?', a: 'A prep call, a clear picture of your audience and outcome, and a handheld or lavalier mic. Mick runs Q&A throughout the talk rather than only at the end, so a roaming mic helps.' },
 ];
 
-export const PROGRAMS = [
-  {
-    slug: 'team-development',
-    name: 'Leadership development for your team',
-    kicker: 'Company-exclusive',
-    short: 'Programs built around one company, never a mixed cohort, powered by the E.Q.U.I.P. 360 assessment.',
-  },
-  {
-    slug: 'ai-readiness',
-    name: 'AI readiness for leadership teams',
-    kicker: 'AI + Leadership',
-    short: 'Decide what AI should do in your business, what only people can do, and the standard for both.',
-    href: '/ai-leadership',
-  },
-  {
-    slug: 'power-circle',
-    name: 'The Power Circle',
-    kicker: 'By application',
-    short: 'A small, high-trust room of proven leaders, with direct access to Mick.',
-  },
-  {
-    slug: 'mentorship',
-    name: 'Mick Factor Mentorship',
-    kicker: 'Two spots. No fee.',
-    short: 'Mick personally mentors two leaders at a time. Apply if you are ready to be pushed.',
-  },
-];
 
 // Question pages at /q/<slug>. Answers are written to be quoted.
 export const QUESTIONS = [

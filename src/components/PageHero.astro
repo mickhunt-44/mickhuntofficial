@@ -1,13 +1,27 @@
 ---
-const { eyebrow, title, gold = '', lede = '' } = Astro.props;
+const { eyebrow, title, gold = '', lede = '', image = null, pos = 'center' } = Astro.props;
 ---
-<section class="page-hero">
-  <div class="wrap">
-    <div class="stack">
-      {eyebrow && <p class="eyebrow">{eyebrow}</p>}
-      <h1>{title} {gold && <span class="gold">{gold}</span>}</h1>
-      {lede && <p class="lede">{lede}</p>}
-      <slot />
+{image ? (
+  <section class="photo-hero" style="min-height:min(560px,72vh)">
+    <img src={image} alt="" fetchpriority="high" style={`object-position:${pos}`} />
+    <div class="inner wrap" style="padding-top:120px;padding-bottom:64px">
+      <div class="copy">
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        <h1 style="font-size:clamp(48px,7vw,96px)">{title} {gold && <span class="gold">{gold}</span>}</h1>
+        {lede && <p class="lede" style="color:var(--bone)">{lede}</p>}
+        <slot />
+      </div>
     </div>
-  </div>
-</section>
+  </section>
+) : (
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="stack">
+        {eyebrow && <p class="eyebrow">{eyebrow}</p>}
+        <h1>{title} {gold && <span class="gold">{gold}</span>}</h1>
+        {lede && <p class="lede">{lede}</p>}
+        <slot />
+      </div>
+    </div>
+  </section>
+)}

@@ -61,7 +61,7 @@ export const CREDENTIALS = [
 export const NAV = [
   { href: '/speaking', label: 'Speaking' },
   { href: '/ai-leadership', label: 'AI + Leadership' },
-  { href: '/programs', label: 'Programs' },
+  { href: '/programs', label: 'Work with Mick' },
   { href: '/book', label: 'Book' },
   { href: '/podcast', label: 'Podcast' },
   { href: '/about', label: 'About' },
@@ -72,10 +72,11 @@ export const FOOTER = [
     title: 'Work with Mick',
     links: [
       { href: '/speaking', label: 'Keynotes' },
-      { href: '/programs', label: 'Leadership development' },
-      { href: '/ai-leadership', label: 'AI + Leadership' },
+      { href: '/programs/ai-consulting', label: 'AI consulting and engineering' },
+      { href: '/programs/team-development', label: 'Leadership development' },
+      { href: '/programs/brand-building', label: 'Brand building' },
+      { href: '/programs/keynote-coaching', label: 'Keynote coaching' },
       { href: '/programs/power-circle', label: 'The Power Circle' },
-      { href: '/programs/mentorship', label: 'Mick Factor Mentorship' },
       { href: '/speaker-kit', label: 'Speaker kit' },
     ],
   },

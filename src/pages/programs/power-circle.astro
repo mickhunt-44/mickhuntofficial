@@ -1,36 +1,85 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PageHero from '../../components/PageHero.astro';
 import Field from '../../components/Field.astro';
 import CrmForm from '../../components/CrmForm.astro';
-const crumbs = [{ name: 'Home', href: '/' }, { name: 'Programs', href: '/programs' }, { name: 'The Power Circle', href: '/programs/power-circle' }];
+import { offerBySlug } from '../../data/offers.js';
+const o = offerBySlug['power-circle'];
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Work with Mick', href: '/programs' }, { name: 'The Power Circle', href: '/programs/power-circle' }];
+const scores = [
+  { name: 'score_mindset', label: 'Mindset to dominate' },
+  { name: 'score_invest', label: 'Invest in yourself' },
+  { name: 'score_character', label: 'Character' },
+  { name: 'score_keep_going', label: 'Keep going' },
+];
+const ten = Array.from({ length: 10 }, (_, i) => String(i + 1));
+const mentors = [
+  ['Les Brown', 'Trained him and named The MICK Factor.'],
+  ['Daymond John', 'Built a global brand out of his mother\'s house in Queens.'],
+  ['Chris Voss', 'Taught him excuses die when something is on the line.'],
+  ['Robert Irvine', 'Taught him every decision should bring impact.'],
+];
 ---
-<Base title="The Power Circle" description="The Power Circle is Mick Hunt's small, application-only room for proven leaders. Access, proximity and elevation, with direct guidance from Mick." crumbs={crumbs}>
-  <PageHero eyebrow="By application only" title="The Power" gold="Circle." lede="A small, high-trust room for leaders who have already proven they can build. Access, proximity and elevation, with direct guidance from Mick." />
+<Base title="The Power Circle: Mentorship with Mick Hunt" description="The Power Circle is Mick Hunt's mentorship program: direct mentorship, a small circle of proven leaders, and introductions to the rooms that move careers. By application." crumbs={crumbs}>
+  <section class="photo-hero">
+    <img src="/img/daymond-john.webp" alt="" fetchpriority="high" style="object-position:50% 30%" />
+    <div class="inner wrap">
+      <div class="copy">
+        <p class="eyebrow">The Power Circle · By application only</p>
+        <h1>The room <span class="gold">changes everything.</span></h1>
+        <p class="lede" style="color:var(--bone)">{o.promise}</p>
+        <div class="btn-row"><a class="btn btn-gold btn-lg" href="#apply">Apply now</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section gold-band">
+    <div class="wrap"><p class="statement">You are the smartest person in most rooms. <span class="gold">That is the problem.</span></p></div>
+  </section>
+
   <section class="section">
-    <div class="wrap row" style="align-items:flex-start">
+    <div class="wrap stack-lg">
+      <div class="stack" style="max-width:760px"><p class="eyebrow">What you get</p><h2>Mentorship. Access. <span class="gold">Doors.</span></h2></div>
+      <div class="outcomes">
+        <div><span class="n">01</span><div><h3>Direct mentorship</h3><p>Time with Mick on the real decisions in front of you. Straight answers, including the last 10% most people will not say.</p></div></div>
+        <div><span class="n">02</span><div><h3>The MICK Factor standard</h3><p>Mindset to dominate, invest in yourself, character, keep going. You will be held to it, with receipts.</p></div></div>
+        <div><span class="n">03</span><div><h3>Doors opened</h3><p>Introductions to the people, rooms and stages that can move your career, when you are ready for them.</p></div></div>
+        <div><span class="n">04</span><div><h3>A small circle</h3><p>A handful of proven leaders who will push you, cover for you and tell you the truth.</p></div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section bg-navy">
+    <div class="wrap row">
+      <figure><img class="rounded" src="/img/les-brown-book.webp" alt="Les Brown and Mick Hunt" loading="lazy" style="width:100%;aspect-ratio:7/6;object-fit:cover" /><figcaption>Les Brown and Mick.</figcaption></figure>
       <div class="stack">
-        <h2 style="font-size:clamp(32px,3.6vw,44px)">You are the smartest person in most rooms. <span class="gold">That is the problem.</span></h2>
-        <p class="lede">The Power Circle puts you in a room where that is no longer true. Peers who will tell you the last 10%. A standard you have to rise to. And Mick in the room.</p>
-        <ul class="checks">
-          <li><b style="color:var(--bone)">Access.</b> Direct time with Mick on the decisions in front of you.</li>
-          <li><b style="color:var(--bone)">Proximity.</b> A small group of leaders you would never meet in an open program.</li>
-          <li><b style="color:var(--bone)">Elevation.</b> A standard that holds you accountable, with receipts.</li>
-        </ul>
-        <p class="muted small">Membership is limited and every applicant speaks with Mick's team first. Details, including investment, are shared on that call.</p>
+        <p class="eyebrow">Why this exists</p>
+        <h2 style="font-size:clamp(36px,4.2vw,56px)">Somebody opened the door for Mick. <span class="gold">Now he holds it open.</span></h2>
+        <ul class="dash">{mentors.map(([n, t]) => <li><b>{n}.</b> {t}</li>)}</ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="apply" style="scroll-margin-top:80px">
+    <div class="wrap row" style="align-items:flex-start">
+      <div class="stack" style="position:sticky;top:110px">
+        <p class="eyebrow">Apply</p>
+        <h2 style="font-size:clamp(40px,4.6vw,60px)">Be honest. <span class="gold">The lowest score is where the work starts.</span></h2>
+        <p class="lede">Membership is small and every applicant is reviewed personally. If it is a fit, Mick's team will set up a call and walk you through the details, including investment.</p>
       </div>
       <div class="form-box">
-        <h2 style="font-family:var(--body);text-transform:none;font-size:22px;font-weight:800;letter-spacing:0;margin-bottom:20px">Apply for The Power Circle</h2>
-        <CrmForm form="power_circle" submit="Submit application" doneTitle="Application received." doneText="Mick's team reviews every application personally. If it is a fit, you will hear from us to schedule a call.">
+        <CrmForm form="power_circle" submit="Submit application" doneTitle="Application received." doneText="Mick reviews every application personally. If it is a fit, his team will reach out to set up a call. Either way, keep going.">
           <Field name="first_name" label="First name" required autocomplete="given-name" />
           <Field name="last_name" label="Last name" required autocomplete="family-name" />
-          <Field name="email" label="Email" type="email" required full autocomplete="email" />
+          <Field name="email" label="Email" type="email" required autocomplete="email" />
           <Field name="phone" label="Phone" type="tel" autocomplete="tel" />
-          <Field name="company" label="Company" required autocomplete="organization" />
-          <Field name="role" label="Your role" full />
+          <Field name="company" label="Company" autocomplete="organization" />
+          <Field name="role" label="Your role" />
           <Field name="linkedin" label="LinkedIn URL" type="url" full />
-          <Field name="current_situation" label="Where are you right now in your business or career?" type="textarea" full required />
+          <Field name="current_situation" label="Where are you right now?" type="textarea" full required />
           <Field name="goals" label="What do you want the next 12 months to look like?" type="textarea" full required />
+          <Field name="because" label="Finish this sentence: I do this BECAUSE..." type="textarea" full required />
+          {scores.map((s) => <Field name={s.name} label={`${s.label}: 1 to 10`} type="select" required options={ten} />)}
+          <Field name="video_link" label="Link to a 2-minute video introducing yourself" type="url" full hint="Optional, but it helps. Unlisted YouTube or Loom is fine." />
           <Field name="investment_readiness" label="Are you ready to invest in yourself this year?" type="select" full required options={['Yes, I am ready now', 'Yes, within the next 90 days', 'I want to learn more first']} />
           <Field name="how_heard" label="How did you hear about The Power Circle?" full />
         </CrmForm>

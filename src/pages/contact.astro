@@ -12,7 +12,7 @@ const routes = [
 ];
 ---
 <Base title="Contact Mick Hunt" description="Contact Mick Hunt's team about speaking, leadership development, media, partnerships or anything else." crumbs={crumbs}>
-  <PageHero eyebrow="Contact" title="Let's" gold="talk." lede="Pick the fastest route below, or send a note and Mick's team will get it where it needs to go." />
+  <PageHero image="/img/hero-mick-room.webp" pos="35% 30%" eyebrow="Contact" title="Let's" gold="talk." lede="Pick the fastest route below, or send a note and Mick's team will get it where it needs to go." />
   <section class="section">
     <div class="wrap stack-lg">
       <div class="grid" style="--min:240px">{routes.map((r) => <a class="card" href={r.href}><h2 class="h3" style="font-size:24px">{r.t}</h2><p>{r.d}</p><span class="link-arrow push">Go</span></a>)}</div>

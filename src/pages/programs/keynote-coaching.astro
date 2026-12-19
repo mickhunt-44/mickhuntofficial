@@ -1,0 +1,10 @@
+---
+import ProgramPage from '../../components/ProgramPage.astro';
+import Field from '../../components/Field.astro';
+---
+<ProgramPage slug="keynote-coaching" title="Keynote Creation and Stage Presence Coaching" description="Keynote creation and stage presence coaching with Mick Hunt. Your signature story, framework, deck and delivery, built to be repeated.">
+  <Fragment slot="fields">
+    <Field name="event_name" label="Your next stage" placeholder="Event name" />
+    <Field name="event_date" label="When is it?" type="date" />
+  </Fragment>
+</ProgramPage>

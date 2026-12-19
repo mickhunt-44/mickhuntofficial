@@ -1,0 +1,96 @@
+---
+import Base from '../layouts/Base.astro';
+import Field from './Field.astro';
+import CrmForm from './CrmForm.astro';
+import { offerBySlug, OFFERS } from '../data/offers.js';
+import { serviceSchema } from '../lib/schema.js';
+const { slug, title, description, fields = 'default' } = Astro.props;
+const o = offerBySlug[slug];
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Work with Mick', href: '/programs' }, { name: o.name, href: `/programs/${slug}` }];
+const others = OFFERS.filter((x) => x.slug !== slug);
+---
+<Base title={title || o.name} description={description || o.promise.slice(0, 155)} crumbs={crumbs} jsonld={[serviceSchema(o.name, o.promise, `/programs/${slug}`)]}>
+  <section class="photo-hero">
+    <img src={o.image} alt="" fetchpriority="high" style={`object-position:${o.pos}`} />
+    <div class="inner wrap">
+      <div class="copy">
+        <p class="eyebrow">{o.name}</p>
+        <h1>{o.hook} <span class="gold">{o.gold}</span></h1>
+        <p class="lede" style="color:var(--bone)">{o.promise}</p>
+        <div class="btn-row">
+          <a class="btn btn-gold btn-lg" href="#start">Start the conversation</a>
+          <span class="small" style="color:var(--mist)">{o.who}</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {o.problem && (
+    <section class="section gold-band">
+      <div class="wrap"><p class="statement">{o.problem[0]} <span class="gold">{o.problem[1]}</span></p></div>
+    </section>
+  )}
+
+  {o.outcomes && (
+    <section class="section">
+      <div class="wrap stack-lg">
+        <div class="stack" style="max-width:720px"><p class="eyebrow">What we build together</p><h2>Built for you. <span class="gold">Not off a shelf.</span></h2></div>
+        <div class="outcomes">
+          {o.outcomes.map((x, i) => (
+            <div><span class="n">0{i + 1}</span><div><h3>{x.t}</h3><p>{x.d}</p></div></div>
+          ))}
+        </div>
+      </div>
+    </section>
+  )}
+
+  <slot />
+
+  {o.steps && (
+    <section class="section bg-navy">
+      <div class="wrap stack-lg">
+        <div class="stack" style="max-width:720px"><p class="eyebrow">How it works</p><h2>Four moves.</h2></div>
+        <div class="steps">{o.steps.map((s, i) => <div><span class="s">STEP {i + 1}</span><h3>{s.t}</h3><p>{s.d}</p></div>)}</div>
+      </div>
+    </section>
+  )}
+
+  {o.proof && (
+    <section class="section tight">
+      <div class="wrap proof-row">{o.proof.map((p) => <div><div class="v">{p.v}</div><div class="l">{p.l}</div></div>)}</div>
+    </section>
+  )}
+
+  <section class="section bg-navy" id="start" style="scroll-margin-top:80px">
+    <div class="wrap row" style="align-items:flex-start">
+      <div class="stack" style="position:sticky;top:110px">
+        <p class="eyebrow">Start the conversation</p>
+        <h2 style="font-size:clamp(40px,4.6vw,60px)">Tell Mick where you are. <span class="gold">He'll tell you the truth.</span></h2>
+        <p class="lede">Every engagement is custom to you. Share a little about your situation and Mick's team will set up a call.</p>
+      </div>
+      <div class="form-box">
+        <CrmForm form={o.form} submit="Send" doneTitle="Got it." doneText="Mick's team will review what you shared and reach out to set up a call.">
+          <Field name="first_name" label="First name" required autocomplete="given-name" />
+          <Field name="last_name" label="Last name" required autocomplete="family-name" />
+          <Field name="email" label="Email" type="email" required autocomplete="email" />
+          <Field name="phone" label="Phone" type="tel" autocomplete="tel" />
+          <Field name="company" label="Company" autocomplete="organization" />
+          <Field name="title" label="Your role" />
+          <slot name="fields" />
+          <Field name="message" label="Where are you now, and where do you want to be?" type="textarea" full required />
+        </CrmForm>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap stack-lg">
+      <p class="eyebrow">Other ways to work with Mick</p>
+      <ul class="lanes">
+        {others.map((x, i) => (
+          <li><a href={`/programs/${x.slug}`}><span class="n">{String(OFFERS.indexOf(x) + 1).padStart(2, '0')}</span><span class="t">{x.name}<span class="f">{x.who}</span></span><span class="go">&rarr;</span></a></li>
+        ))}
+      </ul>
+    </div>
+  </section>
+</Base>

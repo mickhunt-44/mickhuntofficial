@@ -6,7 +6,7 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Frameworks', href: '/frame
 const itemList = { '@context': 'https://schema.org', '@type': 'ItemList', name: "Mick Hunt's leadership frameworks", itemListElement: FRAMEWORKS.map((f, i) => ({ '@type': 'ListItem', position: i + 1, url: 'https://mickhuntofficial.com/frameworks/' + f.slug, name: f.name })) };
 ---
 <Base title="Leadership Frameworks" description="Mick Hunt's leadership frameworks: The Human Standard, The B.E.D. Has Got to Go, Lead Loud, The Dependability Standard, The 70% Rule, The MICK Factor and more." crumbs={crumbs} jsonld={[itemList]}>
-  <PageHero eyebrow="Frameworks" title="Ideas you can" gold="use on Monday." lede="Every keynote, program and book chapter runs on these. Each one is short enough to remember and specific enough to act on." />
+  <PageHero image="/img/les-brown-fireside.webp" pos="50% 35%" eyebrow="Frameworks" title="Ideas you can" gold="use on Monday." lede="Every keynote, program and book chapter runs on these. Each one is short enough to remember and specific enough to act on." />
   <section class="section">
     <div class="wrap grid" style="--min:300px">
       {FRAMEWORKS.map((f, i) => (

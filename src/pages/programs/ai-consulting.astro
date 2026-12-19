@@ -1,0 +1,10 @@
+---
+import ProgramPage from '../../components/ProgramPage.astro';
+import Field from '../../components/Field.astro';
+---
+<ProgramPage slug="ai-consulting" title="AI Consulting and Engineering" description="AI consulting and engineering from Mick Hunt, founder of The Intelligent Agent. Readiness, roadmap, custom AI agents and a human standard for your team.">
+  <Fragment slot="fields">
+    <Field name="team_size" label="Company size" type="select" options={['1 to 10', '11 to 50', '51 to 200', '201 to 1,000', '1,000+']} />
+    <Field name="ai_stage" label="Where are you with AI?" type="select" options={['Not using it yet', 'People experimenting on their own', 'A few tools, no plan', 'Rolling out with a plan', 'Using it widely, need a standard']} />
+  </Fragment>
+</ProgramPage>

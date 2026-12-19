@@ -1,42 +1,88 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PageHero from '../../components/PageHero.astro';
-import CtaBand from '../../components/CtaBand.astro';
-import { PROGRAMS } from '../../data/content.js';
-import { TRACKS } from '../../data/programs.js';
-const crumbs = [{ name: 'Home', href: '/' }, { name: 'Programs', href: '/programs' }];
+import Field from '../../components/Field.astro';
+import CrmForm from '../../components/CrmForm.astro';
+import { OFFERS } from '../../data/offers.js';
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Work with Mick', href: '/programs' }];
+const main = OFFERS.filter((o) => o.slug !== 'power-circle');
+const pc = OFFERS.find((o) => o.slug === 'power-circle');
+const pts = {
+  'ai-consulting': ['Readiness assessment and roadmap', 'Custom AI agents and automation', 'The Human Standard for your team'],
+  'team-development': ['E.Q.U.I.P. 360 for every leader', 'Company-exclusive, never mixed cohorts', 'Receipts at the end, not feelings'],
+  'brand-building': ['Positioning and signature framework', 'A weekly content engine', 'Media, stages and podcasts'],
+  'keynote-coaching': ['Signature story and framework', 'A deck built for the room and the clip', 'Rehearsal and stage presence'],
+};
 ---
-<Base title="Leadership Development Programs" description="Company-exclusive leadership development from Mick Hunt, built on the E.Q.U.I.P. 360 assessment. Plus The Power Circle and the Mick Factor Mentorship." crumbs={crumbs}>
-  <PageHero eyebrow="Programs" title="Keynotes inspire a room." gold="Programs change a team." lede="Every program is built for one company at a time. Your people, your real situations, your standard. Never a mixed cohort." />
+<Base title="Work with Mick" description="Work with Mick Hunt: AI consulting and engineering, leadership development, brand building, keynote coaching, and The Power Circle mentorship." crumbs={crumbs}>
+  <section class="photo-hero">
+    <img src="/img/fireside-host.webp" alt="" fetchpriority="high" style="object-position:60% 35%" />
+    <div class="inner wrap">
+      <div class="copy">
+        <p class="eyebrow">Work with Mick</p>
+        <h1>Five doors. <span class="gold">One standard.</span></h1>
+        <p class="lede" style="color:var(--bone)">Mick builds three things: AI that works, leaders people follow, and brands that open doors. Pick the door that fits where you are.</p>
+      </div>
+    </div>
+  </section>
+
   <section class="section">
-    <div class="wrap grid" style="--min:270px">
-      {PROGRAMS.map((p) => (
-        <a class="card" href={p.href || `/programs/${p.slug}`}>
-          <span class="tag">{p.kicker}</span>
-          <h2 class="h3">{p.name}</h2>
-          <p>{p.short}</p>
-          <span class="link-arrow push">Learn more</span>
-        </a>
-      ))}
-    </div>
-  </section>
-  <section class="section bg-navy">
     <div class="wrap stack-lg">
-      <div class="stack" style="max-width:760px">
-        <p class="eyebrow">For your team</p>
-        <h2>Four tracks. <span class="gold">Built around your company.</span></h2>
-      </div>
-      <div class="grid" style="--min:270px">
-        {TRACKS.map((t) => (
-          <a class="card" href={`/programs/team-development#${t.slug}`}>
-            <span class="tag">{t.length}</span>
-            <h3>{t.name}</h3>
-            <p>{t.for}</p>
-          </a>
+      <ul class="lanes">
+        {OFFERS.map((o, i) => (
+          <li><a href={`#${o.slug}`}><span class="n">0{i + 1}</span><span class="t">{o.name}<span class="f">{o.who}</span></span><span class="go">&darr;</span></a></li>
         ))}
-      </div>
-      <div class="btn-row"><a class="btn btn-gold" href="/programs/team-development#start">Build your program</a></div>
+      </ul>
     </div>
   </section>
-  <CtaBand title="Your team is watching" gold="how you lead." text="Start with a conversation about where your leaders are and where they need to be." primary={{ href: '/programs/team-development#start', label: 'Start the conversation' }} secondary={{ href: '/speaking', label: 'See keynotes' }} />
+
+  {main.map((o, i) => (
+    <section id={o.slug} class={`band ${i % 2 ? 'flip alt' : ''}`} style="scroll-margin-top:70px">
+      <div class="pic"><img src={o.image} alt="" loading="lazy" style={`object-position:${o.pos}`} /></div>
+      <div class="txt">
+        <span class="big">0{i + 1}</span>
+        <p class="eyebrow">{o.audience}</p>
+        <h2>{o.name}</h2>
+        <p class="promise">{o.hook} <span class="gold">{o.gold}</span></p>
+        <ul class="dash">{pts[o.slug].map((p) => <li>{p}</li>)}</ul>
+        <div class="btn-row"><a class="btn btn-gold" href={`/programs/${o.slug}`}>See how it works</a></div>
+      </div>
+    </section>
+  ))}
+
+  <section id="power-circle" class="section gold-band" style="scroll-margin-top:70px">
+    <div class="wrap row">
+      <div class="stack" style="flex-grow:1.3">
+        <span class="big" style="font-family:var(--display);font-size:clamp(90px,11vw,170px);line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(217,164,60,.6)">05</span>
+        <p class="eyebrow">By application only</p>
+        <h2 style="font-size:clamp(48px,6vw,88px)">The Power <span class="gold">Circle.</span></h2>
+        <p class="promise" style="font-size:22px;color:var(--bone)">{pc.promise}</p>
+        <ul class="dash">
+          <li><b>Mentorship.</b> Direct time with Mick on the decisions in front of you.</li>
+          <li><b>Access.</b> A small circle of proven leaders you would not meet anywhere else.</li>
+          <li><b>Doors.</b> Introductions to the rooms, stages and people that move careers.</li>
+        </ul>
+        <div class="btn-row"><a class="btn btn-gold btn-lg" href="/programs/power-circle">Apply for The Power Circle</a></div>
+      </div>
+      <figure style="flex:0 1 420px"><img class="rounded" src="/img/robert-irvine.webp" alt="Mick Hunt with Robert Irvine" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover" /></figure>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap row" style="align-items:flex-start">
+      <div class="stack">
+        <p class="eyebrow">Not sure which door?</p>
+        <h2 style="font-size:clamp(40px,4.6vw,60px)">Start with <span class="gold">a conversation.</span></h2>
+        <p class="lede">Tell Mick's team what you are trying to build. They will point you to the right door, even if it is not one of these.</p>
+      </div>
+      <div class="form-box">
+        <CrmForm form="general" submit="Send" extra={{ topic: 'Work with Mick' }} doneTitle="Got it." doneText="Mick's team will be in touch to set up a call.">
+          <Field name="name" label="Name" required autocomplete="name" />
+          <Field name="email" label="Email" type="email" required autocomplete="email" />
+          <Field name="company" label="Company" autocomplete="organization" />
+          <Field name="interest" label="Most interested in" type="select" options={[...OFFERS.map((o) => o.name), 'Keynote speaking', 'Not sure yet']} />
+          <Field name="message" label="What are you trying to build?" type="textarea" full required />
+        </CrmForm>
+      </div>
+    </div>
+  </section>
 </Base>

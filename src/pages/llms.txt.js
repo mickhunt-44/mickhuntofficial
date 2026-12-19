@@ -2,6 +2,7 @@ import { SITE, LINKS, STATS, CREDENTIALS } from '../lib/site.js';
 import { FRAMEWORKS } from '../data/frameworks.js';
 import { KEYNOTES, QUESTIONS } from '../data/content.js';
 import { TOOLS } from '../data/tools.js';
+import { OFFERS } from '../data/offers.js';
 import { POSTS } from '../lib/blog.js';
 export function GET() {
   const u = SITE.url;
@@ -24,6 +25,9 @@ ${CREDENTIALS.map((c) => `- ${c}`).join('\n')}
 - Podcast: ${u}/podcast
 - Speaker kit (bios): ${u}/speaker-kit
 - Contact: ${u}/contact
+
+## Work with Mick
+${OFFERS.map((o) => `- ${o.name}: ${o.who}. ${u}/programs/${o.slug}`).join('\n')}
 
 ## Keynotes
 ${KEYNOTES.map((k) => `- ${k.title}: ${k.summary} ${u}/speaking#${k.slug}`).join('\n')}

@@ -1,0 +1,10 @@
+---
+import ProgramPage from '../../components/ProgramPage.astro';
+import Field from '../../components/Field.astro';
+---
+<ProgramPage slug="brand-building" title="Personal Brand Building" description="Personal brand building with Mick Hunt: positioning, a signature framework, a weekly content engine, and the media and stages to match.">
+  <Fragment slot="fields">
+    <Field name="linkedin" label="LinkedIn URL" type="url" />
+    <Field name="brand_stage" label="Your brand today" type="select" options={['Starting from zero', 'Posting, but not consistent', 'Consistent, but not growing', 'Growing, ready to scale']} />
+  </Fragment>
+</ProgramPage>

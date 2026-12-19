@@ -14,9 +14,9 @@ const STAGES = [
   ['booked', 'Booked'],
   ['lost', 'Lost'],
 ];
-const KINDS = ['keynote', 'fireside', 'team_program', 'ai_readiness', 'power_circle', 'mentorship', 'podcast_guest', 'media', 'partnership', 'other'];
+const KINDS = ['keynote', 'fireside', 'team_program', 'ai_readiness', 'brand_building', 'keynote_coaching', 'power_circle', 'mentorship', 'podcast_guest', 'media', 'partnership', 'other'];
 const LIFECYCLES = ['subscriber', 'lead', 'prospect', 'client', 'partner', 'guest', 'other'];
-const FORMS = ['speaking', 'fireside', 'team_program', 'ai_readiness', 'media', 'general', 'podcast_guest', 'power_circle', 'mentorship', 'newsletter', 'resource', 'tool'];
+const FORMS = ['speaking', 'team_program', 'ai_readiness', 'brand_building', 'keynote_coaching', 'power_circle', 'media', 'general', 'podcast_guest', 'mentorship', 'newsletter', 'resource', 'tool'];
 
 const S = { user: null, me: null, view: 'inbox', contacts: [], subs: [], deals: [], byId: {}, q: '', filters: { form: '', status: 'new', kind: '', life: '' } };
 let root;
@@ -371,7 +371,7 @@ async function openDeal(id) {
 
 function newDeal(contactId, sub = null) {
   const opts = S.contacts.slice().sort((a, b) => name(a).localeCompare(name(b)));
-  const kindFromForm = { speaking: 'keynote', fireside: 'fireside', team_program: 'team_program', ai_readiness: 'ai_readiness', power_circle: 'power_circle', mentorship: 'mentorship', podcast_guest: 'podcast_guest', media: 'media' };
+  const kindFromForm = { speaking: 'keynote', fireside: 'fireside', team_program: 'team_program', ai_readiness: 'ai_readiness', brand_building: 'brand_building', keynote_coaching: 'keynote_coaching', power_circle: 'power_circle', mentorship: 'mentorship', podcast_guest: 'podcast_guest', media: 'media' };
   drawer(`
     <div style="display:flex;justify-content:space-between"><h2>New deal</h2><button class="sbtn" data-close>Close</button></div>
     <form class="g2" id="nd">

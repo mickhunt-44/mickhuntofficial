@@ -1,6 +1,5 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PageHero from '../../components/PageHero.astro';
 import Field from '../../components/Field.astro';
 import CrmForm from '../../components/CrmForm.astro';
 import { TRACKS, PROGRAM_FAQ } from '../../data/programs.js';
@@ -8,29 +7,32 @@ import { faqSchema, serviceSchema } from '../../lib/schema.js';
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Programs', href: '/programs' }, { name: 'Leadership development', href: '/programs/team-development' }];
 ---
 <Base title="Leadership Development for Your Team" description="Company-exclusive leadership development with Mick Hunt. E.Q.U.I.P. 360, The B.E.D. Activation, The Standard and The Emotion of Sales. Custom to your team." crumbs={crumbs} jsonld={[faqSchema(PROGRAM_FAQ), serviceSchema('Leadership development', 'Company-exclusive leadership development programs built on the E.Q.U.I.P. 360 assessment.', '/programs/team-development')]}>
-  <PageHero eyebrow="Leadership development" title="Built for your team." gold="Never a mixed cohort." lede="Mick's programs focus on one thing: developing your leaders. Every one starts with E.Q.U.I.P. 360, the assessment that shows how your leaders behave under pressure, because that is the version your team experiences.">
-    <div class="btn-row"><a class="btn btn-gold btn-lg" href="#start">Build your program</a></div>
-  </PageHero>
-
-  <section class="section">
-    <div class="wrap stack-lg">
-      {TRACKS.map((t) => (
-        <article id={t.slug} class="card solid" style="padding:40px;scroll-margin-top:100px">
-          <div class="row" style="gap:40px;align-items:flex-start">
-            <div class="stack" style="flex-grow:1.3">
-              <span class="tag">{t.length} · {t.for}</span>
-              <h2 style="font-size:clamp(32px,3.4vw,44px)">{t.name}</h2>
-              <p style="font-size:18px">{t.text}</p>
-            </div>
-            <div class="stack" style="flex-basis:300px">
-              <p class="eyebrow" style="font-size:12px">Includes</p>
-              <ul class="checks">{t.includes.map((i) => <li>{i}</li>)}</ul>
-            </div>
-          </div>
-        </article>
-      ))}
+  <section class="photo-hero">
+    <img src="/img/hero-mick-room.webp" alt="" fetchpriority="high" style="object-position:35% 30%" />
+    <div class="inner wrap">
+      <div class="copy">
+        <p class="eyebrow">Leadership development · Company-exclusive</p>
+        <h1>Keynotes inspire a room. <span class="gold">Programs change a team.</span></h1>
+        <p class="lede" style="color:var(--bone)">Every program starts with E.Q.U.I.P. 360, the assessment Mick built to show how your leaders behave under pressure, because that is the version your team actually experiences. Your people, your situations, never a mixed cohort.</p>
+        <div class="btn-row"><a class="btn btn-gold btn-lg" href="#start">Build your program</a></div>
+      </div>
     </div>
   </section>
+  <section class="section gold-band">
+    <div class="wrap"><p class="statement">Your team is watching how you lead. <span class="gold">Every single day.</span></p></div>
+  </section>
+
+  {TRACKS.map((t, i) => (
+    <section id={t.slug} class={`band ${i % 2 ? 'flip alt' : ''}`} style="scroll-margin-top:70px;min-height:520px">
+      <div class="pic"><img src={['/img/les-brown-fireside.webp', '/img/stage-gift.webp', '/img/fireside-host.webp', '/img/podcast-studio.webp'][i]} alt="" loading="lazy" /></div>
+      <div class="txt">
+        <p class="eyebrow">{t.length} · {t.for}</p>
+        <h2>{t.name}</h2>
+        <p class="promise">{t.text}</p>
+        <ul class="dash">{t.includes.map((x) => <li>{x}</li>)}</ul>
+      </div>
+    </section>
+  ))}
 
   <section class="section bg-navy">
     <div class="wrap row" style="align-items:flex-start">
