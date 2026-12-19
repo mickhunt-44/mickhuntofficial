@@ -4,6 +4,16 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/crm",
+      "destination": "https://hq.mickhuntofficial.com/crm/my-day",
+      "permanent": false
+    },
+    {
+      "source": "/crm/:path*",
+      "destination": "https://hq.mickhuntofficial.com/crm/my-day",
+      "permanent": false
+    },
+    {
       "source": "/mick-factor-mentorship",
       "destination": "/programs/power-circle",
       "permanent": true
@@ -126,19 +136,6 @@
         {
           "key": "Cache-Control",
           "value": "public, max-age=604800"
-        }
-      ]
-    },
-    {
-      "source": "/crm",
-      "headers": [
-        {
-          "key": "X-Robots-Tag",
-          "value": "noindex, nofollow"
-        },
-        {
-          "key": "Cache-Control",
-          "value": "no-store"
         }
       ]
     }
