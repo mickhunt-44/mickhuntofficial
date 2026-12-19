@@ -33,11 +33,12 @@ export const LINKS = {
 // Video links. Leave as null until Mick uploads to YouTube or Vimeo.
 // When a value is set, every "Watch" button on the site starts playing it.
 export const VIDEOS = {
-  sizzle: null, // 2026 keynote sizzle reel (Daymond John's team)
-  humanStandard: null, // The Human Standard masterclass, 4:46
-  gravityTrailer: null, // Gravity Greenville 45-second trailer
-  leadLoudRecap: null, // Lead Loud 2025 recap
-  firesideIrvine: null, // Fireside with Robert Irvine
+  sizzle: 'https://youtu.be/AF9OEUiQRE8', // 2026 Q1 sizzle reel (Daymond John's team). Must be Public or Unlisted to play.
+  humanStandard: 'https://youtu.be/TwbL5DMYaVc', // The Human Standard masterclass. Must be Public or Unlisted to play.
+  gravityTrailer: null, // Gravity Greenville trailer: paste the link when it is uploaded
+  leadLoudRecap: 'https://youtu.be/bqJJJ0gzCN8', // Inside Lead Loud: Event Highlights
+  firesideIrvine: 'https://youtu.be/-QRUNLg4uRc', // Lead Loud Fireside Conversations
+  speakerReel: 'https://youtu.be/lZd8ravuf4k', // Speaker & Media Reel (2026)
 };
 
 export const STATS = [
