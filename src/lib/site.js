@@ -35,7 +35,7 @@ export const LINKS = {
 export const VIDEOS = {
   sizzle: 'https://youtu.be/AF9OEUiQRE8', // 2026 Q1 sizzle reel (Daymond John's team). Must be Public or Unlisted to play.
   humanStandard: 'https://youtu.be/TwbL5DMYaVc', // The Human Standard masterclass. Must be Public or Unlisted to play.
-  gravityTrailer: null, // Gravity Greenville trailer: paste the link when it is uploaded
+  gravityTrailer: 'https://youtube.com/shorts/QLXpE7ohBzw', // Gravity Greenville: Greenville has pull.
   leadLoudRecap: 'https://youtu.be/bqJJJ0gzCN8', // Inside Lead Loud: Event Highlights
   firesideIrvine: 'https://youtu.be/-QRUNLg4uRc', // Lead Loud Fireside Conversations
   speakerReel: 'https://youtu.be/lZd8ravuf4k', // Speaker & Media Reel (2026)
