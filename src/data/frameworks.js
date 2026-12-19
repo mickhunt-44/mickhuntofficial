@@ -28,6 +28,7 @@ export const FRAMEWORKS = [
   },
   {
     slug: 'the-bed-has-got-to-go',
+    video: 'https://youtu.be/149onkvOWTM',
     name: 'The B.E.D. Has Got to Go',
     short: 'Rewrite your beliefs. Eliminate your excuses. Make bold decisions.',
     def: "The B.E.D. Has Got to Go is Mick Hunt's framework for personal and organizational change. B.E.D. stands for Beliefs, Excuses and Decisions. It teaches that most people do not get rid of their B.E.D., they just remake it: same mattress, same sheets, pulled tight to look good for visitors.",
@@ -180,6 +181,7 @@ export const FRAMEWORKS = [
   },
   {
     slug: 'the-emotion-of-leadership',
+    video: 'https://youtu.be/Ulo5-5pAg1A',
     name: 'The Emotion of Leadership',
     short: 'Lead yourself before you lead anyone else.',
     def: "The Emotion of Leadership is Mick Hunt's framework for leading through emotional self-mastery. It teaches that performance, trust and culture flow from the emotions a leader regulates in themselves first. Leaders learn to recognize triggers, choose response over reaction, and use composure as a tool.",

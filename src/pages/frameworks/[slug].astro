@@ -1,6 +1,7 @@
 ---
 import Base from '../../layouts/Base.astro';
 import CtaBand from '../../components/CtaBand.astro';
+import Video from '../../components/Video.astro';
 import { FRAMEWORKS } from '../../data/frameworks.js';
 import { KEYNOTES } from '../../data/content.js';
 import { POSTS } from '../../lib/blog.js';
@@ -31,6 +32,7 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Frameworks', href: '/frame
         <p style="font-size:19px;color:var(--bone);line-height:1.65">{f.def}</p>
       </div>
       <div class="prose">{f.body.map((p) => <p>{p}</p>)}</div>
+      {f.video && <Video url={f.video} still={`https://i.ytimg.com/vi/${f.video.split('/').pop()}/hqdefault.jpg`} alt={`Mick Hunt on ${f.name}`} title={f.name} label={`Watch Mick on ${f.name}`} />}
       {f.quote && <p class="pull">"{f.quote}"</p>}
       <div class="grid" style="--min:220px">
         {f.parts.map((p, i) => (

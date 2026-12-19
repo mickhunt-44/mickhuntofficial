@@ -53,6 +53,7 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Speaking', href: '/speakin
               <p class="gold" style="font-size:20px;font-weight:700">{k.hook}</p>
               <p style="font-size:17px">{k.detail}</p>
               <p class="small muted"><b style="color:var(--bone)">Best for:</b> {k.audiences}</p>
+              {k.video && <a class="link-arrow small" href={k.video} rel="noopener">Watch a clip</a>}
             </div>
             <div class="stack" style="flex-basis:300px">
               <p class="eyebrow" style="font-size:12px">Your people leave with</p>

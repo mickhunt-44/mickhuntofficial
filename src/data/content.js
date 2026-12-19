@@ -24,6 +24,7 @@ export const KEYNOTES = [
     takeaways: ['Spot the outdated belief your team still runs on', 'Kill the excuse that sounds like "not right now"', 'The 70% Rule for making decisions without waiting for permission'],
     audiences: 'Mixed-level audiences, company meetings, industry conferences, frontline and managers together',
     framework: 'the-bed-has-got-to-go',
+    video: 'https://youtu.be/7DVQ8FDc7m4',
   },
   {
     slug: 'lead-loud',
