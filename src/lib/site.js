@@ -39,6 +39,7 @@ export const VIDEOS = {
   leadLoudRecap: 'https://youtu.be/bqJJJ0gzCN8', // Inside Lead Loud: Event Highlights
   firesideIrvine: 'https://youtu.be/-QRUNLg4uRc', // Lead Loud Fireside Conversations
   speakerReel: 'https://youtu.be/lZd8ravuf4k', // Speaker & Media Reel (2026)
+  podcastTrailer: 'https://youtu.be/28pbwLbnY7k', // Mick Unplugged website trailer (Unlisted)
 };
 
 export const STATS = [

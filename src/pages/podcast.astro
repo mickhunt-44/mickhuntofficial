@@ -3,25 +3,27 @@ import Base from '../layouts/Base.astro';
 import Field from '../components/Field.astro';
 import CrmForm from '../components/CrmForm.astro';
 import EdMotion from '../components/EdMotion.astro';
-import { LINKS } from '../lib/site.js';
+import Video from '../components/Video.astro';
+import { LINKS, VIDEOS } from '../lib/site.js';
 import { podcastSchema } from '../lib/schema.js';
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Podcast', href: '/podcast' }];
-const guests = ['Les Brown', 'Gary Vee', 'Daymond John', "Kevin O'Leary", 'Robert Irvine'];
+const guests = ['Gov. Wes Moore', 'Les Brown', 'Sanya Richards-Ross', 'Daymond John', 'Gary Vee', "Kevin O'Leary", 'D.L. Hughley', 'Robert Irvine', 'Earthquake'];
 const platforms = [
   { href: LINKS.apple, t: 'Apple Podcasts', s: 'Subscribe and never miss an episode.' },
   { href: LINKS.spotify, t: 'Spotify', s: 'Listen on the go, follow the show.' },
   { href: LINKS.youtube, t: 'YouTube', s: 'Watch the full conversations, faces and all.' },
 ];
 const chapters = [
-  { id: 'guests', n: '01', label: 'The guests' },
-  { id: 'room', n: '02', label: 'The room' },
-  { id: 'listen', n: '03', label: 'Listen' },
-  { id: 'partners', n: '04', label: 'Partners' },
+  { id: 'trailer', n: '01', label: 'The trailer' },
+  { id: 'guests', n: '02', label: 'The guests' },
+  { id: 'room', n: '03', label: 'The room' },
+  { id: 'listen', n: '04', label: 'Listen' },
+  { id: 'partners', n: '05', label: 'Partners' },
   { id: 'guest', n: '', label: 'Be a guest' },
 ];
 ---
-<Base title="Mick Unplugged Podcast" description="Mick Unplugged is the Signal Award-winning podcast hosted by Mick Hunt, with 1M+ monthly listens. Raw conversations with Les Brown, Gary Vee, Daymond John and more." crumbs={crumbs} jsonld={[podcastSchema()]}>
-<EdMotion chapters={chapters} railStart="guests" />
+<Base title="Mick Unplugged Podcast" description="Mick Unplugged is the Signal Award-winning podcast hosted by Mick Hunt, with 1M+ monthly listens. Raw conversations with Gov. Wes Moore, Les Brown, Daymond John and more." crumbs={crumbs} jsonld={[podcastSchema()]}>
+<EdMotion chapters={chapters} railStart="trailer" />
 <div class="ed pc">
 
   <!-- Opening -->
@@ -48,18 +50,35 @@ const chapters = [
   <!-- Proof -->
   <section class="pc-proof" aria-label="Proof">
     <div class="wrap">
-      <div class="ed-stats" style="--n:3">
-        <div class="ed-stat rv"><b data-count="1" data-suffix="M+">1M+</b><span>Monthly listens across Apple, Spotify and YouTube</span></div>
-        <div class="ed-stat rv" style="--d:1"><b data-count="200" data-suffix="+">200+</b><span>Guests who built something real</span></div>
-        <div class="ed-stat rv" style="--d:2"><b>Signal</b><span>Award winner</span></div>
+      <div class="ed-stats" style="--n:4">
+        <div class="ed-stat rv"><b>#1</b><span>Podcast in Self Improvement and Education</span></div>
+        <div class="ed-stat rv" style="--d:1"><b data-count="1" data-suffix="M+">1M+</b><span>Monthly listens across Apple, Spotify and YouTube</span></div>
+        <div class="ed-stat rv" style="--d:2"><b data-count="200" data-suffix="+">200+</b><span>Guests who built something real</span></div>
+        <div class="ed-stat rv" style="--d:3"><b>Signal</b><span>Award winner</span></div>
       </div>
     </div>
   </section>
 
-  <!-- 01 Guests -->
+  <!-- 01 Trailer -->
+  <section id="trailer" class="ed-ch ed-ch-navy pc-trailer">
+    <div class="wrap">
+      <div class="pc-trailer-head">
+        <div>
+          <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>01</p>
+          <h2 class="ed-h rv">This isn't <em>an interview.</em></h2>
+        </div>
+        <p class="ed-sub rv" style="--d:1">Eighty-five seconds. A governor, an Olympic champion, the legends of comedy and the man who trained Mick. Press play.</p>
+      </div>
+      <div class="pc-trailer-video rv-clip">
+        <Video url={VIDEOS.podcastTrailer} still="https://i.ytimg.com/vi/28pbwLbnY7k/maxresdefault.jpg" alt="Mick Unplugged trailer: Sanya Richards-Ross, 4x Olympic gold medalist, with Mick Hunt" title="Mick Unplugged trailer" label="Watch the trailer" />
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 Guests -->
   <section id="guests" class="ed-ch ed-ch-dark">
     <div class="wrap">
-      <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>01</p>
+      <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>02</p>
       <h2 class="ed-h rv">Who has sat <em>across the table.</em></h2>
       <p class="pc-wall" aria-label={guests.join(', ') + ' and 200 more'}>
         {guests.map((g, i) => <span class={'pc-name rv' + (i % 2 ? ' dim' : '')} style={`--d:${i}`} aria-hidden="true">{g}</span>)}
@@ -72,7 +91,7 @@ const chapters = [
   <section id="room" class="ed-ch ed-ch-navy">
     <div class="wrap ed-two pc-room">
       <div class="ed-two-head">
-        <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>02</p>
+        <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>03</p>
         <h2 class="ed-h rv">No scripts. <em>No polish.</em></h2>
         <p class="ed-sub rv">The best answers come after the rehearsed ones run out. Mick keeps asking until the real story shows up: the failure, the bet, the moment it almost ended.</p>
       </div>
@@ -88,7 +107,7 @@ const chapters = [
   <section id="listen" class="ed-ch ed-ch-dark">
     <div class="wrap ed-two">
       <div class="ed-two-head">
-        <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>03</p>
+        <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>04</p>
         <h2 class="ed-h rv">Pick your <em>platform.</em></h2>
         <p class="ed-sub rv">New conversations every week.</p>
       </div>
@@ -111,7 +130,7 @@ const chapters = [
     <div class="wrap">
       <div class="pc-partner ed-glass rv">
         <div>
-          <p class="ed-num" aria-hidden="true"><span>Sponsors and partners</span>04</p>
+          <p class="ed-num" aria-hidden="true"><span>Sponsors and partners</span>05</p>
           <h2 class="ed-h">Put your brand in front of <em>leaders who act.</em></h2>
         </div>
         <div class="pc-partner-copy">
@@ -169,11 +188,15 @@ const chapters = [
   .pc-proof{padding:0 0 clamp(64px,8vw,96px)}
   .pc-proof .ed-stat b{white-space:nowrap}
 
-  .pc-wall{margin:clamp(48px,6vw,80px) 0 0;display:flex;flex-direction:column;font-family:var(--display);font-size:clamp(52px,8.4vw,136px);line-height:.98;text-transform:uppercase}
+  .pc-wall{margin:clamp(48px,6vw,80px) 0 0;display:flex;flex-direction:column;font-family:var(--display);font-size:clamp(44px,6.6vw,108px);line-height:1;text-transform:uppercase}
   .pc-name{display:block;color:var(--bone)}
   .pc-name.dim{color:rgba(250,250,247,.32)}
   .pc-name.gold{color:var(--gold)}
 
+  .pc-trailer-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(24px,5vw,80px);align-items:end}
+  .pc-trailer-head .ed-sub{margin:0 0 8px}
+  .pc-trailer-video{margin-top:clamp(40px,5vw,72px);border-radius:20px;overflow:hidden;box-shadow:0 60px 120px -60px rgba(0,0,0,.95),0 0 0 1px rgba(217,164,60,.18)}
+  .pc-trailer-video :global(.media){border-radius:0}
   .pc-shots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:clamp(0px,4vw,64px)}
   .pc-shot{margin:0;border-radius:18px;overflow:hidden;box-shadow:0 40px 70px -40px rgba(0,0,0,.95);background:#111}
   .pc-shot img{width:100%;height:100%;object-fit:cover;display:block}
@@ -188,7 +211,7 @@ const chapters = [
   .pc-form{max-width:980px;margin:clamp(40px,5vw,64px) auto 0}
 
   @media (max-width:960px){
-    .pc-hero-grid,.pc-partner{grid-template-columns:1fr}
+    .pc-hero-grid,.pc-partner,.pc-trailer-head{grid-template-columns:1fr}
     .pc-cover-wrap{order:-1;padding:8px 0 0}
     .pc-cover{width:min(300px,78vw)}
     .pc-wave{height:140px}
