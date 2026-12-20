@@ -16,7 +16,7 @@ const chapters = [
   { id: 'start', n: '', label: 'Start the conversation' },
 ].filter(Boolean);
 ---
-<Base title={title || o.name} description={description || o.promise.slice(0, 155)} crumbs={crumbs} jsonld={[serviceSchema(o.name, o.promise, `/programs/${slug}`)]}>
+<Base image={`/og/program-${slug}.jpg`} title={title || o.name} description={description || o.promise.slice(0, 155)} crumbs={crumbs} jsonld={[serviceSchema(o.name, o.promise, `/programs/${slug}`)]}>
 <EdMotion chapters={chapters} railStart={chapters[0].id} />
 <div class="ed pp">
 

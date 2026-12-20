@@ -32,7 +32,7 @@ export const OFFERS = [
   {
     slug: 'team-development',
     photo: '/img/stage-book-keynote.webp',
-    photoPos: '12% 40%',
+    photoPos: '8% 40%',
     name: 'Leadership Development',
     short: 'Leadership Development',
     who: 'For organizations that want leaders, not managers',
