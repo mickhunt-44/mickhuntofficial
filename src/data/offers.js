@@ -2,6 +2,8 @@
 export const OFFERS = [
   {
     slug: 'ai-consulting',
+    photo: '/img/founder-office.webp',
+    photoPos: '72% 30%',
     name: 'AI Consulting & Engineering',
     short: 'AI Consulting',
     who: 'For companies ready to put AI to work',
@@ -29,6 +31,8 @@ export const OFFERS = [
   },
   {
     slug: 'team-development',
+    photo: '/img/stage-book-keynote.webp',
+    photoPos: '12% 40%',
     name: 'Leadership Development',
     short: 'Leadership Development',
     who: 'For organizations that want leaders, not managers',
@@ -42,6 +46,8 @@ export const OFFERS = [
   },
   {
     slug: 'brand-building',
+    photo: '/img/mick-blazer-sitting.webp',
+    photoPos: '50% 35%',
     name: 'Brand Building',
     short: 'Brand Building',
     who: 'For founders and leaders who are the face of the business',
@@ -69,6 +75,8 @@ export const OFFERS = [
   },
   {
     slug: 'keynote-coaching',
+    photo: '/img/hero-mick-speaking.webp',
+    photoPos: '55% 20%',
     name: 'Keynote Creation & Stage Presence',
     short: 'Keynote Coaching',
     who: 'For executives, founders and speakers with a stage coming up',
@@ -96,6 +104,8 @@ export const OFFERS = [
   },
   {
     slug: 'power-circle',
+    photo: '/img/robert-irvine.webp',
+    photoPos: '55% 35%',
     name: 'The Power Circle',
     short: 'The Power Circle',
     who: 'Mentorship and access, by application only',

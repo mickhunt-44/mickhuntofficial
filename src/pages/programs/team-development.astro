@@ -2,64 +2,105 @@
 import Base from '../../layouts/Base.astro';
 import Field from '../../components/Field.astro';
 import CrmForm from '../../components/CrmForm.astro';
+import EdMotion from '../../components/EdMotion.astro';
 import { TRACKS, PROGRAM_FAQ } from '../../data/programs.js';
+import { OFFERS } from '../../data/offers.js';
 import { faqSchema, serviceSchema } from '../../lib/schema.js';
-const crumbs = [{ name: 'Home', href: '/' }, { name: 'Programs', href: '/programs' }, { name: 'Leadership development', href: '/programs/team-development' }];
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Work with Mick', href: '/programs' }, { name: 'Leadership development', href: '/programs/team-development' }];
+const others = OFFERS.filter((x) => x.slug !== 'team-development');
+const how = [
+  { t: 'Discovery call', s: 'A conversation with you about where your leaders are and where they need to be.' },
+  { t: 'E.Q.U.I.P. 360 for everyone', s: 'Every participant gets the assessment, and you get a Team Overview.' },
+  { t: 'A program built for you', s: 'Built from the tracks above and shaped to your goals.' },
+  { t: 'Receipts at the end', s: 'What changed, measured, not felt.' },
+];
+const chapters = [
+  { id: 'tracks', n: '01', label: 'The tracks' },
+  { id: 'how', n: '02', label: 'How it works' },
+  { id: 'start', n: '', label: 'Start the conversation' },
+];
 ---
 <Base title="Leadership Development for Your Team" description="Company-exclusive leadership development with Mick Hunt. E.Q.U.I.P. 360, The B.E.D. Activation, The Standard and The Emotion of Sales. Custom to your team." crumbs={crumbs} jsonld={[faqSchema(PROGRAM_FAQ), serviceSchema('Leadership development', 'Company-exclusive leadership development programs built on the E.Q.U.I.P. 360 assessment.', '/programs/team-development')]}>
-  <section class="photo-hero">
-    <img src="/img/hero-mick-room.webp" alt="" fetchpriority="high" style="object-position:35% 30%" />
-    <div class="inner wrap">
-      <div class="copy">
-        <p class="eyebrow">Leadership development · Company-exclusive</p>
-        <h1>Keynotes inspire a room. <span class="gold">Programs change a team.</span></h1>
-        <p class="lede" style="color:var(--bone)">Every program starts with E.Q.U.I.P. 360, the assessment Mick built to show how your leaders behave under pressure, because that is the version your team actually experiences. Your people, your situations, never a mixed cohort.</p>
-        <div class="btn-row"><a class="btn btn-gold btn-lg" href="#start">Build your program</a></div>
+<EdMotion chapters={chapters} railStart="tracks" />
+<div class="ed td">
+
+  <!-- Opening -->
+  <header class="ed-hero">
+    <div class="wrap ed-hero-grid">
+      <div class="ed-hero-copy">
+        <p class="ed-dateline rv">Leadership development · Company-exclusive</p>
+        <h1 class="rv" style="--d:1">Keynotes inspire a room. <em>Programs change a team.</em></h1>
+        <p class="ed-hero-lede rv" style="--d:2">Every program starts with E.Q.U.I.P. 360, the assessment Mick built to show how your leaders behave under pressure, because that is the version your team actually experiences. Your people, your situations, never a mixed cohort.</p>
+        <div class="btn-row rv" style="--d:3">
+          <a class="btn btn-gold btn-lg" href="#start">Build your program</a>
+          <a class="btn btn-ghost btn-lg" href="#tracks">See the tracks</a>
+        </div>
       </div>
+      <figure class="ed-hero-photo">
+        <img src="/img/stage-book-keynote.webp" alt="Mick Hunt on stage in front of a full room" fetchpriority="high" style="object-position:12% 40%" />
+      </figure>
     </div>
-  </section>
-  <section class="section gold-band">
-    <div class="wrap"><p class="statement">Your team is watching how you lead. <span class="gold">Every single day.</span></p></div>
-  </section>
+  </header>
 
-  {TRACKS.map((t, i) => (
-    <section id={t.slug} class={`band ${i % 2 ? 'flip alt' : ''}`} style="scroll-margin-top:70px;min-height:520px">
-      <div class="pic"><img src={['/img/les-brown-fireside.webp', '/img/stage-gift.webp', '/img/fireside-host.webp', '/img/podcast-studio.webp'][i]} alt="" loading="lazy" /></div>
-      <div class="txt">
-        <p class="eyebrow">{t.length} · {t.for}</p>
-        <h2>{t.name}</h2>
-        <p class="promise">{t.text}</p>
-        <ul class="dash">{t.includes.map((x) => <li>{x}</li>)}</ul>
-      </div>
-    </section>
-  ))}
-
-  <section class="section bg-navy">
-    <div class="wrap row" style="align-items:flex-start">
-      <div class="stack">
-        <p class="eyebrow">How it works</p>
-        <h2 style="font-size:clamp(34px,4vw,48px)">Assess. Build. <span class="gold">Prove it.</span></h2>
-        <ul class="checks">
-          <li>A discovery call with you about where your leaders are and where they need to be</li>
-          <li>E.Q.U.I.P. 360 for every participant, with a Team Overview for you</li>
-          <li>A program built from the tracks above, shaped to your goals</li>
-          <li>Receipts at the end: what changed, measured, not felt</li>
-        </ul>
-        <a class="link-arrow" href="/frameworks/equip-360">About E.Q.U.I.P. 360</a>
-      </div>
-      <div class="faq">
-        {PROGRAM_FAQ.map((f) => <details><summary>{f.q}</summary><p class="a">{f.a}</p></details>)}
-      </div>
+  <section class="ed-ch ed-ch-warm td-problem" aria-label="Why it matters">
+    <div class="wrap">
+      <p class="ed-manifesto" aria-label="Your team is watching how you lead. Every single day.">
+        <span class="ed-line rv" aria-hidden="true">Your team is watching how you lead.</span>
+        <span class="ed-line ed-gold rv" style="--d:1" aria-hidden="true">Every single day.</span>
+      </p>
     </div>
   </section>
 
-  <section class="section" id="start" style="scroll-margin-top:80px">
-    <div class="narrow stack-lg" style="max-width:920px">
-      <div class="stack" style="text-align:center;align-items:center">
-        <p class="eyebrow">Start the conversation</p>
-        <h2>Tell us about your team.</h2>
+  <!-- 01 Tracks -->
+  <section id="tracks" class="ed-ch ed-ch-dark">
+    <div class="wrap">
+      <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>01</p>
+      <h2 class="ed-h rv">Four tracks. <em>Built around your people.</em></h2>
+      <div class="td-tracks">
+        {TRACKS.map((t, i) => (
+          <article id={t.slug} class="td-track rv" style={`--d:${i % 2}`}>
+            <span class="td-track-n" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <p class="td-track-k">{t.length} · {t.for}</p>
+            <h3>{t.name}</h3>
+            <p class="td-track-text">{t.text}</p>
+            <ul>{t.includes.map((x) => <li>{x}</li>)}</ul>
+          </article>
+        ))}
       </div>
-      <div class="form-box">
+    </div>
+  </section>
+
+  <!-- 02 How it works -->
+  <section id="how" class="ed-ch ed-ch-navy">
+    <div class="wrap ed-two">
+      <div class="ed-two-head">
+        <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>02</p>
+        <h2 class="ed-h rv">Assess. Build. <em>Prove it.</em></h2>
+        <ol class="td-how">
+          {how.map((h, i) => <li class="rv" style={`--d:${i}`}><b>{h.t}</b><span>{h.s}</span></li>)}
+        </ol>
+        <a class="link-arrow rv" href="/frameworks/equip-360" style="display:inline-flex;margin-top:28px">About E.Q.U.I.P. 360</a>
+      </div>
+      <div class="ed-faq td-faq">
+        <p class="ed-k rv">Questions leaders ask</p>
+        {PROGRAM_FAQ.map((f, i) => (
+          <details class="rv" style={`--d:${i}`} open={i === 0}>
+            <summary>{f.q}</summary>
+            <p class="a">{f.a}</p>
+          </details>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Start -->
+  <section id="start" class="ed-close">
+    <div class="wrap">
+      <div class="ed-close-head">
+        <p class="ed-dateline rv">Start the conversation</p>
+        <h2 class="rv" style="margin-top:18px">Tell us about <em>your team.</em></h2>
+      </div>
+      <div class="ed-glass rv td-form">
         <CrmForm form="team_program" submit="Send" doneTitle="Thank you." doneText="Mick's team will reach out to set up a discovery call about your leaders.">
           <Field name="first_name" label="First name" required autocomplete="given-name" />
           <Field name="last_name" label="Last name" required autocomplete="family-name" />
@@ -75,4 +116,56 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Programs', href: '/program
       </div>
     </div>
   </section>
+
+  <!-- Other doors -->
+  <section class="ed-ch ed-ch-dark td-others">
+    <div class="wrap ed-two">
+      <div class="ed-two-head">
+        <p class="ed-k rv">Other ways to work with Mick</p>
+        <h2 class="ed-h rv" style="margin-top:14px">Not the right <em>door?</em></h2>
+      </div>
+      <ol class="ed-list">
+        {others.map((x, i) => (
+          <li class="rv" style={`--d:${i}`}>
+            <a class="ed-list-row" href={`/programs/${x.slug}`}>
+              <span class="ed-list-i">{String(OFFERS.indexOf(x) + 1).padStart(2, '0')}</span>
+              <span class="ed-list-t"><strong>{x.name}</strong><span>{x.who}</span></span>
+              <span class="ed-list-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+</div>
 </Base>
+
+<style>
+  .td .ed-hero h1{font-size:clamp(44px,5.6vw,84px)}
+  .td-problem{padding:clamp(88px,11vw,150px) 0}
+  .td .ed-two-head{position:static}
+  .td-tracks{margin-top:clamp(48px,6vw,80px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid rgba(217,164,60,.35)}
+  .td-track{position:relative;scroll-margin-top:100px;display:flex;flex-direction:column;gap:14px;padding:clamp(28px,3.4vw,48px) clamp(20px,3vw,44px) clamp(32px,3.4vw,48px) 0;border-bottom:1px solid rgba(250,250,247,.08)}
+  .td-track:nth-child(even){padding-left:clamp(20px,3vw,44px);padding-right:0;border-left:1px solid rgba(250,250,247,.08)}
+  .td-track-n{font-family:var(--display);font-size:clamp(56px,5.4vw,84px);line-height:.85;color:transparent;-webkit-text-stroke:1.2px rgba(217,164,60,.6)}
+  .td-track-k{margin:0;font-size:12px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+  .td-track h3{margin:0;font-size:clamp(34px,3.4vw,50px);line-height:.98}
+  .td-track-text{margin:0;font-size:17px;line-height:1.7;color:var(--mist)}
+  .td-track ul{list-style:none;margin:6px 0 0;padding:16px 0 0;border-top:1px solid rgba(250,250,247,.08);display:flex;flex-direction:column;gap:9px}
+  .td-track li{position:relative;padding-left:28px;font-size:15.5px;line-height:1.5;color:var(--bone)}
+  .td-track li::before{content:"";position:absolute;left:0;top:.72em;width:16px;height:1.5px;background:var(--gold)}
+  .td-track:target{background:linear-gradient(180deg,rgba(217,164,60,.06),transparent)}
+  .td-how{list-style:none;margin:36px 0 0;padding:0;counter-reset:h;display:flex;flex-direction:column;gap:18px}
+  .td-how li{counter-increment:h;display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:14px}
+  .td-how li::before{content:counter(h,decimal-leading-zero);grid-row:span 2;font-family:var(--display);font-size:16px;color:var(--gold);padding-top:2px}
+  .td-how b{font-size:18px;color:var(--bone)}
+  .td-how span{margin-top:4px;font-size:15.5px;line-height:1.55;color:var(--mist)}
+  .td-faq{margin-top:clamp(0px,4vw,64px)}
+  .td-faq .ed-k{margin-bottom:18px}
+  .td-form{max-width:980px;margin:clamp(40px,5vw,64px) auto 0}
+  .td-others{padding:clamp(80px,10vw,128px) 0}
+  @media (max-width:860px){
+    .td-tracks{grid-template-columns:1fr}
+    .td-track,.td-track:nth-child(even){padding-left:0;padding-right:0;border-left:0}
+  }
+</style>

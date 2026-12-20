@@ -1,45 +1,74 @@
 ---
+// Program detail page in the editorial chapter style. Content comes from data/offers.js.
 import Base from '../layouts/Base.astro';
 import Field from './Field.astro';
 import CrmForm from './CrmForm.astro';
+import EdMotion from './EdMotion.astro';
 import { offerBySlug, OFFERS } from '../data/offers.js';
 import { serviceSchema } from '../lib/schema.js';
-const { slug, title, description, fields = 'default' } = Astro.props;
+const { slug, title, description } = Astro.props;
 const o = offerBySlug[slug];
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Work with Mick', href: '/programs' }, { name: o.name, href: `/programs/${slug}` }];
 const others = OFFERS.filter((x) => x.slug !== slug);
+const chapters = [
+  o.outcomes && { id: 'build', n: '01', label: 'What we build' },
+  o.steps && { id: 'how', n: '02', label: 'How it works' },
+  { id: 'start', n: '', label: 'Start the conversation' },
+].filter(Boolean);
 ---
 <Base title={title || o.name} description={description || o.promise.slice(0, 155)} crumbs={crumbs} jsonld={[serviceSchema(o.name, o.promise, `/programs/${slug}`)]}>
-  <section class="photo-hero">
-    <img src={o.image} alt="" fetchpriority="high" style={`object-position:${o.pos}`} />
-    <div class="inner wrap">
-      <div class="copy">
-        <p class="eyebrow">{o.name}</p>
-        <h1>{o.hook} <span class="gold">{o.gold}</span></h1>
-        <p class="lede" style="color:var(--bone)">{o.promise}</p>
-        <div class="btn-row">
+<EdMotion chapters={chapters} railStart={chapters[0].id} />
+<div class="ed pp">
+
+  <!-- Opening -->
+  <header class="ed-hero">
+    <div class="wrap ed-hero-grid">
+      <div class="ed-hero-copy">
+        <p class="ed-dateline rv">{o.name}</p>
+        <h1 class="rv" style="--d:1">{o.hook} <em>{o.gold}</em></h1>
+        <p class="ed-hero-lede rv" style="--d:2">{o.promise}</p>
+        <div class="btn-row rv" style="--d:3">
           <a class="btn btn-gold btn-lg" href="#start">Start the conversation</a>
-          <span class="small" style="color:var(--mist)">{o.who}</span>
+          <a class="btn btn-ghost btn-lg" href="/programs">All the ways to work with Mick</a>
         </div>
+        <p class="pp-who rv" style="--d:4">{o.who}</p>
       </div>
+      <figure class="ed-hero-photo">
+        <img src={o.photo || o.image} alt="" fetchpriority="high" style={`object-position:${o.photoPos || o.pos}`} />
+      </figure>
     </div>
-  </section>
+  </header>
 
   {o.problem && (
-    <section class="section gold-band">
-      <div class="wrap"><p class="statement">{o.problem[0]} <span class="gold">{o.problem[1]}</span></p></div>
+    <section class="ed-ch ed-ch-warm pp-problem" aria-label="The problem">
+      <div class="wrap">
+        <p class="ed-manifesto" aria-label={o.problem.join(' ')}>
+          <span class="ed-line rv" aria-hidden="true">{o.problem[0]}</span>
+          <span class="ed-line ed-gold rv" style="--d:1" aria-hidden="true">{o.problem[1]}</span>
+        </p>
+      </div>
     </section>
   )}
 
   {o.outcomes && (
-    <section class="section">
-      <div class="wrap stack-lg">
-        <div class="stack" style="max-width:720px"><p class="eyebrow">What we build together</p><h2>Built for you. <span class="gold">Not off a shelf.</span></h2></div>
-        <div class="outcomes">
-          {o.outcomes.map((x, i) => (
-            <div><span class="n">0{i + 1}</span><div><h3>{x.t}</h3><p>{x.d}</p></div></div>
-          ))}
+    <section id="build" class="ed-ch ed-ch-dark">
+      <div class="wrap ed-two">
+        <div class="ed-two-head">
+          <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>01</p>
+          <h2 class="ed-h rv">Built for you. <em>Not off a shelf.</em></h2>
+          <p class="ed-sub rv">What we build together.</p>
         </div>
+        <ol class="ed-list">
+          {o.outcomes.map((x, i) => (
+            <li class="rv" style={`--d:${i}`}>
+              <div class="ed-list-row">
+                <span class="ed-list-i">{String(i + 1).padStart(2, '0')}</span>
+                <span class="ed-list-t"><strong>{x.t}</strong><span>{x.d}</span></span>
+                <span></span>
+              </div>
+            </li>
+          ))}
+        </ol>
       </div>
     </section>
   )}
@@ -47,28 +76,39 @@ const others = OFFERS.filter((x) => x.slug !== slug);
   <slot />
 
   {o.steps && (
-    <section class="section bg-navy">
-      <div class="wrap stack-lg">
-        <div class="stack" style="max-width:720px"><p class="eyebrow">How it works</p><h2>Four moves.</h2></div>
-        <div class="steps">{o.steps.map((s, i) => <div><span class="s">STEP {i + 1}</span><h3>{s.t}</h3><p>{s.d}</p></div>)}</div>
+    <section id="how" class="ed-ch ed-ch-navy">
+      <div class="wrap">
+        <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>02</p>
+        <h2 class="ed-h rv">{o.steps.length === 4 ? 'Four moves.' : 'How it works.'}</h2>
+        <ol class="pp-steps">
+          {o.steps.map((x, i) => (
+            <li class="rv" style={`--d:${i}`}>
+              <span class="pp-step-n">{String(i + 1).padStart(2, '0')}</span>
+              <strong>{x.t}</strong>
+              <span>{x.d}</span>
+            </li>
+          ))}
+        </ol>
+        {o.proof && (
+          <div class="ed-stats pp-proof" style={`--n:${o.proof.length}`}>
+            {o.proof.map((p, i) => (
+              <div class="ed-stat rv" style={`--d:${i}`}><b>{p.v}</b><span>{p.l}</span></div>
+            ))}
+          </div>
+        )}
       </div>
     </section>
   )}
 
-  {o.proof && (
-    <section class="section tight">
-      <div class="wrap proof-row">{o.proof.map((p) => <div><div class="v">{p.v}</div><div class="l">{p.l}</div></div>)}</div>
-    </section>
-  )}
-
-  <section class="section bg-navy" id="start" style="scroll-margin-top:80px">
-    <div class="wrap row" style="align-items:flex-start">
-      <div class="stack" style="position:sticky;top:110px">
-        <p class="eyebrow">Start the conversation</p>
-        <h2 style="font-size:clamp(40px,4.6vw,60px)">Tell Mick where you are. <span class="gold">He'll tell you the truth.</span></h2>
-        <p class="lede">Every engagement is custom to you. Share a little about your situation and Mick's team will set up a call.</p>
+  <!-- Start -->
+  <section id="start" class="ed-close">
+    <div class="wrap ed-two pp-start">
+      <div class="ed-two-head">
+        <p class="ed-dateline rv">Start the conversation</p>
+        <h2 class="rv" style="margin-top:18px">Tell Mick where you are. <em>He'll tell you the truth.</em></h2>
+        <p class="ed-sub rv">Every engagement is custom to you. Share a little about your situation and Mick's team will set up a call.</p>
       </div>
-      <div class="form-box">
+      <div class="ed-glass rv">
         <CrmForm form={o.form} submit="Send" doneTitle="Got it." doneText="Mick's team will review what you shared and reach out to set up a call.">
           <Field name="first_name" label="First name" required autocomplete="given-name" />
           <Field name="last_name" label="Last name" required autocomplete="family-name" />
@@ -83,14 +123,54 @@ const others = OFFERS.filter((x) => x.slug !== slug);
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap stack-lg">
-      <p class="eyebrow">Other ways to work with Mick</p>
-      <ul class="lanes">
+  <!-- Other doors -->
+  <section class="ed-ch ed-ch-dark pp-others">
+    <div class="wrap ed-two">
+      <div class="ed-two-head">
+        <p class="ed-k rv">Other ways to work with Mick</p>
+        <h2 class="ed-h rv" style="margin-top:14px">Not the right <em>door?</em></h2>
+      </div>
+      <ol class="ed-list">
         {others.map((x, i) => (
-          <li><a href={`/programs/${x.slug}`}><span class="n">{String(OFFERS.indexOf(x) + 1).padStart(2, '0')}</span><span class="t">{x.name}<span class="f">{x.who}</span></span><span class="go">&rarr;</span></a></li>
+          <li class="rv" style={`--d:${i}`}>
+            <a class="ed-list-row" href={`/programs/${x.slug}`}>
+              <span class="ed-list-i">{String(OFFERS.indexOf(x) + 1).padStart(2, '0')}</span>
+              <span class="ed-list-t"><strong>{x.name}</strong><span>{x.who}</span></span>
+              <span class="ed-list-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
         ))}
-      </ul>
+      </ol>
     </div>
   </section>
+</div>
 </Base>
+
+<style>
+  .pp .ed-hero h1{font-size:clamp(44px,5.6vw,84px)}
+  .pp-who{margin:0;font-size:14px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(250,250,247,.55)}
+  .pp-problem{padding:clamp(88px,11vw,150px) 0}
+  .pp-steps{list-style:none;margin:clamp(48px,6vw,80px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(217,164,60,.35);counter-reset:s}
+  .pp-steps li{display:flex;flex-direction:column;gap:12px;padding:28px 24px 8px}
+  .pp-steps li:first-child{padding-left:0}
+  .pp-steps li+li{border-left:1px solid rgba(250,250,247,.08)}
+  .pp-step-n{font-family:var(--display);font-size:clamp(48px,4.6vw,68px);line-height:.85;color:transparent;-webkit-text-stroke:1.2px rgba(217,164,60,.6)}
+  .pp-steps strong{font-family:var(--display);font-weight:400;font-size:clamp(28px,2.6vw,38px);line-height:1;text-transform:uppercase;color:var(--bone)}
+  .pp-steps span:last-child{font-size:16.5px;line-height:1.6;color:var(--mist)}
+  .pp-proof{margin-top:clamp(64px,8vw,104px)}
+  .pp-proof .ed-stat b{font-size:clamp(32px,3.6vw,52px)}
+  .pp-start{align-items:start}
+  .pp-start h2{font-size:clamp(44px,5.4vw,80px)}
+  .pp-start .ed-sub{margin-left:0}
+  .pp-others{padding:clamp(80px,10vw,128px) 0}
+  @media (max-width:1100px){
+    .pp-steps{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .pp-steps li:nth-child(3){border-left:0;padding-left:0}
+    .pp-steps li:nth-child(n+3){border-top:1px solid rgba(250,250,247,.08)}
+  }
+  @media (max-width:560px){
+    .pp-steps{grid-template-columns:1fr}
+    .pp-steps li,.pp-steps li+li{padding-left:0;border-left:0}
+    .pp-steps li+li{border-top:1px solid rgba(250,250,247,.08)}
+  }
+</style>

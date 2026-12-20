@@ -4,6 +4,7 @@ import Field from '../../components/Field.astro';
 import CrmForm from '../../components/CrmForm.astro';
 import { offerBySlug } from '../../data/offers.js';
 import Quotes from '../../components/Quotes.astro';
+import EdMotion from '../../components/EdMotion.astro';
 import { MENTOR_QUOTES } from '../../data/testimonials.js';
 const o = offerBySlug['power-circle'];
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Work with Mick', href: '/programs' }, { name: 'The Power Circle', href: '/programs/power-circle' }];
@@ -20,67 +21,112 @@ const mentors = [
   ['Chris Voss', 'Taught him excuses die when something is on the line.'],
   ['Robert Irvine', 'Taught him every decision should bring impact.'],
 ];
+const outcomes = [
+  { t: 'Direct mentorship', d: 'Time with Mick on the real decisions in front of you. Straight answers, including the last 10% most people will not say.' },
+  { t: 'The MICK Factor standard', d: 'Mindset to dominate, invest in yourself, character, keep going. You will be held to it, with receipts.' },
+  { t: 'Doors opened', d: 'Introductions to the people, rooms and stages that can move your career, when you are ready for them.' },
+  { t: 'A small circle', d: 'A handful of proven leaders who will push you, cover for you and tell you the truth.' },
+];
+const chapters = [
+  { id: 'get', n: '01', label: 'What you get' },
+  { id: 'why', n: '02', label: 'Why this exists' },
+  { id: 'words', n: '', label: 'In their words' },
+  { id: 'apply', n: '', label: 'Apply' },
+];
 ---
 <Base title="The Power Circle: Mentorship with Mick Hunt" description="The Power Circle is Mick Hunt's mentorship program: direct mentorship, a small circle of proven leaders, and introductions to the rooms that move careers. By application." crumbs={crumbs}>
-  <section class="photo-hero">
-    <img src="/img/daymond-john.webp" alt="" fetchpriority="high" style="object-position:50% 30%" />
-    <div class="inner wrap">
-      <div class="copy">
-        <p class="eyebrow">The Power Circle · By application only</p>
-        <h1>The room <span class="gold">changes everything.</span></h1>
-        <p class="lede" style="color:var(--bone)">{o.promise}</p>
-        <div class="btn-row"><a class="btn btn-gold btn-lg" href="#apply">Apply now</a></div>
-      </div>
-    </div>
-  </section>
+<EdMotion chapters={chapters} railStart="get" />
+<div class="ed pcx">
 
-  <section class="section gold-band">
-    <div class="wrap"><p class="statement">You are the smartest person in most rooms. <span class="gold">That is the problem.</span></p></div>
-  </section>
-
-  <section class="section">
-    <div class="wrap stack-lg">
-      <div class="stack" style="max-width:760px"><p class="eyebrow">What you get</p><h2>Mentorship. Access. <span class="gold">Doors.</span></h2></div>
-      <div class="outcomes">
-        <div><span class="n">01</span><div><h3>Direct mentorship</h3><p>Time with Mick on the real decisions in front of you. Straight answers, including the last 10% most people will not say.</p></div></div>
-        <div><span class="n">02</span><div><h3>The MICK Factor standard</h3><p>Mindset to dominate, invest in yourself, character, keep going. You will be held to it, with receipts.</p></div></div>
-        <div><span class="n">03</span><div><h3>Doors opened</h3><p>Introductions to the people, rooms and stages that can move your career, when you are ready for them.</p></div></div>
-        <div><span class="n">04</span><div><h3>A small circle</h3><p>A handful of proven leaders who will push you, cover for you and tell you the truth.</p></div></div>
-      </div>
-    </div>
-  </section>
-
-  <section class="section bg-navy">
-    <div class="wrap row">
-      <figure><img class="rounded" src="/img/les-brown-book.webp" alt="Les Brown and Mick Hunt" loading="lazy" style="width:100%;aspect-ratio:7/6;object-fit:cover" /><figcaption>Les Brown and Mick.</figcaption></figure>
-      <div class="stack">
-        <p class="eyebrow">Why this exists</p>
-        <h2 style="font-size:clamp(36px,4.2vw,56px)">Somebody opened the door for Mick. <span class="gold">Now he holds it open.</span></h2>
-        <ul class="dash">{mentors.map(([n, t]) => <li><b>{n}.</b> {t}</li>)}</ul>
-        <div class="grid" style="--min:150px;gap:12px">
-          <figure><img class="rounded" src="/img/daymond-john.webp" alt="Mick Hunt with Daymond John" loading="lazy" style="aspect-ratio:1;object-fit:cover;width:100%" /><figcaption>Daymond John</figcaption></figure>
-          <figure><img class="rounded" src="/img/chris-voss.webp" alt="Mick Hunt with Chris Voss" loading="lazy" style="aspect-ratio:1;object-fit:cover;width:100%;object-position:52% 30%" /><figcaption>Chris Voss</figcaption></figure>
-          <figure><img class="rounded" src="/img/robert-irvine.webp" alt="Mick Hunt with Robert Irvine" loading="lazy" style="aspect-ratio:1;object-fit:cover;width:100%" /><figcaption>Robert Irvine</figcaption></figure>
+  <!-- Opening -->
+  <header class="ed-hero">
+    <div class="wrap ed-hero-grid">
+      <div class="ed-hero-copy">
+        <p class="ed-dateline rv">The Power Circle · By application only</p>
+        <h1 class="rv" style="--d:1">The room <em>changes everything.</em></h1>
+        <p class="ed-hero-lede rv" style="--d:2">{o.promise}</p>
+        <div class="btn-row rv" style="--d:3">
+          <a class="btn btn-gold btn-lg" href="#apply">Apply now</a>
+          <a class="btn btn-ghost btn-lg" href="#words">Hear from members</a>
         </div>
       </div>
+      <figure class="ed-hero-photo pcx-photo">
+        <img src="/img/robert-irvine.webp" alt="Mick Hunt speaking with Robert Irvine beside him" fetchpriority="high" style="object-position:55% 35%" />
+      </figure>
+    </div>
+  </header>
+
+  <section class="ed-ch ed-ch-warm pcx-problem" aria-label="Why it matters">
+    <div class="wrap">
+      <p class="ed-manifesto" aria-label="You are the smartest person in most rooms. That is the problem.">
+        <span class="ed-line rv" aria-hidden="true">You are the smartest person in most rooms.</span>
+        <span class="ed-line ed-gold rv" style="--d:1" aria-hidden="true">That is the problem.</span>
+      </p>
     </div>
   </section>
 
-  <section class="section" aria-labelledby="corner">
-    <div class="wrap stack-lg">
-      <div class="stack" style="max-width:760px"><p class="eyebrow">In their words</p><h2 id="corner">What it's like to have Mick <span class="gold">in your corner.</span></h2></div>
-      <Quotes quotes={MENTOR_QUOTES} />
-    </div>
-  </section>
-
-  <section class="section" id="apply" style="scroll-margin-top:80px">
-    <div class="wrap row" style="align-items:flex-start">
-      <div class="stack" style="position:sticky;top:110px">
-        <p class="eyebrow">Apply</p>
-        <h2 style="font-size:clamp(40px,4.6vw,60px)">Be honest. <span class="gold">The lowest score is where the work starts.</span></h2>
-        <p class="lede">Membership is small and every applicant is reviewed personally. If it is a fit, Mick's team will set up a call and walk you through the details, including investment.</p>
+  <!-- 01 What you get -->
+  <section id="get" class="ed-ch ed-ch-dark">
+    <div class="wrap ed-two">
+      <div class="ed-two-head">
+        <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>01</p>
+        <h2 class="ed-h rv">Mentorship. Access. <em>Doors.</em></h2>
       </div>
-      <div class="form-box">
+      <ol class="ed-list">
+        {outcomes.map((x, i) => (
+          <li class="rv" style={`--d:${i}`}>
+            <div class="ed-list-row">
+              <span class="ed-list-i">{String(i + 1).padStart(2, '0')}</span>
+              <span class="ed-list-t"><strong>{x.t}</strong><span>{x.d}</span></span>
+              <span></span>
+            </div>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 02 Why -->
+  <section id="why" class="ed-ch ed-ch-navy">
+    <div class="wrap">
+      <div class="pcx-why">
+        <div>
+          <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>02</p>
+          <h2 class="ed-h rv">Somebody opened the door for Mick. <em>Now he holds it open.</em></h2>
+        </div>
+        <ul class="pcx-mentors">
+          {mentors.map(([n, t], i) => <li class="rv" style={`--d:${i}`}><b>{n}</b><span>{t}</span></li>)}
+        </ul>
+      </div>
+      <div class="pcx-strip">
+        {[['/img/daymond-john.webp', 'Daymond John', '50% 30%'], ['/img/chris-voss.webp', 'Chris Voss', '52% 30%'], ['/img/les-brown-fireside.webp', 'Les Brown', '40% 35%']].map(([src, n, pos], i) => (
+          <figure class="rv" style={`--d:${i}`}>
+            <div class="pcx-strip-img"><img src={src} alt={'Mick Hunt with ' + n} loading="lazy" style={`object-position:${pos}`} /></div>
+            <figcaption>With {n}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- In their words -->
+  <section id="words" class="ed-ch ed-ch-dark">
+    <div class="wrap">
+      <p class="ed-dateline rv">In their words</p>
+      <h2 class="ed-h rv" style="margin-top:18px;max-width:20ch">What it's like to have Mick <em>in your corner.</em></h2>
+      <div class="pcx-quotes"><Quotes quotes={MENTOR_QUOTES} /></div>
+    </div>
+  </section>
+
+  <!-- Apply -->
+  <section id="apply" class="ed-close">
+    <div class="wrap ed-two pcx-apply">
+      <div class="ed-two-head">
+        <p class="ed-dateline rv">Apply</p>
+        <h2 class="rv" style="margin-top:18px">Be honest. <em>The lowest score is where the work starts.</em></h2>
+        <p class="ed-sub rv">Membership is small and every applicant is reviewed personally. If it is a fit, Mick's team will set up a call and walk you through the details, including investment.</p>
+      </div>
+      <div class="ed-glass rv">
         <CrmForm form="power_circle" submit="Submit application" doneTitle="Application received." doneText="Mick reviews every application personally. If it is a fit, his team will reach out to set up a call. Either way, keep going.">
           <Field name="first_name" label="First name" required autocomplete="given-name" />
           <Field name="last_name" label="Last name" required autocomplete="family-name" />
@@ -100,4 +146,30 @@ const mentors = [
       </div>
     </div>
   </section>
+</div>
 </Base>
+
+<style>
+  .pcx .ed-hero h1{font-size:clamp(54px,7vw,108px)}
+  .pcx-photo{height:auto!important;aspect-ratio:4/3}
+  .pcx-problem{padding:clamp(88px,11vw,150px) 0}
+  .pcx-why{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:end}
+  .pcx-why .ed-h{max-width:15ch}
+  .pcx-mentors{list-style:none;margin:0;padding:0;border-top:1px solid rgba(250,250,247,.1)}
+  .pcx-mentors li{display:flex;flex-direction:column;gap:6px;padding:18px 0;border-bottom:1px solid rgba(250,250,247,.1)}
+  .pcx-mentors b{font-family:var(--display);font-weight:400;font-size:clamp(26px,2.4vw,34px);text-transform:uppercase;color:var(--bone);line-height:1}
+  .pcx-mentors span{font-size:16.5px;line-height:1.55;color:var(--mist)}
+  .pcx-strip{margin-top:clamp(56px,7vw,96px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .pcx-strip figure{margin:0}
+  .pcx-strip-img{aspect-ratio:5/4;border-radius:14px;overflow:hidden;background:#111}
+  .pcx-strip-img img{width:100%;height:100%;object-fit:cover}
+  .pcx-strip figcaption{margin-top:12px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(250,250,247,.6)}
+  .pcx-quotes{margin-top:clamp(48px,6vw,80px)}
+  .pcx-apply{align-items:start}
+  .pcx-apply h2{font-size:clamp(42px,5vw,72px)}
+  .pcx-apply .ed-sub{margin-left:0}
+  @media (max-width:960px){
+    .pcx-why{grid-template-columns:1fr}
+    .pcx-strip{grid-template-columns:1fr}
+  }
+</style>
