@@ -7,7 +7,7 @@ import Video from '../components/Video.astro';
 import { LINKS, VIDEOS } from '../lib/site.js';
 import { podcastSchema } from '../lib/schema.js';
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Podcast', href: '/podcast' }];
-const guests = ['Gov. Wes Moore', 'Les Brown', 'Sanya Richards-Ross', 'Daymond John', 'Gary Vee', "Kevin O'Leary", 'D.L. Hughley', 'Robert Irvine', 'Earthquake'];
+const guests = ['Gov. Wes Moore', 'Les Brown', 'Sanya Richards-Ross', 'Daymond John', 'Giada De Laurentiis', 'Darryl Strawberry', 'Gary Vee', "Kevin O'Leary", 'Rickey Smiley', 'D.L. Hughley', 'Robert Irvine', 'Earthquake'];
 const platforms = [
   { href: LINKS.apple, t: 'Apple Podcasts', s: 'Subscribe and never miss an episode.' },
   { href: LINKS.spotify, t: 'Spotify', s: 'Listen on the go, follow the show.' },
@@ -42,6 +42,10 @@ const chapters = [
       </div>
       <div class="pc-cover-wrap">
         <div class="pc-wave" aria-hidden="true">{Array.from({ length: 28 }).map((_, i) => <span style={`--i:${i};height:${24 + ((i * 37) % 150)}px`}></span>)}</div>
+        <div class="pc-monitor">
+          <video class="pc-loop" src="/video/podcast-loop.mp4" poster="/img/podcast-loop-poster.webp" autoplay muted loop playsinline preload="auto" aria-label="Clips from Mick Unplugged guests including Gov. Wes Moore, Darryl Strawberry, Daymond John, Sanya Richards-Ross and Giada De Laurentiis"></video>
+          <span class="pc-live" aria-hidden="true"><span class="pc-dot"></span>Now playing</span>
+        </div>
         <img class="pc-cover" src="/img/podcast-cover.webp" alt="Mick Unplugged podcast cover" width="700" height="700" fetchpriority="high" />
       </div>
     </div>
@@ -67,10 +71,10 @@ const chapters = [
           <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>01</p>
           <h2 class="ed-h rv">This isn't <em>an interview.</em></h2>
         </div>
-        <p class="ed-sub rv" style="--d:1">Eighty-five seconds. A governor, an Olympic champion, the legends of comedy and the man who trained Mick. Press play.</p>
+        <p class="ed-sub rv" style="--d:1">Eighty-five seconds. A governor, an Olympic champion, legends of comedy and the man who trained Mick. Press play.</p>
       </div>
       <div class="pc-trailer-video rv-clip">
-        <Video url={VIDEOS.podcastTrailer} still="https://i.ytimg.com/vi/28pbwLbnY7k/maxresdefault.jpg" alt="Mick Unplugged trailer: Sanya Richards-Ross, 4x Olympic gold medalist, with Mick Hunt" title="Mick Unplugged trailer" label="Watch the trailer" />
+        <Video url={VIDEOS.podcastTrailer} still="/img/podcast-trailer-still.webp" alt="Mick Unplugged trailer: Gov. Wes Moore with Mick Hunt" title="Mick Unplugged trailer" label="Watch the trailer" />
       </div>
     </div>
   </section>
@@ -169,18 +173,28 @@ const chapters = [
     </div>
   </section>
 </div>
+<script>
+  // Respect reduced motion: hold the loop on its poster frame.
+  const loop = document.querySelector<HTMLVideoElement>('.pc-loop');
+  if (loop && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { loop.removeAttribute('autoplay'); loop.pause(); }
+</script>
 </Base>
 
 <style>
-  .pc-hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+  .pc-hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1.05fr)}
   .pc .ed-hero h1{font-size:clamp(64px,9vw,140px);line-height:.88}
   .pc-onair{margin:0;display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
   .pc-dot{width:10px;height:10px;border-radius:50%;background:#E5484D;box-shadow:0 0 0 0 rgba(229,72,77,.6);animation:pc-pulse 2s ease-out infinite}
   @keyframes pc-pulse{0%{box-shadow:0 0 0 0 rgba(229,72,77,.55)}70%{box-shadow:0 0 0 12px rgba(229,72,77,0)}100%{box-shadow:0 0 0 0 rgba(229,72,77,0)}}
   .pc-apply{display:inline-flex;margin-top:4px}
-  .pc-cover-wrap{position:relative;display:grid;place-items:center;padding:40px 0}
-  .pc-cover{position:relative;z-index:1;width:min(440px,100%);height:auto;border-radius:18px;box-shadow:0 60px 110px -50px rgba(0,0,0,1),0 0 0 1px rgba(217,164,60,.25);transform:rotate(-2.5deg);animation:pc-in 1.6s cubic-bezier(.2,.7,.2,1) both}
-  @keyframes pc-in{from{opacity:0;transform:rotate(-8deg) translateY(30px) scale(.96)}to{opacity:1;transform:rotate(-2.5deg)}}
+  .pc-cover-wrap{position:relative;display:grid;place-items:center;padding:40px 0 56px}
+  .pc-monitor{position:relative;z-index:1;width:100%;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#0b0f1c;box-shadow:0 60px 110px -50px rgba(0,0,0,1),0 0 0 1px rgba(217,164,60,.28);animation:pc-in 1.4s cubic-bezier(.2,.7,.2,1) both}
+  .pc-loop{display:block;width:100%;height:100%;object-fit:cover}
+  .pc-live{position:absolute;top:14px;left:14px;display:inline-flex;align-items:center;gap:8px;padding:6px 12px 6px 10px;border-radius:999px;background:rgba(7,10,19,.72);backdrop-filter:blur(8px);font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--bone)}
+  .pc-live .pc-dot{width:8px;height:8px}
+  .pc-cover{position:absolute;z-index:2;left:-6%;bottom:0;width:clamp(120px,11vw,170px);height:auto;border-radius:12px;box-shadow:0 30px 60px -20px rgba(0,0,0,1),0 0 0 1px rgba(217,164,60,.3);transform:rotate(-4deg);animation:pc-cov 1.6s .3s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes pc-in{from{opacity:0;transform:translateY(30px) scale(.97)}to{opacity:1;transform:none}}
+  @keyframes pc-cov{from{opacity:0;transform:rotate(-12deg) translateY(30px)}to{opacity:1;transform:rotate(-4deg)}}
   .pc-wave{position:absolute;left:-16%;right:-16%;top:50%;height:200px;transform:translateY(-50%);display:flex;align-items:center;justify-content:space-between;opacity:.55;mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
   .pc-wave span{width:5px;border-radius:3px;background:linear-gradient(180deg,var(--gold-hi),var(--gold-dark));animation:pc-bar 1.6s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -97ms)}
   @keyframes pc-bar{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
@@ -188,8 +202,9 @@ const chapters = [
   .pc-proof{padding:0 0 clamp(64px,8vw,96px)}
   .pc-proof .ed-stat b{white-space:nowrap}
 
-  .pc-wall{margin:clamp(48px,6vw,80px) 0 0;display:flex;flex-direction:column;font-family:var(--display);font-size:clamp(44px,6.6vw,108px);line-height:1;text-transform:uppercase}
-  .pc-name{display:block;color:var(--bone)}
+  .pc-wall{margin:clamp(48px,6vw,80px) 0 0;display:flex;flex-wrap:wrap;column-gap:.32em;row-gap:.06em;font-family:var(--display);font-size:clamp(40px,5.6vw,92px);line-height:1.02;text-transform:uppercase}
+  .pc-name{display:inline-block;color:var(--bone)}
+  .pc-name:not(.gold)::after{content:"/";margin-left:.32em;color:rgba(217,164,60,.55)}
   .pc-name.dim{color:rgba(250,250,247,.32)}
   .pc-name.gold{color:var(--gold)}
 
@@ -212,12 +227,12 @@ const chapters = [
 
   @media (max-width:960px){
     .pc-hero-grid,.pc-partner,.pc-trailer-head{grid-template-columns:1fr}
-    .pc-cover-wrap{order:-1;padding:8px 0 0}
-    .pc-cover{width:min(300px,78vw)}
+    .pc-cover-wrap{order:-1;padding:8px 0 36px}
+    .pc-cover{width:96px;left:-2%}
     .pc-wave{height:140px}
     .pc-shots{grid-template-columns:1fr}
     .pc-shot:not(.big){grid-column:1}
     .pc-cap{grid-column:1;grid-row:auto}
   }
-  @media (prefers-reduced-motion:reduce){.pc-dot,.pc-wave span,.pc-cover{animation:none}}
+  @media (prefers-reduced-motion:reduce){.pc-dot,.pc-wave span,.pc-cover,.pc-monitor{animation:none}}
 </style>
