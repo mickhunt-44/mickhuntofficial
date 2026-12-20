@@ -13,6 +13,13 @@ const pts = {
   'brand-building': ['Positioning and signature framework', 'A weekly content engine', 'Media, stages and podcasts'],
   'keynote-coaching': ['Signature story and framework', 'A deck built for the room and the clip', 'Rehearsal and stage presence'],
 };
+// Photos for this page only, so no door repeats a photo used elsewhere on Speaking.
+const pics = {
+  'ai-consulting': { src: '/img/founder-office.webp', pos: '72% 30%' },
+  'team-development': { src: '/img/stage-book-keynote.webp', pos: '22% 40%' },
+  'brand-building': { src: '/img/mick-blazer-sitting.webp', pos: '50% 35%' },
+  'keynote-coaching': { src: '/img/hero-mick-speaking.webp', pos: '55% 20%' },
+};
 const short = { 'ai-consulting': 'AI', 'team-development': 'Leadership', 'brand-building': 'Brand', 'keynote-coaching': 'Keynote', 'power-circle': 'Power Circle' };
 const chapters = [
   ...OFFERS.map((o, i) => ({ id: o.slug, n: String(i + 1).padStart(2, '0'), label: short[o.slug] || o.name })),
@@ -60,7 +67,7 @@ const circle = [
     <section id={o.slug} class={'ed-ch wm-door ' + (i % 2 ? 'ed-ch-navy flip' : 'ed-ch-dark')}>
       <div class="wrap wm-door-grid">
         <figure class="wm-photo rv-clip">
-          <img src={o.image} alt="" loading="lazy" style={`object-position:${o.pos}`} />
+          <img src={pics[o.slug]?.src || o.image} alt="" loading="lazy" style={`object-position:${pics[o.slug]?.pos || o.pos}`} />
         </figure>
         <div class="wm-copy">
           <p class="ed-num rv" aria-hidden="true"><span>{o.audience}</span>{String(i + 1).padStart(2, '0')}</p>

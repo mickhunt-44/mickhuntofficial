@@ -20,7 +20,8 @@ const chapters = [
 // Media beside each keynote. A clip where one exists; otherwise the hook carries the slot.
 const media = {
   'the-human-standard': { video: VIDEOS.humanStandard, still: '/img/human-standard-still.webp', alt: 'Mick Hunt delivering The Human Standard masterclass', pos: '0% 30%' },
-  'you-are-a-leader-regardless-of-title': { video: 'https://youtu.be/7DVQ8FDc7m4', still: '/img/hero-mick-speaking.webp', alt: 'Mick Hunt speaking to a room of leaders', pos: '50% 18%' },
+  'you-are-a-leader-regardless-of-title': { video: 'https://youtu.be/7DVQ8FDc7m4', still: '/img/arena-maroon.webp', alt: 'Mick Hunt on stage in a maroon suit, reaching toward the audience', pos: '88% 40%' },
+  'built-to-win': { video: null, still: '/img/arena-blue.webp', alt: 'Mick Hunt on stage in a blue suit in front of a full arena', pos: '74% 40%' },
   'lead-loud': { video: VIDEOS.leadLoudRecap, still: '/img/leadloud-recap.webp', alt: 'Mick Hunt on stage at Lead Loud in Greenville', pos: '50% 50%' },
 };
 
@@ -66,7 +67,7 @@ const promises = [
         </dl>
       </div>
       <figure class="ed-hero-photo">
-        <img src="/img/hero-mick-room.webp" alt="Mick Hunt with a microphone, speaking to a room of leaders" width="1350" height="1800" fetchpriority="high" style="object-position:50% 22%" />
+        <img src="/img/stage-maroon-blazer.webp" alt="Mick Hunt on stage in a maroon blazer, speaking to the audience" width="1024" height="1536" fetchpriority="high" style="object-position:50% 14%" />
       </figure>
     </div>
     <a class="ed-scroll" href="#room" aria-label="Keep reading"><span></span></a>
@@ -153,8 +154,9 @@ const promises = [
   </section>
 
   <!-- Break -->
-  <section class="ed-ch ed-ch-warm sp-break" aria-label="What makes it different">
-    <div class="wrap">
+  <section class="sp-break" aria-label="What makes it different">
+    <figure class="sp-break-bg rv-clip" aria-hidden="true"><img src="/img/arena-green.webp" alt="" loading="lazy" /></figure>
+    <div class="wrap sp-break-in">
       <p class="ed-manifesto" aria-label="Not a pep talk. A standard. Big moment early. A plan for Monday.">
         <span class="ed-line rv" aria-hidden="true">Not a pep talk.</span>
         <span class="ed-line rv" style="--d:1" aria-hidden="true">A standard.</span>
@@ -209,6 +211,10 @@ const promises = [
       </div>
       <div class="ed-faq sp-faq">
         <h2 class="sr-only">Frequently asked questions</h2>
+        <figure class="sp-acn rv-clip">
+          <img src="/img/acn-backdrop.webp" alt="Mick Hunt at Applied Client Network" loading="lazy" />
+        </figure>
+        <p class="sp-acn-cap rv">Applied Client Network. When the room is insurance, Mick is one of you.</p>
         <p class="ed-k rv">Questions planners ask</p>
         {SPEAKING_FAQ.map((f, i) => (
           <details class="rv" style={`--d:${i}`} open={i === 0}>
@@ -296,7 +302,14 @@ const promises = [
   .sp-best b{display:inline-block;margin-right:10px;color:var(--bone)}
   .sp-talk-copy .btn-row{margin-top:6px;align-items:center}
 
-  .sp-break{padding:clamp(88px,11vw,150px) 0}
+  .sp-break{position:relative;overflow:hidden;padding:clamp(120px,14vw,200px) 0;background:var(--ink)}
+  .sp-break-bg{position:absolute;top:0;bottom:0;left:24%;right:0;margin:0}
+  .sp-break-bg img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+  .sp-break-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--ink) 0,rgba(7,10,19,.78) 30%,rgba(7,10,19,.2) 75%,rgba(7,10,19,.35) 100%),linear-gradient(180deg,var(--midnight) 0,transparent 22%,transparent 78%,var(--midnight) 100%)}
+  .sp-break-in{position:relative;z-index:1}
+  .sp-acn{margin:0 0 14px;aspect-ratio:16/11;border-radius:16px;overflow:hidden;box-shadow:0 40px 70px -40px rgba(0,0,0,.95)}
+  .sp-acn img{width:100%;height:100%;object-fit:cover;object-position:50% 22%}
+  .sp-acn-cap{margin:0 0 40px;font-size:14px;letter-spacing:.04em;color:rgba(250,250,247,.6)}
 
   /* Formats */
   .sp-fireside{margin-top:40px;border-radius:16px;overflow:hidden;box-shadow:0 40px 70px -40px rgba(0,0,0,.95)}
