@@ -208,6 +208,25 @@
           "value": "public, max-age=604800"
         }
       ]
+    },
+    {
+      "source": "/podcast/invite(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
+    }
+  ],
+  "rewrites": [
+    {
+      "source": "/podcast/invite/:code",
+      "destination": "/podcast/invite"
     }
   ]
 }

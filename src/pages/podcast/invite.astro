@@ -1,0 +1,73 @@
+---
+// Mick's private guest invite. Reached at /podcast/invite/<code> (Vercel rewrites it here).
+// Not in the menu or the sitemap, and marked noindex. Submissions land in Kris's Guest Review
+// queue stamped "Mick approved" when the code is current.
+import Base from '../../layouts/Base.astro';
+import Field from '../../components/Field.astro';
+import CrmForm from '../../components/CrmForm.astro';
+import EdMotion from '../../components/EdMotion.astro';
+const guests = ['Gov. Wes Moore', 'Les Brown', 'Daymond John', 'Giada De Laurentiis', 'Robert Irvine', 'Sanya Richards-Ross'];
+---
+<Base title="You're invited to Mick Unplugged" description="A personal invitation from Mick Hunt to be a guest on Mick Unplugged." image="/og/podcast.jpg" noindex>
+<EdMotion />
+<div class="ed inv">
+  <header class="inv-hero">
+    <div class="wrap inv-grid">
+      <div class="inv-copy">
+        <p class="inv-kicker rv"><span class="inv-dot" aria-hidden="true"></span>A personal invitation</p>
+        <h1 class="rv" style="--d:1"><span>Mick wants</span> <span>you on</span> <em>the show.</em></h1>
+        <p class="inv-lede rv" style="--d:2">If you're here, you and Mick already connected and he said yes. Fill this out and Kris, who runs booking for Mick Unplugged, will reach out to lock in a time.</p>
+      </div>
+      <div class="inv-more">
+        <ol class="inv-steps rv" style="--d:3">
+          <li><b>01</b><span>Tell us how to reach you. Two minutes, tops.</span></li>
+          <li><b>02</b><span>Kris reaches out to pick a recording date.</span></li>
+          <li><b>03</b><span>You and Mick sit down for a real conversation.</span></li>
+        </ol>
+        <p class="inv-past rv" style="--d:4">You'd be joining {guests.join(', ')} and 200+ more.</p>
+      </div>
+      <div class="ed-glass inv-form rv" style="--d:2">
+        <CrmForm form="podcast_vip" submit="Count me in" doneTitle="You're on the list." doneText="Kris will reach out soon to set up your recording. Keep an eye on your email and phone. Mick is looking forward to it.">
+          <input type="hidden" name="invite_code" value="" data-invite-code />
+          <Field name="name" label="Full name" required autocomplete="name" />
+          <Field name="email" label="Email" type="email" required autocomplete="email" />
+          <Field name="phone" label="Phone" type="tel" autocomplete="tel" />
+          <Field name="instagram" label="Instagram" placeholder="@yourhandle" />
+          <Field name="linkedin" label="LinkedIn" placeholder="linkedin.com/in/you" />
+          <Field name="website" label="Website" placeholder="yoursite.com" />
+          <Field name="company" label="Company or brand" />
+          <Field name="title" label="Your role or title" />
+          <Field name="topic" label="What would you love to talk about with Mick?" type="textarea" full />
+          <Field name="connected_where" label="Where did you and Mick connect?" full placeholder="Instagram, an event, a mutual friend..." />
+        </CrmForm>
+      </div>
+    </div>
+  </header>
+</div>
+<script>
+  // The code is the last part of the address: /podcast/invite/<code>
+  const code = location.pathname.replace(/\/+$/, '').split('/').pop() || '';
+  const field = document.querySelector<HTMLInputElement>('[data-invite-code]');
+  if (field && code !== 'invite') field.value = decodeURIComponent(code).slice(0, 80);
+</script>
+<style>
+  .inv-hero{position:relative;min-height:calc(100vh - 80px);display:flex;align-items:center;padding:clamp(48px,7vw,110px) 0;background:radial-gradient(1200px 600px at 85% 10%,rgba(217,164,60,.16),transparent 60%),var(--ink,#0a0e1a);color:var(--bone,#fafaf7);overflow:hidden}
+  .inv-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.05fr);grid-template-areas:"copy form" "more form";grid-template-rows:auto 1fr;column-gap:clamp(32px,5vw,80px);align-items:start}
+  .inv-copy{grid-area:copy}.inv-more{grid-area:more}.inv-form{grid-area:form}
+  .inv h1 span{display:block}
+  .inv-kicker{margin:0;display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+  .inv-dot{width:9px;height:9px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 0 rgba(217,164,60,.6);animation:inv-pulse 2s infinite}
+  @keyframes inv-pulse{70%{box-shadow:0 0 0 12px rgba(217,164,60,0)}100%{box-shadow:0 0 0 0 rgba(217,164,60,0)}}
+  .inv h1{margin:20px 0 0;font-family:var(--display);font-size:clamp(52px,6.4vw,104px);line-height:.92;text-transform:uppercase;letter-spacing:-.01em}
+  .inv h1 em{display:block;font-style:normal;color:var(--gold)}
+  .inv-lede{margin:24px 0 0;max-width:34em;font-size:clamp(17px,1.4vw,20px);line-height:1.6;color:rgba(250,250,247,.82)}
+  .inv-steps{list-style:none;margin:34px 0 0;padding:0;display:grid;gap:14px}
+  .inv-steps li{display:flex;align-items:baseline;gap:16px;padding-top:14px;border-top:1px solid rgba(250,250,247,.14)}
+  .inv-steps b{font-family:var(--display);font-size:22px;color:var(--gold)}
+  .inv-steps span{font-size:16px;color:rgba(250,250,247,.86)}
+  .inv-past{margin:30px 0 0;font-size:14px;line-height:1.6;color:rgba(250,250,247,.6)}
+  .inv-form{padding:clamp(22px,3vw,36px)}
+  @media (max-width:900px){.inv-grid{grid-template-columns:1fr;grid-template-areas:"copy" "form" "more";row-gap:28px}.inv-hero{min-height:0;padding-top:36px}.inv-steps{margin-top:8px}}
+  @media (prefers-reduced-motion:reduce){.inv-dot{animation:none}}
+</style>
+</Base>
