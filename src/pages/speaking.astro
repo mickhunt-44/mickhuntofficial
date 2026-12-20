@@ -4,6 +4,8 @@ import Video from '../components/Video.astro';
 import Field from '../components/Field.astro';
 import CrmForm from '../components/CrmForm.astro';
 import EdMotion from '../components/EdMotion.astro';
+import Quotes from '../components/Quotes.astro';
+import { SPEAKING_QUOTES } from '../data/testimonials.js';
 import { VIDEOS, CREDENTIALS } from '../lib/site.js';
 import { KEYNOTES, FORMATS, SPEAKING_FAQ } from '../data/content.js';
 import { faqSchema, serviceSchema } from '../lib/schema.js';
@@ -12,6 +14,7 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Speaking', href: '/speakin
 const chapters = [
   { id: 'room', n: '01', label: 'The room' },
   { id: 'keynotes', n: '02', label: 'Keynotes' },
+  { id: 'proof', n: '', label: 'What they say' },
   { id: 'formats', n: '03', label: 'Formats' },
   { id: 'organizers', n: '04', label: 'For organizers' },
   { id: 'book', n: '', label: 'Check availability' },
@@ -163,6 +166,20 @@ const promises = [
         <span class="ed-line ed-dim rv" style="--d:2" aria-hidden="true">Big moment early.</span>
         <span class="ed-line ed-gold rv" style="--d:3" aria-hidden="true">A plan for Monday.</span>
       </p>
+    </div>
+  </section>
+
+  <!-- Proof -->
+  <section id="proof" class="ed-ch ed-ch-dark sp-proof">
+    <div class="wrap">
+      <div class="sp-room-head">
+        <div>
+          <p class="ed-dateline rv">In their words</p>
+          <h2 class="ed-h rv" style="margin-top:18px">What organizers and <em>leaders say.</em></h2>
+        </div>
+        <p class="ed-sub rv" style="--d:1">From an insurance conference floor to an NFL sideline to a hometown Christmas parade.</p>
+      </div>
+      <div class="sp-proof-grid"><Quotes quotes={SPEAKING_QUOTES} /></div>
     </div>
   </section>
 
@@ -326,6 +343,7 @@ const promises = [
   .sp-faq .ed-k{margin-bottom:18px}
 
   .sp .ed-two-head{position:static}
+  .sp-proof-grid{margin-top:clamp(48px,6vw,80px)}
 
   /* Book */
   .sp-form{max-width:980px;margin:clamp(40px,5vw,64px) auto 0}

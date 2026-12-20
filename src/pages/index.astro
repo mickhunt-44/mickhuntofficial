@@ -2,6 +2,8 @@
 import Base from '../layouts/Base.astro';
 import Video from '../components/Video.astro';
 import EdMotion from '../components/EdMotion.astro';
+import Quotes from '../components/Quotes.astro';
+import { SPEAKING_QUOTES } from '../data/testimonials.js';
 import { CREDENTIALS, VIDEOS, LINKS } from '../lib/site.js';
 import { KEYNOTES } from '../data/content.js';
 import { POSTS, fmtDate } from '../lib/blog.js';
@@ -161,6 +163,11 @@ const chapters = [
           </li>
         ))}
       </ol>
+      <div class="hm-said">
+        <p class="ed-k rv">What organizers and leaders say</p>
+        <Quotes quotes={SPEAKING_QUOTES.slice(0, 2)} />
+        <a class="link-arrow rv hm-said-more" href="/speaking#proof">More from organizers</a>
+      </div>
       <div class="btn-row rv hm-talks-cta">
         <a class="btn btn-gold btn-lg" href="/speaking#book">Check Mick's availability</a>
         <a class="btn btn-ghost btn-lg" href="/speaker-kit">Get the speaker kit</a>
@@ -339,6 +346,9 @@ const chapters = [
   .hm-talk-go{margin-top:auto;font-size:22px;color:var(--gold);transition:transform .35s ease}
   .hm-talks a:hover .hm-talk-go{transform:translateX(6px)}
   .hm-talks-cta{margin-top:clamp(40px,5vw,64px)}
+  .hm-said{margin-top:clamp(72px,9vw,120px)}
+  .hm-said .ed-k{margin-bottom:18px}
+  .hm-said-more{display:inline-flex;margin-top:24px}
 
   .hm-story-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
   .hm-story-photo{margin:0}

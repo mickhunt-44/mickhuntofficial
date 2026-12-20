@@ -3,6 +3,8 @@ import Base from '../../layouts/Base.astro';
 import Field from '../../components/Field.astro';
 import CrmForm from '../../components/CrmForm.astro';
 import { offerBySlug } from '../../data/offers.js';
+import Quotes from '../../components/Quotes.astro';
+import { MENTOR_QUOTES } from '../../data/testimonials.js';
 const o = offerBySlug['power-circle'];
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Work with Mick', href: '/programs' }, { name: 'The Power Circle', href: '/programs/power-circle' }];
 const scores = [
@@ -61,6 +63,13 @@ const mentors = [
           <figure><img class="rounded" src="/img/robert-irvine.webp" alt="Mick Hunt with Robert Irvine" loading="lazy" style="aspect-ratio:1;object-fit:cover;width:100%" /><figcaption>Robert Irvine</figcaption></figure>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="corner">
+    <div class="wrap stack-lg">
+      <div class="stack" style="max-width:760px"><p class="eyebrow">In their words</p><h2 id="corner">What it's like to have Mick <span class="gold">in your corner.</span></h2></div>
+      <Quotes quotes={MENTOR_QUOTES} />
     </div>
   </section>
 

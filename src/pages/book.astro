@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import Field from '../components/Field.astro';
 import CrmForm from '../components/CrmForm.astro';
 import EdMotion from '../components/EdMotion.astro';
+import Quotes from '../components/Quotes.astro';
+import { BOOK_QUOTES } from '../data/testimonials.js';
 import { LINKS } from '../lib/site.js';
 import { bookSchema } from '../lib/schema.js';
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Book', href: '/book' }];
@@ -14,6 +16,7 @@ const inside = [
 ];
 const chapters = [
   { id: 'inside', n: '01', label: 'Inside the book' },
+  { id: 'readers', n: '', label: 'What readers say' },
   { id: 'foreword', n: '02', label: 'The foreword' },
   { id: 'bulk', n: '03', label: 'Bulk orders' },
 ];
@@ -67,6 +70,19 @@ const chapters = [
           </li>
         ))}
       </ol>
+    </div>
+  </section>
+
+  <!-- Readers -->
+  <section id="readers" class="ed-ch ed-ch-navy">
+    <div class="wrap">
+      <p class="ed-dateline rv">In their words</p>
+      <h2 class="ed-h rv" style="margin-top:18px;max-width:18ch">What readers <em>say.</em></h2>
+      <div class="bk-readers"><Quotes quotes={BOOK_QUOTES} /></div>
+      <div class="btn-row rv bk-readers-cta">
+        <a class="btn btn-gold btn-lg" href={LINKS.book} rel="noopener">Get the book</a>
+        <a class="link-arrow" href="#bulk">Order for your team</a>
+      </div>
     </div>
   </section>
 
@@ -141,6 +157,8 @@ const chapters = [
   .bk-fw-copy .ed-h{max-width:15ch}
   .bk-fw-copy .link-arrow{display:inline-flex;margin-top:24px}
 
+  .bk-readers{margin-top:clamp(48px,6vw,80px)}
+  .bk-readers-cta{margin-top:clamp(36px,4vw,56px);align-items:center}
   .bk-form{margin-top:clamp(0px,4vw,64px)}
 
   @media (max-width:960px){

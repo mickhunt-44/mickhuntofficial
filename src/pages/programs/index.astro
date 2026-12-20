@@ -3,6 +3,8 @@ import Base from '../../layouts/Base.astro';
 import Field from '../../components/Field.astro';
 import CrmForm from '../../components/CrmForm.astro';
 import EdMotion from '../../components/EdMotion.astro';
+import Quotes from '../../components/Quotes.astro';
+import { MENTOR_QUOTES } from '../../data/testimonials.js';
 import { OFFERS } from '../../data/offers.js';
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Work with Mick', href: '/programs' }];
 const main = OFFERS.filter((o) => o.slug !== 'power-circle');
@@ -107,6 +109,10 @@ const circle = [
           </li>
         ))}
       </ol>
+      <div class="wm-said">
+        <p class="ed-k rv">What it's like to have Mick in your corner</p>
+        <Quotes quotes={MENTOR_QUOTES} />
+      </div>
       <div class="btn-row rv wm-pc-cta">
         <a class="btn btn-gold btn-lg" href="/programs/power-circle">Apply for The Power Circle</a>
         <a class="link-arrow" href="/about#men">Meet the men who opened doors for Mick</a>
@@ -180,6 +186,8 @@ const circle = [
   .wm-three-n{font-family:var(--display);font-size:18px;color:var(--gold)}
   .wm-three b{font-family:var(--display);font-weight:400;font-size:clamp(30px,3vw,42px);text-transform:uppercase;color:var(--bone);line-height:1}
   .wm-three span:last-child{font-size:16.5px;line-height:1.6;color:var(--mist)}
+  .wm-said{margin-top:clamp(64px,8vw,104px)}
+  .wm-said .ed-k{margin-bottom:18px}
   .wm-pc-cta{margin-top:clamp(40px,5vw,64px);align-items:center;gap:24px}
 
   .wm-talk{align-items:start}
