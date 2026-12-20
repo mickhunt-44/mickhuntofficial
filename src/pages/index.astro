@@ -1,211 +1,407 @@
 ---
 import Base from '../layouts/Base.astro';
 import Video from '../components/Video.astro';
-import CtaBand from '../components/CtaBand.astro';
-import { STATS, CREDENTIALS, VIDEOS, LINKS } from '../lib/site.js';
+import EdMotion from '../components/EdMotion.astro';
+import { CREDENTIALS, VIDEOS, LINKS } from '../lib/site.js';
 import { KEYNOTES } from '../data/content.js';
 import { POSTS, fmtDate } from '../lib/blog.js';
 const latest = POSTS.slice(0, 3);
+
+const stats = [
+  { count: 25, suffix: '+', text: '25+', label: 'Years leading teams of 30 to 1,000+' },
+  { count: 15000, suffix: '', text: '15,000', label: 'Largest live audience' },
+  { count: 1, suffix: 'M+', text: '1M+', label: 'Monthly Mick Unplugged listens' },
+  { count: 200, suffix: '+', text: '200+', label: 'Leaders interviewed on stage and on the show' },
+];
+
+const doors = [
+  { href: '/speaking', t: 'Keynotes', s: 'Conferences, leadership summits and sales kickoffs. Forty-five minutes that change how people show up on Monday.' },
+  { href: '/programs/team-development', t: 'Leadership development', s: 'Company-exclusive programs built on E.Q.U.I.P. 360. Built around your team, never a mixed cohort.' },
+  { href: '/programs/ai-consulting', t: 'AI + leadership', s: 'Mick founded The Intelligent Agent, an AI platform for P&C insurance. He helps leadership teams decide what AI should do, and what only people can.' },
+  { href: '/programs', t: 'Brand building, keynote coaching and The Power Circle', s: 'For founders and leaders who are the face of the business, or who have a stage coming up.' },
+];
+
+const mentors = [
+  { img: '/img/daymond-john.webp', name: 'Daymond John', pos: '50% 30%' },
+  { img: '/img/chris-voss.webp', name: 'Chris Voss', pos: '50% 30%' },
+  { img: '/img/robert-irvine.webp', name: 'Robert Irvine', pos: '62% 30%' },
+];
+
+const chapters = [
+  { id: 'standard', n: '01', label: 'The Human Standard' },
+  { id: 'work', n: '02', label: 'Work with Mick' },
+  { id: 'keynotes', n: '03', label: 'Keynotes' },
+  { id: 'story', n: '04', label: 'The story' },
+  { id: 'book', n: '05', label: 'Book + podcast' },
+  { id: 'gravity', n: '06', label: 'Gravity Greenville' },
+  { id: 'desk', n: '07', label: 'Latest thinking' },
+];
 ---
 <Base description="Mick Hunt is a keynote speaker, USA TODAY bestselling author and AI founder. He helps leaders hold the human standard while AI changes the work.">
-  <section class="hero">
-    <img class="photo" src="/img/hero-mick-room.webp" alt="Mick Hunt with a microphone, speaking to a room of leaders" width="1350" height="1800" fetchpriority="high" style="object-position:30% 28%" />
-    <div class="fade" aria-hidden="true"></div>
-    <div class="inner wrap">
-      <div class="copy">
-        <p class="eyebrow">The voice of modern leadership</p>
-        <h1>AI isn't coming for leadership. <span class="gold">It's exposing it.</span></h1>
-        <p class="lede">I build AI. I build leaders. And I tell every room the same truth: the human standard is still the job.</p>
-        <div class="btn-row">
+<EdMotion chapters={chapters} railStart="standard" />
+<div class="ed hm">
+
+  <!-- Opening -->
+  <header class="hm-hero">
+    <figure class="hm-hero-photo">
+      <img src="/img/hero-mick-room.webp" alt="Mick Hunt with a microphone, speaking to a room of leaders" width="1350" height="1800" fetchpriority="high" />
+    </figure>
+    <div class="wrap hm-hero-in">
+      <div class="hm-hero-copy">
+        <p class="ed-dateline rv">The voice of modern leadership</p>
+        <h1 class="rv" style="--d:1">AI isn't coming for leadership. <em>It's exposing it.</em></h1>
+        <p class="ed-hero-lede rv" style="--d:2">I build AI. I build leaders. And I tell every room the same truth: the human standard is still the job.</p>
+        <div class="btn-row rv" style="--d:3">
           <a class="btn btn-gold btn-lg" href="/speaking#book">Book Mick to Speak</a>
-          <a class="btn btn-ghost btn-lg" href="/speaking#reel">
+          <a class="btn btn-ghost btn-lg" href="/speaking#room">
             <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#D9A43C" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="10" /><polygon points="10 8 16 12 10 16 10 8" fill="#D9A43C" /></svg>
             Watch the reel
           </a>
         </div>
-        <p class="small muted" style="font-size:15px">Trained by Les Brown. Called <b style="color:#FAFAF7">"The Chosen One"</b> by Les Brown himself.</p>
+        <p class="hm-les rv" style="--d:4">Trained by Les Brown. Called <b>"The Chosen One"</b> by Les Brown himself.</p>
+      </div>
+    </div>
+    <a class="ed-scroll" href="#proof" aria-label="Keep reading"><span></span></a>
+  </header>
+
+  <!-- Proof -->
+  <section id="proof" class="hm-proof" aria-label="Proof">
+    <div class="wrap">
+      <div class="ed-stats" style="--n:4">
+        {stats.map((s, i) => (
+          <div class="ed-stat rv" style={`--d:${i}`}>
+            <b data-count={s.count} data-suffix={s.suffix}>{s.text}</b>
+            <span>{s.label}</span>
+          </div>
+        ))}
+      </div>
+    </div>
+    <div class="hm-ticker" aria-label="Recognition">
+      <div class="hm-ticker-track">
+        {[0, 1].map((k) => (
+          <ul aria-hidden={k === 1 ? 'true' : undefined}>
+            {['USA TODAY bestselling author', ...CREDENTIALS].map((c) => <li>{c}</li>)}
+          </ul>
+        ))}
       </div>
     </div>
   </section>
 
-  <section aria-label="Proof" class="bg-navy">
-    <div class="wrap" style="padding-top:56px;padding-bottom:44px">
-      <div class="stats">
-        {STATS.map((s) => <div class="stat"><div class="v">{s.value}</div><div class="l">{s.label}</div></div>)}
-      </div>
-      <div class="creds" style="margin-top:40px">{CREDENTIALS.map((c) => <span>{c}</span>)}</div>
+  <!-- 01 The Human Standard -->
+  <section id="standard" class="ed-ch ed-ch-dark">
+    <div class="ed-vow hm-vow">
+      <p data-words>AI raised the floor. Now what is a leader for?</p>
     </div>
-  </section>
-
-  <section class="section" aria-labelledby="hs">
-    <div class="wrap row">
-      <div class="stack">
-        <p class="eyebrow">Watch the masterclass</p>
-        <h2 id="hs">The Human <span class="gold">Standard.</span></h2>
-        <p class="lede">Harvard and BCG handed 758 consultants AI. The weakest performers jumped 43%. So if the machine can raise the floor, what is a leader for now?</p>
-        <p class="small" style="font-weight:700;letter-spacing:.2em;color:var(--muted)">UNDERSTANDING · JUDGMENT · CARE · <span class="gold">OWNERSHIP</span></p>
-        <div class="btn-row">
+    <div class="wrap ed-two hm-std">
+      <div class="ed-two-head">
+        <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>01</p>
+        <h2 class="ed-h rv">The Human <em>Standard.</em></h2>
+        <p class="ed-sub rv">Harvard and BCG handed 758 consultants AI. The weakest performers jumped 43%. When a machine can make anyone sound capable, sounding capable stops being the job.</p>
+        <div class="hm-clip rv-clip">
+          <Video url={VIDEOS.humanStandard} still="/img/human-standard-still.webp" alt="Mick Hunt delivering The Human Standard masterclass" title="The Human Standard masterclass" position="0% 30%" />
+        </div>
+      </div>
+      <div>
+        <p class="ed-k rv">Four things only people can hold</p>
+        <ol class="hm-four">
+          {['Understanding', 'Judgment', 'Care', 'Ownership'].map((w, i) => (
+            <li class={'rv' + (i === 3 ? ' gold' : '')} style={`--d:${i}`}><span>{String(i + 1).padStart(2, '0')}</span>{w}</li>
+          ))}
+        </ol>
+        <div class="btn-row rv">
           <a class="btn btn-gold" href="/ai-leadership#masterclass">Watch the masterclass</a>
           <a class="link-arrow" href="/frameworks/the-human-standard">Read the framework</a>
         </div>
       </div>
-      <div style="flex-grow:1.4">
-        <Video url={VIDEOS.humanStandard} still="/img/human-standard-still.webp" alt="Mick Hunt delivering The Human Standard masterclass" title="The Human Standard masterclass" />
+    </div>
+  </section>
+
+  <!-- 02 Work with Mick -->
+  <section id="work" class="ed-ch ed-ch-navy">
+    <div class="wrap ed-two">
+      <div class="ed-two-head">
+        <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>02</p>
+        <h2 class="ed-h rv">Bring the standard into <em>your building.</em></h2>
+        <p class="ed-sub rv">On the stage, inside your leadership team, or in the systems your people use every day.</p>
+      </div>
+      <ol class="ed-list">
+        {doors.map((d, i) => (
+          <li class="rv" style={`--d:${i}`}>
+            <a class="ed-list-row" href={d.href}>
+              <span class="ed-list-i">{String(i + 1).padStart(2, '0')}</span>
+              <span class="ed-list-t"><strong>{d.t}</strong><span>{d.s}</span></span>
+              <span class="ed-list-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 03 Keynotes -->
+  <section id="keynotes" class="ed-ch ed-ch-dark">
+    <div class="wrap">
+      <div class="hm-head">
+        <div>
+          <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>03</p>
+          <h2 class="ed-h rv">Leadership doesn't need more motivation. <em>It needs standards.</em></h2>
+        </div>
+        <p class="ed-sub rv" style="--d:1">Every talk runs Q&amp;A throughout, lands the big moment early, and leaves your people with a framework they use the next day.</p>
+      </div>
+      <ol class="hm-talks">
+        {KEYNOTES.map((k, i) => (
+          <li class="rv" style={`--d:${i}`}>
+            <a href={`/speaking#${k.slug}`}>
+              <span class="hm-talk-n">{String(i + 1).padStart(2, '0')}</span>
+              <span class="hm-talk-tag">{k.tag}</span>
+              <strong>{k.title}</strong>
+              <span class="hm-talk-hook">{k.hook}</span>
+              <span class="hm-talk-go" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+      <div class="btn-row rv hm-talks-cta">
+        <a class="btn btn-gold btn-lg" href="/speaking#book">Check Mick's availability</a>
+        <a class="btn btn-ghost btn-lg" href="/speaker-kit">Get the speaker kit</a>
       </div>
     </div>
   </section>
 
-  <section class="section bg-bone">
-    <div class="wrap stack-lg">
-      <div class="stack" style="max-width:780px">
-        <p class="eyebrow">Work with Mick</p>
-        <h2>Three ways to bring the standard into your building.</h2>
-        <a class="link-arrow" href="/programs">Brand building, keynote coaching and The Power Circle too</a>
-      </div>
-      <div class="grid" style="--min:300px">
-        <div class="card">
-          <span class="num">01</span>
-          <h3>Keynotes</h3>
-          <p>Conferences, leadership summits and sales kickoffs. Forty-five minutes that change how people show up on Monday.</p>
-          <a class="link-arrow push" href="/speaking">See the keynotes</a>
-        </div>
-        <div class="card">
-          <span class="num">02</span>
-          <h3>Leadership development</h3>
-          <p>Company-exclusive programs built on E.Q.U.I.P. 360, the assessment behind 20 Leadership Identity Types. Built around your team, never a mixed cohort.</p>
-          <a class="link-arrow push" href="/programs/team-development">Build your program</a>
-        </div>
-        <div class="card dark">
-          <span class="num">03</span>
-          <h3>AI + leadership</h3>
-          <p>Mick founded The Intelligent Agent, an AI platform for P&amp;C insurance. He helps leadership teams decide what AI should do, and what only people can.</p>
-          <a class="push" style="font-weight:700" href="/programs/ai-consulting">Get your team AI-ready &rarr;</a>
-        </div>
+  <!-- 04 The story -->
+  <section id="story" class="ed-ch ed-ch-navy hm-story">
+    <div class="wrap hm-story-grid">
+      <figure class="hm-story-photo rv-clip">
+        <img src="/img/les-brown-fireside.webp" alt="Les Brown in conversation with Mick Hunt on stage at Lead Loud" loading="lazy" />
+        <figcaption>Les Brown, who wrote the foreword, in conversation with Mick at Lead Loud.</figcaption>
+      </figure>
+      <div class="hm-story-copy">
+        <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>04</p>
+        <h2 class="ed-h rv">He never had a leader. So he became the one his family needed.</h2>
+        <p class="ed-sub rv">At ten years old, Mick made a promise to his mother. Les Brown, Daymond John, Robert Irvine and Chris Voss helped him keep it.</p>
+        <a class="link-arrow rv" href="/about">Read Mick's story</a>
       </div>
     </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap stack-lg">
-      <div class="row">
-        <div style="flex-grow:1.2">
-          <Video url={VIDEOS.sizzle} still="/img/sizzle-still.webp" alt="Mick Hunt on stage, from the 2026 keynote sizzle reel" title="2026 keynote sizzle reel" label="Watch the 2026 sizzle reel" />
-        </div>
-        <div class="stack">
-          <p class="eyebrow">Signature keynotes</p>
-          <h2>Leadership doesn't need more motivation. <span class="gold">It needs standards.</span></h2>
-          <p class="lede">Every talk runs Q&amp;A throughout, lands the big moment early, and leaves your people with a framework they use the next day.</p>
-        </div>
+    <div class="wrap">
+      <div class="hm-quotes">
+        <figure class="rv">
+          <blockquote>"Influence isn't about being the loudest voice in the room. It's about being the one people trust."</blockquote>
+          <figcaption><b>Chris Voss</b>Author of Never Split the Difference</figcaption>
+        </figure>
+        <figure class="rv" style="--d:1">
+          <blockquote>"He doesn't just rebuild your business. He rebuilds your belief."</blockquote>
+          <figcaption><b>Robert Irvine</b>Chef and entrepreneur</figcaption>
+        </figure>
       </div>
-      <div class="grid" style="--min:260px">
-        {KEYNOTES.map((k) => (
-          <a class="card" href={`/speaking#${k.slug}`}>
-            <span class={`tag ${k.tag === 'New for 2026' ? 'new' : ''}`}>{k.tag}</span>
-            <h3>{k.title}</h3>
-            <p>{k.summary}</p>
-          </a>
+      <div class="hm-mentors">
+        {mentors.map((m, i) => (
+          <figure class="rv" style={`--d:${i}`}>
+            <div class="hm-mentor-img"><img src={m.img} alt={'Mick Hunt with ' + m.name} loading="lazy" style={`object-position:${m.pos}`} /></div>
+            <figcaption>With {m.name}</figcaption>
+          </figure>
         ))}
       </div>
-      <div class="btn-row">
-        <a class="btn btn-gold" href="/speaking#book">Check Mick's availability</a>
-        <a class="btn btn-outline" href="/speaker-kit">Get the speaker kit</a>
+    </div>
+  </section>
+
+  <!-- 05 Book + podcast -->
+  <section id="book" class="ed-ch ed-ch-navy">
+    <div class="wrap">
+      <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>05</p>
+      <div class="hm-pair">
+        <article class="hm-spread rv">
+          <img src="/img/book-cover.webp" alt="How to Be a Good Leader When You've Never Had One, by Mick Hunt" width="180" height="269" loading="lazy" class="hm-cover" />
+          <div>
+            <p class="ed-k">USA TODAY bestseller</p>
+            <h3>How to Be a Good Leader When You've Never Had One</h3>
+            <p>Wiley, 2025. Foreword by Les Brown. Written for the leader Mick used to be.</p>
+            <a class="btn btn-gold" href="/book">Get the book</a>
+          </div>
+        </article>
+        <article class="hm-spread rv" style="--d:1">
+          <img src="/img/podcast-cover.webp" alt="Mick Unplugged podcast cover" width="180" height="180" loading="lazy" class="hm-cover sq" />
+          <div>
+            <p class="ed-k">1M+ monthly listens</p>
+            <h3>Mick Unplugged</h3>
+            <p>Signal Award winner. Les Brown, Gary Vee, Daymond John, Kevin O'Leary and 200+ more.</p>
+            <a class="btn btn-ghost" href="/podcast">Listen now</a>
+          </div>
+        </article>
       </div>
     </div>
   </section>
 
-  <section class="section bg-navy">
-    <div class="wrap row">
-      <figure>
-        <img class="rounded" src="/img/les-brown-book.webp" alt="Les Brown and Mick Hunt holding How to Be a Good Leader When You've Never Had One" loading="lazy" style="aspect-ratio:7/6;object-fit:cover;width:100%" />
-        <figcaption>Les Brown, who wrote the foreword, with Mick at Lead Loud.</figcaption>
-      </figure>
-      <div class="stack" style="gap:30px">
-        <div class="stack">
-          <p class="eyebrow">No blueprint. Then the right rooms.</p>
-          <h2 style="font-size:clamp(34px,4vw,48px)">He never had a leader. So he became the one his family needed.</h2>
-          <p class="lede">At ten years old, Mick made a promise to his mother. Les Brown, Daymond John, Robert Irvine and Chris Voss helped him keep it.</p>
-        </div>
-        <figure class="quote">
-          <blockquote>"Influence isn't about being the loudest voice in the room. It's about being the one people trust."</blockquote>
-          <figcaption><b>Chris Voss</b>, author of Never Split the Difference</figcaption>
-        </figure>
-        <figure class="quote">
-          <blockquote>"He doesn't just rebuild your business. He rebuilds your belief."</blockquote>
-          <figcaption><b>Robert Irvine</b>, chef and entrepreneur</figcaption>
-        </figure>
-        <a class="link-arrow" href="/about">Read Mick's story</a>
-      </div>
-    </div>
-    <div class="wrap grid" style="--min:230px;padding-top:56px">
-      <figure><img class="rounded" src="/img/daymond-john.webp" alt="Mick Hunt with Daymond John" loading="lazy" style="aspect-ratio:3/2;object-fit:cover;width:100%" /><figcaption>With Daymond John</figcaption></figure>
-      <figure><img class="rounded" src="/img/chris-voss.webp" alt="Mick Hunt with Chris Voss" loading="lazy" style="aspect-ratio:3/2;object-fit:cover;width:100%;object-position:50% 30%" /><figcaption>With Chris Voss</figcaption></figure>
-      <figure><img class="rounded" src="/img/robert-irvine.webp" alt="Mick Hunt speaking beside Robert Irvine" loading="lazy" style="aspect-ratio:3/2;object-fit:cover;width:100%" /><figcaption>With Robert Irvine</figcaption></figure>
-      <figure><img class="rounded" src="/img/podcast-studio.webp" alt="Mick Hunt with a guest in the Mick Unplugged studio" loading="lazy" style="aspect-ratio:3/2;object-fit:cover;width:100%" /><figcaption>In the Mick Unplugged studio</figcaption></figure>
-    </div>
-  </section>
-
-  <section class="section bg-bone">
-    <div class="wrap grid" style="--min:340px;gap:30px">
-      <div class="card" style="flex-direction:row;flex-wrap:wrap;gap:28px;align-items:center;padding:36px">
-        <img src="/img/book-cover.webp" alt="How to Be a Good Leader When You've Never Had One, by Mick Hunt" width="180" height="269" loading="lazy" style="width:180px;height:auto;border-radius:4px;box-shadow:0 12px 28px rgba(10,14,26,.25)" />
-        <div class="stack" style="flex:1 1 200px;gap:14px">
-          <p class="eyebrow" style="font-size:12px">USA TODAY bestseller</p>
-          <h3 style="font-size:30px">How to Be a Good Leader When You've Never Had One</h3>
-          <p>Wiley, 2025. Foreword by Les Brown.</p>
-          <div class="btn-row"><a class="btn btn-dark" href="/book">Get the book</a></div>
-        </div>
-      </div>
-      <div class="card dark" style="flex-direction:row;flex-wrap:wrap;gap:28px;align-items:center;padding:36px">
-        <img src="/img/podcast-cover.webp" alt="Mick Unplugged podcast cover" width="180" height="180" loading="lazy" style="width:180px;height:180px;object-fit:cover;border-radius:6px" />
-        <div class="stack" style="flex:1 1 200px;gap:14px">
-          <p class="eyebrow" style="font-size:12px;color:var(--gold)">1M+ monthly listens</p>
-          <h3 style="font-size:30px">Mick Unplugged</h3>
-          <p>Signal Award winner. Les Brown, Gary Vee, Daymond John, Kevin O'Leary and 200+ more.</p>
-          <div class="btn-row"><a class="btn btn-gold" href="/podcast">Listen now</a></div>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section aria-label="Gravity Greenville" class="section bg-navy2">
-    <div class="wrap row">
-      <div class="stack" style="flex-grow:1.6">
-        <p class="eyebrow">Gravity Greenville · March 18 + 19, 2027</p>
-        <h2 style="font-size:clamp(40px,5vw,64px)">Greenville <span class="gold">has pull.</span></h2>
-        <p class="lede">Two days in one room with Mick, Daymond John, Robert Irvine and Chris Voss. Built for the founders and leaders of the Upstate. Bring a real business problem. Leave with a plan.</p>
-        <div class="grid" style="--min:220px;gap:16px">
-          <div class="card" style="padding:20px;gap:6px"><span class="tag">Innovation · AI · Growth</span><span class="display" style="font-size:24px">Put AI to work.</span></div>
-          <div class="card" style="padding:20px;gap:6px"><span class="tag">Leadership · Success · Failure</span><span class="display" style="font-size:24px">Leave with a plan.</span></div>
-        </div>
-        <div class="btn-row">
-          <a class="btn btn-gold" href={LINKS.gravity} rel="noopener">Get two-day passes</a>
+  <!-- 06 Gravity Greenville -->
+  <section id="gravity" class="ed-ch ed-ch-warm">
+    <div class="wrap hm-grav">
+      <div class="hm-grav-copy">
+        <p class="ed-num rv" aria-hidden="true"><span>March 18 + 19, 2027</span>06</p>
+        <h2 class="ed-h rv">Greenville <em>has pull.</em></h2>
+        <p class="ed-sub rv">Two days in one room with Mick, Daymond John, Robert Irvine and Chris Voss. Built for the founders and leaders of the Upstate. Bring a real business problem. Leave with a plan.</p>
+        <ul class="hm-grav-days rv">
+          <li><span>Innovation · AI · Growth</span><b>Put AI to work.</b></li>
+          <li><span>Leadership · Success · Failure</span><b>Leave with a plan.</b></li>
+        </ul>
+        <div class="btn-row rv">
+          <a class="btn btn-gold btn-lg" href={LINKS.gravity} rel="noopener">Get two-day passes</a>
           <a class="link-arrow" href="/events">Mick's events</a>
         </div>
       </div>
-      <div style="flex:0 1 300px;max-width:320px;margin:0 auto">
+      <div class="hm-grav-video rv-clip">
         <Video url={VIDEOS.gravityTrailer} still="/img/gravity-still.webp" alt="Gravity Greenville, March 18 and 19, 2027" title="Gravity Greenville trailer" ratio="9 / 16" />
       </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap stack-lg">
-      <div class="row" style="align-items:end;gap:20px">
-        <div class="stack"><p class="eyebrow">Latest thinking</p><h2>From Mick's desk.</h2></div>
-        <div style="flex:0 0 auto"><a class="link-arrow" href="/blog">All articles</a></div>
+  <!-- 07 Latest thinking -->
+  <section id="desk" class="ed-ch ed-ch-dark">
+    <div class="wrap ed-two">
+      <div class="ed-two-head">
+        <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>07</p>
+        <h2 class="ed-h rv">From Mick's <em>desk.</em></h2>
+        <a class="link-arrow rv" href="/blog" style="margin-top:20px;display:inline-flex">All articles</a>
       </div>
-      <div class="grid" style="--min:300px">
-        {latest.map((p) => (
-          <a class="card" href={`/blog/${p.slug}`}>
-            <span class="tag">{p.category} · {p.minutes} min read</span>
-            <h3 style="font-family:var(--body);text-transform:none;font-weight:800;font-size:22px;line-height:1.25;letter-spacing:0">{p.title}</h3>
-            <p>{p.description}</p>
-            <span class="small muted push">{fmtDate(p.published_at)}</span>
-          </a>
+      <ol class="ed-list">
+        {latest.map((p, i) => (
+          <li class="rv" style={`--d:${i}`}>
+            <a class="ed-list-row" href={`/blog/${p.slug}`}>
+              <span class="ed-list-i">{String(i + 1).padStart(2, '0')}</span>
+              <span class="ed-list-t">
+                <em class="hm-post-k">{p.category} · {p.minutes} min read · {fmtDate(p.published_at)}</em>
+                <strong>{p.title}</strong>
+                <span>{p.description}</span>
+              </span>
+              <span class="ed-list-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
         ))}
-      </div>
+      </ol>
     </div>
   </section>
 
-  <CtaBand />
+  <!-- Close -->
+  <section class="ed-close">
+    <div class="ed-narrow ed-close-head">
+      <h2 class="rv">Leadership is not a privilege. <em>It's an obligation.</em></h2>
+      <p class="ed-sub rv">Bring that standard to your next conference, leadership summit or sales kickoff.</p>
+      <div class="btn-row rv" style="margin-top:36px">
+        <a class="btn btn-gold btn-lg" href="/speaking#book">Book Mick to Speak</a>
+        <a class="btn btn-ghost btn-lg" href="/programs">Bring Mick to your team</a>
+      </div>
+    </div>
+  </section>
+</div>
 </Base>
+
+<style>
+  /* Hero: copy left, photo bleeding off the right edge */
+  .hm-hero{position:relative;min-height:calc(100vh - 72px);display:flex;align-items:center;padding:48px 0 96px;overflow:hidden}
+  .hm-hero-photo{position:absolute;top:0;right:0;bottom:0;width:48%;margin:0}
+  .hm-hero-photo img{width:100%;height:100%;object-fit:cover;object-position:30% 26%;animation:ed-settle 2.4s cubic-bezier(.2,.7,.2,1) both}
+  .hm-hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--midnight) 0,rgba(10,14,26,.55) 22%,transparent 55%),linear-gradient(0deg,var(--midnight) 0,transparent 28%)}
+  .hm-hero-in{position:relative;z-index:1;width:100%}
+  .hm-hero-copy{max-width:640px;display:flex;flex-direction:column;gap:24px}
+  .hm-hero h1{margin:0;font-size:clamp(50px,6.6vw,100px);line-height:.92}
+  .hm-les{margin:6px 0 0;font-size:15px;color:rgba(250,250,247,.62)}
+  .hm-les b{color:var(--bone)}
+
+  .hm-proof{padding:0 0 clamp(64px,8vw,96px)}
+  .hm-ticker{margin-top:clamp(40px,5vw,64px);overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
+  .hm-ticker-track{display:flex;width:max-content;animation:hm-tick 48s linear infinite}
+  .hm-ticker ul{list-style:none;margin:0;padding:0;display:flex}
+  .hm-ticker li{padding:0 28px;white-space:nowrap;font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:rgba(250,250,247,.5)}
+  .hm-ticker li::after{content:"·";margin-left:56px;color:var(--gold)}
+  @keyframes hm-tick{to{transform:translateX(-50%)}}
+  .hm-ticker:hover .hm-ticker-track{animation-play-state:paused}
+
+  .hm-vow{margin-bottom:clamp(72px,9vw,128px)}
+  .hm-clip{margin-top:36px;border-radius:16px;overflow:hidden;box-shadow:0 40px 70px -40px rgba(0,0,0,.95)}
+  .hm-clip :global(.media){border-radius:0}
+  .hm-std>div:last-child{padding-top:clamp(0px,4vw,64px)}
+  .hm-four{list-style:none;margin:18px 0 40px;padding:0;border-top:1px solid rgba(250,250,247,.1)}
+  .hm-four li{display:flex;align-items:baseline;gap:22px;padding:18px 0;border-bottom:1px solid rgba(250,250,247,.1);font-family:var(--display);font-size:clamp(46px,5.4vw,82px);line-height:1;text-transform:uppercase;color:var(--bone)}
+  .hm-four li span{font-size:18px;color:rgba(250,250,247,.4);min-width:30px}
+  .hm-four li.gold{color:var(--gold)}
+
+  .hm-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,80px);align-items:end}
+  .hm-head .ed-h{max-width:18ch}
+  .hm-head .ed-sub{margin:0 0 8px}
+  .hm-talks{list-style:none;margin:clamp(56px,7vw,96px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(217,164,60,.35)}
+  .hm-talks li+li{border-left:1px solid rgba(250,250,247,.08)}
+  .hm-talks a{position:relative;height:100%;display:flex;flex-direction:column;gap:12px;padding:28px 24px 32px;color:inherit;text-decoration:none;transition:background .35s ease}
+  .hm-talks li:first-child a{padding-left:0}
+  .hm-talks a::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .hm-talks a:hover::before{transform:scaleX(1)}
+  .hm-talk-n{font-family:var(--display);font-size:clamp(48px,4.6vw,68px);line-height:.85;color:transparent;-webkit-text-stroke:1.2px rgba(217,164,60,.6)}
+  .hm-talk-tag{font-size:11.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+  .hm-talks strong{font-family:var(--display);font-weight:400;font-size:clamp(26px,2.3vw,34px);line-height:1;text-transform:uppercase;color:var(--bone)}
+  .hm-talk-hook{font-size:16px;line-height:1.5;font-style:italic;color:var(--mist)}
+  .hm-talk-go{margin-top:auto;font-size:22px;color:var(--gold);transition:transform .35s ease}
+  .hm-talks a:hover .hm-talk-go{transform:translateX(6px)}
+  .hm-talks-cta{margin-top:clamp(40px,5vw,64px)}
+
+  .hm-story-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+  .hm-story-photo{margin:0}
+  .hm-story-photo img{display:block;width:100%;aspect-ratio:4/3;object-fit:cover;object-position:45% 40%;border-radius:20px;box-shadow:0 50px 90px -45px rgba(0,0,0,.95)}
+  .hm-story-photo figcaption{margin-top:14px;font-size:13.5px;color:rgba(250,250,247,.55)}
+  .hm-story-copy .ed-h{max-width:18ch}
+  .hm-story-copy .link-arrow{display:inline-flex;margin-top:24px}
+  .hm-quotes{margin-top:clamp(72px,9vw,120px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,5vw,72px)}
+  .hm-quotes figure{margin:0;padding-left:26px;border-left:2px solid var(--gold)}
+  .hm-quotes blockquote{margin:0;font-size:clamp(22px,2.1vw,30px);line-height:1.4;font-style:italic;color:var(--bone)}
+  .hm-quotes figcaption{margin-top:16px;font-size:14px;color:rgba(250,250,247,.6)}
+  .hm-quotes figcaption b{display:block;margin-bottom:2px;font-size:15px;color:var(--gold)}
+  .hm-mentors{margin-top:clamp(64px,8vw,104px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .hm-mentors figure{margin:0}
+  .hm-mentor-img{aspect-ratio:5/4;border-radius:14px;overflow:hidden;background:#111}
+  .hm-mentor-img img{width:100%;height:100%;object-fit:cover;filter:grayscale(.35);transition:filter .5s ease,transform .8s cubic-bezier(.2,.7,.2,1)}
+  .hm-mentors figure:hover img{filter:none;transform:scale(1.04)}
+  .hm-mentors figcaption{margin-top:12px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(250,250,247,.6)}
+
+  .hm-pair{margin-top:28px;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(24px,4vw,56px)}
+  .hm-spread{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(22px,3vw,36px);align-items:center;padding:clamp(24px,3vw,40px);border-radius:20px;background:linear-gradient(140deg,rgba(255,255,255,.06),rgba(255,255,255,.015));border:1px solid rgba(250,250,247,.08)}
+  .hm-spread h3{margin:10px 0 0;font-size:clamp(26px,2.4vw,34px);line-height:1.02}
+  .hm-spread p:not(.ed-k){margin:12px 0 20px;font-size:16px;line-height:1.6;color:var(--mist)}
+  .hm-cover{width:clamp(120px,12vw,170px);height:auto;border-radius:4px;box-shadow:0 30px 50px -20px rgba(0,0,0,.9);transform:rotate(-2deg);transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .hm-cover.sq{aspect-ratio:1;object-fit:cover;border-radius:10px;transform:rotate(2deg)}
+  .hm-spread:hover .hm-cover{transform:rotate(0) scale(1.03)}
+
+  .hm-grav{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,.6fr);gap:clamp(32px,6vw,96px);align-items:center}
+  .hm-grav-copy{display:flex;flex-direction:column}
+  .hm-grav-days{list-style:none;margin:36px 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid rgba(217,164,60,.3)}
+  .hm-grav-days li{padding:20px 20px 0 0;display:flex;flex-direction:column;gap:8px}
+  .hm-grav-days li+li{padding-left:24px;border-left:1px solid rgba(250,250,247,.08)}
+  .hm-grav-days span{font-size:11.5px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+  .hm-grav-days b{font-family:var(--display);font-weight:400;font-size:clamp(26px,2.4vw,34px);text-transform:uppercase;color:var(--bone)}
+  .hm-grav .btn-row{align-items:center}
+  .hm-grav-video{max-width:320px;width:100%;margin-left:auto;border-radius:18px;overflow:hidden;box-shadow:0 50px 90px -45px rgba(0,0,0,.95)}
+  .hm-grav-video :global(.media){border-radius:0}
+
+  .hm-post-k{font-style:normal;font-size:12px!important;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)!important}
+  .ed-close h2{font-size:clamp(46px,6.4vw,96px)}
+
+  @media (max-width:1100px){
+    .hm-talks{grid-template-columns:repeat(2,minmax(0,1fr))}
+    .hm-talks li:nth-child(3){border-left:0}
+    .hm-talks li:nth-child(3) a{padding-left:0}
+    .hm-talks li:nth-child(n+3){border-top:1px solid rgba(250,250,247,.08)}
+  }
+  @media (max-width:960px){
+    .hm-hero{min-height:0;flex-direction:column;align-items:stretch;padding-top:0}
+    .hm-hero-photo{position:relative;width:100%;height:min(56vh,480px)}
+    .hm-hero-photo::after{background:linear-gradient(0deg,var(--midnight) 0,transparent 45%)}
+    .hm-hero-in{margin-top:-90px}
+    .hm-head,.hm-quotes,.hm-pair,.hm-grav,.hm-story-grid{grid-template-columns:1fr}
+    .hm-mentors{grid-template-columns:1fr}
+    .hm-grav-video{margin:0 auto}
+  }
+  @media (max-width:560px){
+    .hm-talks{grid-template-columns:1fr}
+    .hm-talks li+li{border-left:0;border-top:1px solid rgba(250,250,247,.08)}
+    .hm-talks li a{padding-left:0}
+    .hm-spread{grid-template-columns:1fr}
+    .hm-grav-days{grid-template-columns:1fr}
+    .hm-grav-days li+li{padding-left:0;border-left:0}
+  }
+  @media (prefers-reduced-motion:reduce){.hm-ticker-track{animation:none}.hm-hero-photo img{animation:none}}
+</style>
