@@ -3,10 +3,41 @@ import Base from '../layouts/Base.astro';
 import Video from '../components/Video.astro';
 import Field from '../components/Field.astro';
 import CrmForm from '../components/CrmForm.astro';
-import { VIDEOS, STATS } from '../lib/site.js';
+import EdMotion from '../components/EdMotion.astro';
+import { VIDEOS, CREDENTIALS } from '../lib/site.js';
 import { KEYNOTES, FORMATS, SPEAKING_FAQ } from '../data/content.js';
 import { faqSchema, serviceSchema } from '../lib/schema.js';
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Speaking', href: '/speaking' }];
+
+const chapters = [
+  { id: 'room', n: '01', label: 'The room' },
+  { id: 'keynotes', n: '02', label: 'Keynotes' },
+  { id: 'formats', n: '03', label: 'Formats' },
+  { id: 'organizers', n: '04', label: 'For organizers' },
+  { id: 'book', n: '', label: 'Check availability' },
+];
+
+// Media beside each keynote. A clip where one exists; otherwise the hook carries the slot.
+const media = {
+  'the-human-standard': { video: VIDEOS.humanStandard, still: '/img/human-standard-still.webp', alt: 'Mick Hunt delivering The Human Standard masterclass', pos: '0% 30%' },
+  'you-are-a-leader-regardless-of-title': { video: 'https://youtu.be/7DVQ8FDc7m4', still: '/img/hero-mick-speaking.webp', alt: 'Mick Hunt speaking to a room of leaders', pos: '50% 18%' },
+  'lead-loud': { video: VIDEOS.leadLoudRecap, still: '/img/leadloud-recap.webp', alt: 'Mick Hunt on stage at Lead Loud in Greenville', pos: '50% 50%' },
+};
+
+const stats = [
+  { count: 25, suffix: '+', text: '25+', label: 'Years leading teams' },
+  { count: 1000, suffix: '+', text: '1,000+', label: 'People on the largest team he has led' },
+  { count: 15000, suffix: '', text: '15,000', label: 'Largest live audience' },
+  { count: 1, suffix: 'M+', text: '1M+', label: 'Monthly podcast listens' },
+];
+
+const promises = [
+  { t: 'A prep call first', s: 'The talk is built around your audience, not pulled from a generic deck.' },
+  { t: 'Your industry, your examples', s: 'Stories and numbers from your world. Insurance audiences get a native speaker: Mick builds AI for P&C agencies.' },
+  { t: 'Q&A woven through', s: 'The room talks back during the talk, not in a rushed five minutes at the end.' },
+  { t: 'A speaker kit ready to go', s: 'Bios, photos and an intro script, so your team is not chasing assets the week of the event.' },
+  { t: 'Rates that respect the mission', s: 'Discounts for nonprofits, school districts and military organizations. Just mention it.' },
+];
 ---
 <Base
   title="Keynote Speaker on Leadership and AI"
@@ -14,98 +45,173 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Speaking', href: '/speakin
   crumbs={crumbs}
   jsonld={[faqSchema(SPEAKING_FAQ), serviceSchema('Keynote speaking', 'Keynotes, fireside conversations and workshops on leadership, AI and performance by Mick Hunt.', '/speaking')]}
 >
-  <section class="section" style="padding-top:56px" id="reel">
-    <div class="wrap row">
-      <div class="stack">
-        <p class="eyebrow">Keynote speaker</p>
-        <h1 style="font-size:clamp(44px,6vw,76px)">Your people don't need another pep talk. <span class="gold">They need a standard.</span></h1>
-        <p class="lede">Mick Hunt has led teams of 30 to more than 1,000, built an AI company, and spoken to rooms as large as 15,000. He brings all three to the stage: the story, the framework and the plan for Monday.</p>
-        <div class="btn-row">
+<EdMotion chapters={chapters} railStart="room" />
+<div class="ed sp">
+
+  <!-- Opening -->
+  <header class="ed-hero">
+    <div class="wrap ed-hero-grid">
+      <div class="ed-hero-copy">
+        <p class="ed-dateline rv">Keynote speaker</p>
+        <h1 class="rv" style="--d:1">Your people don't need another pep talk. <em>They need a standard.</em></h1>
+        <p class="ed-hero-lede rv" style="--d:2">Mick Hunt has led teams of 30 to more than 1,000, built an AI company, and spoken to rooms as large as 15,000. He brings all three to the stage: the story, the framework and the plan for Monday.</p>
+        <div class="btn-row rv" style="--d:3">
           <a class="btn btn-gold btn-lg" href="#book">Check availability</a>
-          <a class="btn btn-ghost btn-lg" href="/speaker-kit">Speaker kit</a>
+          <a class="btn btn-ghost btn-lg" href="#room">Watch the reel</a>
         </div>
+        <dl class="ed-proof rv" style="--d:4">
+          <div><dt>USA TODAY</dt><dd>bestselling author, Wiley 2025</dd></div>
+          <div><dt>Fortune 500</dt><dd>and government clients</dd></div>
+          <div><dt>Forbes</dt><dd>Business and Coaches Councils</dd></div>
+        </dl>
       </div>
-      <div style="flex-grow:1.3">
-        <Video url={VIDEOS.sizzle} still="/img/sizzle-still.webp" alt="Mick Hunt on stage, from the 2026 keynote sizzle reel" title="2026 keynote sizzle reel" label="The 2026 sizzle reel" eager />
-      </div>
+      <figure class="ed-hero-photo">
+        <img src="/img/hero-mick-room.webp" alt="Mick Hunt with a microphone, speaking to a room of leaders" width="1350" height="1800" fetchpriority="high" style="object-position:50% 22%" />
+      </figure>
     </div>
-  </section>
+    <a class="ed-scroll" href="#room" aria-label="Keep reading"><span></span></a>
+  </header>
 
-  <section class="bg-navy">
-    <div class="wrap stats" style="padding-top:48px;padding-bottom:48px">
-      {STATS.map((s) => <div class="stat"><div class="v">{s.value}</div><div class="l">{s.label}</div></div>)}
-    </div>
-  </section>
-
-  <section class="section">
-    <div class="wrap stack-lg">
-      <div class="stack" style="max-width:760px">
-        <p class="eyebrow">Signature keynotes</p>
-        <h2>Four talks. <span class="gold">One standard.</span></h2>
-        <p class="lede">Each keynote is customized to your audience after a prep call. The big moment lands early, Q&amp;A runs throughout, and everyone leaves with a framework they can use the next day.</p>
+  <!-- 01 The room -->
+  <section id="room" class="ed-ch ed-ch-navy">
+    <div class="wrap">
+      <div class="sp-room-head">
+        <div>
+          <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>01</p>
+          <h2 class="ed-h rv">Watch the room, not the speaker.</h2>
+        </div>
+        <p class="ed-sub rv" style="--d:1">Two minutes from the 2026 stages. Look at the faces. That is the part your attendees will remember, and the part your sponsors will notice.</p>
       </div>
-      {KEYNOTES.map((k, i) => (
-        <article id={k.slug} class="card solid" style="padding:40px;scroll-margin-top:100px">
-          <div class="row" style="gap:40px;align-items:flex-start">
-            <div class="stack" style="flex-grow:1.4">
-              <span class={`tag ${i === 0 ? 'new' : ''}`}>{k.tag}</span>
-              <h3 style="font-size:clamp(32px,3.4vw,44px)">{k.title}</h3>
-              <p class="gold" style="font-size:20px;font-weight:700">{k.hook}</p>
-              <p style="font-size:17px">{k.detail}</p>
-              <p class="small muted"><b style="color:var(--bone)">Best for:</b> {k.audiences}</p>
-              {k.video && <a class="link-arrow small" href={k.video} rel="noopener">Watch a clip</a>}
-            </div>
-            <div class="stack" style="flex-basis:300px">
-              <p class="eyebrow" style="font-size:12px">Your people leave with</p>
-              <ul class="checks">{k.takeaways.map((t) => <li>{t}</li>)}</ul>
-              <div class="btn-row" style="margin-top:8px">
-                <a class="btn btn-gold" href={`#book`} data-keynote={k.title}>Book this keynote</a>
-                <a class="link-arrow small" href={`/frameworks/${k.framework}`}>The framework</a>
-              </div>
-            </div>
+      <div class="sp-reel rv-clip">
+        <Video url={VIDEOS.sizzle} still="/img/sizzle-still.webp" alt="Mick Hunt on stage, from the 2026 keynote sizzle reel" title="2026 keynote sizzle reel" label="The 2026 sizzle reel" />
+      </div>
+      <div class="ed-stats sp-stats" style="--n:4">
+        {stats.map((s, i) => (
+          <div class="ed-stat rv" style={`--d:${i}`}>
+            <b data-count={s.count} data-suffix={s.suffix}>{s.text}</b>
+            <span>{s.label}</span>
           </div>
-        </article>
-      ))}
+        ))}
+      </div>
     </div>
   </section>
 
-  <section class="section bg-navy">
-    <div class="wrap row">
-      <div>
-        <Video url={VIDEOS.firesideIrvine} still="/img/fireside-host.webp" alt="Mick Hunt hosting a fireside conversation on stage at Lead Loud" title="Fireside with Robert Irvine" label="Mick as fireside host at Lead Loud" />
+  <!-- 02 Keynotes -->
+  <section id="keynotes" class="ed-ch ed-ch-dark">
+    <div class="wrap">
+      <div class="sp-room-head">
+        <div>
+          <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>02</p>
+          <h2 class="ed-h rv">Four talks. <em>One standard.</em></h2>
+        </div>
+        <p class="ed-sub rv" style="--d:1">Each keynote is customized after a prep call. The big moment lands early, Q&amp;A runs throughout, and everyone leaves with a framework they can use the next day.</p>
       </div>
-      <div class="stack">
-        <p class="eyebrow">Formats</p>
-        <h2 style="font-size:clamp(34px,4vw,48px)">On the main stage, in the chair, or in the room with your leaders.</h2>
-        <div class="stack" style="gap:18px">
-          {FORMATS.map((f) => (
-            <div style="border-top:1px solid var(--line);padding-top:16px">
-              <h3 style="font-family:var(--body);text-transform:none;font-size:19px;font-weight:800;letter-spacing:0">{f.name}</h3>
-              <p class="muted" style="margin-top:6px;color:var(--mist)">{f.text}</p>
-            </div>
-          ))}
+
+      <nav class="sp-index rv" aria-label="Keynotes">
+        {KEYNOTES.map((k, i) => (
+          <a href={'#' + k.slug}><span>{String(i + 1).padStart(2, '0')}</span>{k.title}</a>
+        ))}
+      </nav>
+
+      <div class="sp-talks">
+        {KEYNOTES.map((k, i) => {
+          const m = media[k.slug];
+          return (
+            <article id={k.slug} class={'sp-talk' + (i % 2 ? ' flip' : '')}>
+              <div class="sp-talk-media">
+                {m ? (
+                  <div class="rv-clip sp-clip">
+                    <Video url={m.video} still={m.still} alt={m.alt} title={k.title} ratio="4 / 3" position={m.pos} />
+                  </div>
+                ) : (
+                  <div class="sp-hook-card rv">
+                    <span class="ed-k">{k.tag}</span>
+                    <p>{k.hook}</p>
+                  </div>
+                )}
+              </div>
+              <div class="sp-talk-copy">
+                <p class="sp-talk-k rv"><span class="sp-talk-i">{String(i + 1).padStart(2, '0')}</span>{k.tag}</p>
+                <h3 class="rv">{k.title}</h3>
+                <p class="sp-talk-hook rv">{k.hook}</p>
+                <p class="sp-talk-detail rv">{k.detail}</p>
+                <div class="sp-take rv">
+                  <p class="ed-k">Your people leave with</p>
+                  <ul>{k.takeaways.map((t) => <li>{t}</li>)}</ul>
+                </div>
+                <p class="sp-best rv"><b>Best for</b>{k.audiences}</p>
+                <div class="btn-row rv">
+                  <a class="btn btn-gold" href="#book" data-keynote={k.title}>Book this keynote</a>
+                  <a class="link-arrow small" href={`/frameworks/${k.framework}`}>The framework</a>
+                </div>
+              </div>
+            </article>
+          );
+        })}
+      </div>
+    </div>
+  </section>
+
+  <!-- Break -->
+  <section class="ed-ch ed-ch-warm sp-break" aria-label="What makes it different">
+    <div class="wrap">
+      <p class="ed-manifesto" aria-label="Not a pep talk. A standard. Big moment early. A plan for Monday.">
+        <span class="ed-line rv" aria-hidden="true">Not a pep talk.</span>
+        <span class="ed-line rv" style="--d:1" aria-hidden="true">A standard.</span>
+        <span class="ed-line ed-dim rv" style="--d:2" aria-hidden="true">Big moment early.</span>
+        <span class="ed-line ed-gold rv" style="--d:3" aria-hidden="true">A plan for Monday.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- 03 Formats -->
+  <section id="formats" class="ed-ch ed-ch-dark">
+    <div class="wrap ed-two">
+      <div class="ed-two-head">
+        <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>03</p>
+        <h2 class="ed-h rv">On the main stage, in the chair, or in the room with your leaders.</h2>
+        <div class="sp-fireside rv-clip">
+          <Video url={VIDEOS.firesideIrvine} still="/img/fireside-host.webp" alt="Mick Hunt hosting a fireside conversation with Robert Irvine at Lead Loud" title="Fireside with Robert Irvine" label="Mick hosting Robert Irvine at Lead Loud" />
         </div>
       </div>
+      <ol class="ed-list sp-formats">
+        {FORMATS.map((f, i) => (
+          <li class="rv" style={`--d:${i}`}>
+            <div class="ed-list-row">
+              <span class="ed-list-i">{String(i + 1).padStart(2, '0')}</span>
+              <span class="ed-list-t"><strong>{f.name}</strong><span>{f.text}</span></span>
+              <span></span>
+            </div>
+          </li>
+        ))}
+        <li class="rv" style={`--d:${FORMATS.length}`}>
+          <a class="ed-list-row" href="/speaker-kit">
+            <span class="ed-list-i">→</span>
+            <span class="ed-list-t"><strong>Planning already? Grab the speaker kit.</strong><span>Bios, headshots and the intro script, in one place.</span></span>
+            <span class="ed-list-arrow" aria-hidden="true">→</span>
+          </a>
+        </li>
+      </ol>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap row" style="align-items:flex-start">
-      <div class="stack" style="position:sticky;top:110px">
-        <p class="eyebrow">What organizers get</p>
-        <h2 style="font-size:clamp(34px,4vw,48px)">Easy to book. <span class="gold">Impossible to forget.</span></h2>
-        <ul class="checks">
-          <li>A prep call so the talk fits your audience, not a generic deck</li>
-          <li>Examples from your industry, and a native speaker for insurance audiences</li>
-          <li>Q&amp;A woven through the talk, not crammed at the end</li>
-          <li>A speaker kit with bios, photos and intro script ready to go</li>
-          <li>Discounts for nonprofits, school districts and military organizations</li>
-        </ul>
+  <!-- 04 Organizers -->
+  <section id="organizers" class="ed-ch ed-ch-navy">
+    <div class="wrap ed-two">
+      <div class="ed-two-head">
+        <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>04</p>
+        <h2 class="ed-h rv">Easy to book. <em>Impossible to forget.</em></h2>
+        <ol class="sp-promises">
+          {promises.map((p, i) => (
+            <li class="rv" style={`--d:${i}`}><b>{p.t}</b><span>{p.s}</span></li>
+          ))}
+        </ol>
       </div>
-      <div class="faq">
+      <div class="ed-faq sp-faq">
         <h2 class="sr-only">Frequently asked questions</h2>
-        {SPEAKING_FAQ.map((f) => (
-          <details>
+        <p class="ed-k rv">Questions planners ask</p>
+        {SPEAKING_FAQ.map((f, i) => (
+          <details class="rv" style={`--d:${i}`} open={i === 0}>
             <summary>{f.q}</summary>
             <p class="a">{f.a}</p>
           </details>
@@ -114,14 +220,15 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Speaking', href: '/speakin
     </div>
   </section>
 
-  <section class="section bg-navy" id="book" style="scroll-margin-top:80px">
-    <div class="narrow stack-lg" style="max-width:920px">
-      <div class="stack center" style="text-align:center">
-        <p class="eyebrow">Check availability</p>
-        <h2>Tell us about your event.</h2>
-        <p class="lede" style="margin:0 auto">Mick's team reviews every inquiry personally and comes back with availability and options.</p>
+  <!-- Book -->
+  <section id="book" class="ed-close">
+    <div class="wrap">
+      <div class="ed-close-head">
+        <p class="ed-dateline rv">Check availability</p>
+        <h2 class="rv" style="margin-top:18px">Tell us about <em>your event.</em></h2>
+        <p class="ed-sub rv">Mick's team reviews every inquiry personally and comes back with availability and options.</p>
       </div>
-      <div class="form-box">
+      <div class="ed-glass sp-form rv">
         <CrmForm form="speaking" submit="Send my inquiry" doneTitle="Inquiry received." doneText="Thank you. Mick's team will review your event and get back to you with availability and next steps.">
           <Field name="first_name" label="First name" required autocomplete="given-name" />
           <Field name="last_name" label="Last name" required autocomplete="family-name" />
@@ -140,14 +247,80 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Speaking', href: '/speakin
           <Field name="message" label="What should your audience walk away with?" type="textarea" full />
         </CrmForm>
       </div>
+      <ul class="ed-creds sp-creds rv" aria-label="Recognition">{CREDENTIALS.map((c) => <li>{c}</li>)}</ul>
     </div>
   </section>
-  <script>
-    document.querySelectorAll('[data-keynote]').forEach((a) =>
-      a.addEventListener('click', () => {
-        const sel = document.querySelector('select[name=keynote]');
-        if (sel) sel.value = a.dataset.keynote;
-      })
-    );
-  </script>
+</div>
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('[data-keynote]').forEach((a) =>
+    a.addEventListener('click', () => {
+      const sel = document.querySelector<HTMLSelectElement>('select[name=keynote]');
+      if (sel) sel.value = a.dataset.keynote || '';
+    })
+  );
+</script>
 </Base>
+
+<style>
+  .sp-room-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(24px,5vw,80px);align-items:end}
+  .sp-room-head .ed-sub{margin:0 0 8px}
+  .sp-reel{margin-top:clamp(48px,6vw,80px);border-radius:20px;overflow:hidden;box-shadow:0 60px 120px -60px rgba(0,0,0,.95)}
+  .sp-reel :global(.media){border-radius:0}
+  .sp-stats{margin-top:clamp(48px,6vw,80px)}
+
+  /* Keynote index */
+  .sp-index{margin-top:clamp(40px,5vw,64px);display:flex;flex-wrap:wrap;gap:10px}
+  .sp-index a{display:inline-flex;align-items:center;gap:10px;padding:10px 16px;border-radius:999px;border:1px solid rgba(250,250,247,.14);color:var(--bone);font-size:14px;font-weight:700;text-decoration:none;transition:border-color .25s ease,background .25s ease}
+  .sp-index a span{font-family:var(--display);font-weight:400;color:var(--gold)}
+  .sp-index a:hover{border-color:var(--gold);background:rgba(217,164,60,.08)}
+
+  /* Keynotes */
+  .sp-talks{margin-top:clamp(72px,9vw,128px);display:flex;flex-direction:column;gap:clamp(96px,11vw,160px)}
+  .sp-talk{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center;scroll-margin-top:100px}
+  .sp-talk.flip .sp-talk-media{order:2}
+  .sp-clip{border-radius:18px;overflow:hidden;box-shadow:0 40px 70px -40px rgba(0,0,0,.95)}
+  .sp-clip :global(.media){border-radius:0}
+  .sp-hook-card{aspect-ratio:4/3;border-radius:18px;padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;justify-content:space-between;background:radial-gradient(520px 360px at 85% 15%,rgba(217,164,60,.22),transparent 70%),linear-gradient(150deg,var(--navy),var(--ink));border:1px solid rgba(217,164,60,.22);box-shadow:0 40px 70px -40px rgba(0,0,0,.95)}
+  .sp-hook-card p{margin:0;font-family:var(--display);font-size:clamp(40px,4.6vw,68px);line-height:.98;text-transform:uppercase;color:var(--bone)}
+  .sp-talk-copy{display:flex;flex-direction:column;gap:16px}
+  .sp-talk-k{margin:0;display:flex;align-items:center;gap:14px;font-size:12.5px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+  .sp-talk-i{font-family:var(--display);font-size:15px;letter-spacing:0;color:rgba(250,250,247,.45)}
+  .sp-talk-copy h3{margin:0;font-size:clamp(38px,4.2vw,60px);line-height:.95}
+  .sp-talk-hook{margin:0;font-size:clamp(21px,1.9vw,26px);line-height:1.4;font-style:italic;color:var(--bone);padding:4px 0 4px 22px;border-left:2px solid var(--gold)}
+  .sp-talk-detail{margin:0;font-size:17.5px;line-height:1.7;color:var(--mist)}
+  .sp-take{margin-top:6px;padding-top:20px;border-top:1px solid rgba(250,250,247,.1)}
+  .sp-take ul{list-style:none;margin:12px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+  .sp-take li{position:relative;padding-left:28px;font-size:16.5px;line-height:1.5;color:var(--bone)}
+  .sp-take li::before{content:"";position:absolute;left:0;top:.72em;width:16px;height:1.5px;background:var(--gold)}
+  .sp-best{margin:0;font-size:15px;line-height:1.55;color:rgba(250,250,247,.62)}
+  .sp-best b{display:inline-block;margin-right:10px;color:var(--bone)}
+  .sp-talk-copy .btn-row{margin-top:6px;align-items:center}
+
+  .sp-break{padding:clamp(88px,11vw,150px) 0}
+
+  /* Formats */
+  .sp-fireside{margin-top:40px;border-radius:16px;overflow:hidden;box-shadow:0 40px 70px -40px rgba(0,0,0,.95)}
+  .sp-fireside :global(.media){border-radius:0}
+  .sp-formats{margin-top:clamp(0px,4vw,64px)}
+
+  /* Organizers */
+  .sp-promises{list-style:none;margin:40px 0 0;padding:0;counter-reset:p;display:flex;flex-direction:column;gap:18px}
+  .sp-promises li{counter-increment:p;display:grid;grid-template-columns:36px minmax(0,1fr);column-gap:14px}
+  .sp-promises li::before{content:counter(p,decimal-leading-zero);grid-row:span 2;font-family:var(--display);font-size:16px;color:var(--gold);padding-top:2px}
+  .sp-promises b{font-size:18px;color:var(--bone)}
+  .sp-promises span{margin-top:4px;font-size:15.5px;line-height:1.55;color:var(--mist)}
+  .sp-faq{margin-top:clamp(0px,4vw,64px)}
+  .sp-faq .ed-k{margin-bottom:18px}
+
+  .sp .ed-two-head{position:static}
+
+  /* Book */
+  .sp-form{max-width:980px;margin:clamp(40px,5vw,64px) auto 0}
+  .sp-creds{justify-content:center}
+
+  @media (max-width:960px){
+    .sp-room-head,.sp-talk{grid-template-columns:1fr}
+    .sp-talk.flip .sp-talk-media{order:0}
+    .sp-hook-card{aspect-ratio:auto;min-height:260px}
+  }
+</style>

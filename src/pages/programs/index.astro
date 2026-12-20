@@ -2,6 +2,7 @@
 import Base from '../../layouts/Base.astro';
 import Field from '../../components/Field.astro';
 import CrmForm from '../../components/CrmForm.astro';
+import EdMotion from '../../components/EdMotion.astro';
 import { OFFERS } from '../../data/offers.js';
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Work with Mick', href: '/programs' }];
 const main = OFFERS.filter((o) => o.slug !== 'power-circle');
@@ -12,69 +13,109 @@ const pts = {
   'brand-building': ['Positioning and signature framework', 'A weekly content engine', 'Media, stages and podcasts'],
   'keynote-coaching': ['Signature story and framework', 'A deck built for the room and the clip', 'Rehearsal and stage presence'],
 };
+const short = { 'ai-consulting': 'AI', 'team-development': 'Leadership', 'brand-building': 'Brand', 'keynote-coaching': 'Keynote', 'power-circle': 'Power Circle' };
+const chapters = [
+  ...OFFERS.map((o, i) => ({ id: o.slug, n: String(i + 1).padStart(2, '0'), label: short[o.slug] || o.name })),
+  { id: 'talk', n: '', label: 'Start a conversation' },
+];
+const circle = [
+  { t: 'Mentorship', s: 'Direct time with Mick on the decisions in front of you.' },
+  { t: 'Access', s: 'A small circle of proven leaders you would not meet anywhere else.' },
+  { t: 'Doors', s: 'Introductions to the rooms, stages and people that move careers.' },
+];
 ---
 <Base title="Work with Mick" description="Work with Mick Hunt: AI consulting and engineering, leadership development, brand building, keynote coaching, and The Power Circle mentorship." crumbs={crumbs}>
-  <section class="photo-hero">
-    <img src="/img/fireside-host.webp" alt="" fetchpriority="high" style="object-position:60% 35%" />
-    <div class="inner wrap">
-      <div class="copy">
-        <p class="eyebrow">Work with Mick</p>
-        <h1>Five doors. <span class="gold">One standard.</span></h1>
-        <p class="lede" style="color:var(--bone)">Mick builds three things: AI that works, leaders people follow, and brands that open doors. Pick the door that fits where you are.</p>
-      </div>
-    </div>
-  </section>
+<EdMotion chapters={chapters} railStart="ai-consulting" />
+<div class="ed wm">
 
-  <section class="section">
-    <div class="wrap stack-lg">
-      <ul class="lanes">
-        {OFFERS.map((o, i) => (
-          <li><a href={`#${o.slug}`}><span class="n">0{i + 1}</span><span class="t">{o.name}<span class="f">{o.who}</span></span><span class="go">&darr;</span></a></li>
-        ))}
-      </ul>
+  <!-- Opening: the five doors -->
+  <header class="ed-hero wm-hero">
+    <div class="wrap ed-hero-grid wm-hero-grid">
+      <div class="ed-hero-copy">
+        <p class="ed-dateline rv">Work with Mick</p>
+        <h1 class="rv" style="--d:1">Five doors. <em>One standard.</em></h1>
+        <p class="ed-hero-lede rv" style="--d:2">Mick builds three things: AI that works, leaders people follow, and brands that open doors. Pick the door that fits where you are.</p>
+        <div class="btn-row rv" style="--d:3">
+          <a class="btn btn-gold btn-lg" href="#talk">Start a conversation</a>
+          <a class="btn btn-ghost btn-lg" href="/speaking">Book a keynote</a>
+        </div>
+      </div>
+      <nav class="wm-doors" aria-label="The five doors">
+        <ol class="ed-list">
+          {OFFERS.map((o, i) => (
+            <li class="rv" style={`--d:${i + 1}`}>
+              <a class="ed-list-row" href={'#' + o.slug}>
+                <span class="ed-list-i">{String(i + 1).padStart(2, '0')}</span>
+                <span class="ed-list-t"><strong>{o.name}</strong><span>{o.who}</span></span>
+                <span class="ed-list-arrow wm-down" aria-hidden="true">↓</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </nav>
     </div>
-  </section>
+  </header>
 
   {main.map((o, i) => (
-    <section id={o.slug} class={`band ${i % 2 ? 'flip alt' : ''}`} style="scroll-margin-top:70px">
-      <div class="pic"><img src={o.image} alt="" loading="lazy" style={`object-position:${o.pos}`} /></div>
-      <div class="txt">
-        <span class="big">0{i + 1}</span>
-        <p class="eyebrow">{o.audience}</p>
-        <h2>{o.name}</h2>
-        <p class="promise">{o.hook} <span class="gold">{o.gold}</span></p>
-        <ul class="dash">{pts[o.slug].map((p) => <li>{p}</li>)}</ul>
-        <div class="btn-row"><a class="btn btn-gold" href={`/programs/${o.slug}`}>See how it works</a></div>
+    <section id={o.slug} class={'ed-ch wm-door ' + (i % 2 ? 'ed-ch-navy flip' : 'ed-ch-dark')}>
+      <div class="wrap wm-door-grid">
+        <figure class="wm-photo rv-clip">
+          <img src={o.image} alt="" loading="lazy" style={`object-position:${o.pos}`} />
+        </figure>
+        <div class="wm-copy">
+          <p class="ed-num rv" aria-hidden="true"><span>{o.audience}</span>{String(i + 1).padStart(2, '0')}</p>
+          <h2 class="rv">{o.name}</h2>
+          <p class="wm-hook rv">{o.hook} <em>{o.gold}</em></p>
+          <p class="wm-promise rv">{o.promise}</p>
+          <ul class="wm-pts rv">{pts[o.slug].map((p) => <li>{p}</li>)}</ul>
+          <div class="btn-row rv">
+            <a class="btn btn-gold" href={`/programs/${o.slug}`}>See how it works</a>
+            <a class="link-arrow small" href="#talk" data-interest={o.name}>Ask about it</a>
+          </div>
+        </div>
       </div>
     </section>
   ))}
 
-  <section id="power-circle" class="section gold-band" style="scroll-margin-top:70px">
-    <div class="wrap row">
-      <div class="stack" style="flex-grow:1.3">
-        <span class="big" style="font-family:var(--display);font-size:clamp(90px,11vw,170px);line-height:.8;color:transparent;-webkit-text-stroke:2px rgba(217,164,60,.6)">05</span>
-        <p class="eyebrow">By application only</p>
-        <h2 style="font-size:clamp(48px,6vw,88px)">The Power <span class="gold">Circle.</span></h2>
-        <p class="promise" style="font-size:22px;color:var(--bone)">{pc.promise}</p>
-        <ul class="dash">
-          <li><b>Mentorship.</b> Direct time with Mick on the decisions in front of you.</li>
-          <li><b>Access.</b> A small circle of proven leaders you would not meet anywhere else.</li>
-          <li><b>Doors.</b> Introductions to the rooms, stages and people that move careers.</li>
-        </ul>
-        <div class="btn-row"><a class="btn btn-gold btn-lg" href="/programs/power-circle">Apply for The Power Circle</a></div>
+  <!-- 05 The Power Circle -->
+  <section id="power-circle" class="ed-ch ed-ch-warm wm-pc">
+    <div class="wrap">
+      <div class="wm-pc-grid">
+        <div>
+          <p class="ed-num rv" aria-hidden="true"><span>By application only</span>05</p>
+          <h2 class="wm-pc-h rv">The Power <em>Circle.</em></h2>
+          <p class="wm-hook rv">{pc.hook} <em>{pc.gold}</em></p>
+          <p class="wm-promise rv">{pc.promise}</p>
+        </div>
+        <figure class="wm-pc-photo rv-clip">
+          <img src="/img/robert-irvine.webp" alt="Mick Hunt speaking with Robert Irvine beside him" loading="lazy" style="object-position:55% 35%" />
+        </figure>
       </div>
-      <figure style="flex:0 1 420px"><img class="rounded" src="/img/robert-irvine.webp" alt="Mick Hunt with Robert Irvine" loading="lazy" style="width:100%;aspect-ratio:4/5;object-fit:cover" /></figure>
+      <ol class="wm-three">
+        {circle.map((c, i) => (
+          <li class="rv" style={`--d:${i}`}>
+            <span class="wm-three-n">{String(i + 1).padStart(2, '0')}</span>
+            <b>{c.t}</b>
+            <span>{c.s}</span>
+          </li>
+        ))}
+      </ol>
+      <div class="btn-row rv wm-pc-cta">
+        <a class="btn btn-gold btn-lg" href="/programs/power-circle">Apply for The Power Circle</a>
+        <a class="link-arrow" href="/about#men">Meet the men who opened doors for Mick</a>
+      </div>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap row" style="align-items:flex-start">
-      <div class="stack">
-        <p class="eyebrow">Not sure which door?</p>
-        <h2 style="font-size:clamp(40px,4.6vw,60px)">Start with <span class="gold">a conversation.</span></h2>
-        <p class="lede">Tell Mick's team what you are trying to build. They will point you to the right door, even if it is not one of these.</p>
+  <!-- Close -->
+  <section id="talk" class="ed-close">
+    <div class="wrap ed-two wm-talk">
+      <div class="ed-two-head">
+        <p class="ed-dateline rv">Not sure which door?</p>
+        <h2 class="rv" style="margin-top:18px">Start with <em>a conversation.</em></h2>
+        <p class="ed-sub rv">Tell Mick's team what you are trying to build. They will point you to the right door, even if it is not one of these.</p>
       </div>
-      <div class="form-box">
+      <div class="ed-glass rv">
         <CrmForm form="general" submit="Send" extra={{ topic: 'Work with Mick' }} doneTitle="Got it." doneText="Mick's team will be in touch to set up a call.">
           <Field name="name" label="Name" required autocomplete="name" />
           <Field name="email" label="Email" type="email" required autocomplete="email" />
@@ -85,4 +126,66 @@ const pts = {
       </div>
     </div>
   </section>
+</div>
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('[data-interest]').forEach((a) =>
+    a.addEventListener('click', () => {
+      const sel = document.querySelector<HTMLSelectElement>('select[name=interest]');
+      if (sel) sel.value = a.dataset.interest || '';
+    })
+  );
+</script>
 </Base>
+
+<style>
+  .wm-hero{padding-bottom:clamp(80px,10vw,128px)}
+  .wm-hero-grid{grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:end}
+  .wm-hero h1{font-size:clamp(54px,7vw,104px)}
+  .wm-doors .ed-list-t strong{font-size:clamp(19px,1.6vw,22px)}
+  .wm-doors .ed-list-t span{font-size:15px}
+  .wm-doors .ed-list-row{padding:22px 0}
+  .wm-down{transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+  .wm-doors a:hover .wm-down{transform:translateY(5px)}
+
+  .wm-door{scroll-margin-top:40px}
+  .wm-door-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(32px,6vw,96px);align-items:center}
+  .wm-door.flip .wm-photo{order:2}
+  .wm-photo{margin:0;aspect-ratio:4/5;max-height:720px;border-radius:20px;overflow:hidden;box-shadow:0 50px 90px -45px rgba(0,0,0,.95);background:#111}
+  .wm-photo img{width:100%;height:100%;object-fit:cover}
+  .wm-copy{display:flex;flex-direction:column;gap:18px}
+  .wm-copy .ed-num{margin-bottom:0}
+  .wm-copy h2{margin:0;font-size:clamp(40px,4.6vw,66px);line-height:.95;max-width:14ch}
+  .wm-hook{margin:0;font-family:var(--display);font-size:clamp(26px,2.6vw,38px);line-height:1.05;text-transform:uppercase;color:var(--bone)}
+  .wm-promise{margin:0;font-size:18px;line-height:1.75;color:var(--mist);max-width:56ch}
+  .wm-pts{list-style:none;margin:4px 0 0;padding:18px 0 0;border-top:1px solid rgba(250,250,247,.1);display:flex;flex-direction:column;gap:10px}
+  .wm-pts li{position:relative;padding-left:28px;font-size:16.5px;line-height:1.5;color:var(--bone)}
+  .wm-pts li::before{content:"";position:absolute;left:0;top:.72em;width:16px;height:1.5px;background:var(--gold)}
+  .wm-copy .btn-row{margin-top:8px;align-items:center}
+
+  .wm-pc-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+  .wm-pc-grid>div{display:flex;flex-direction:column;gap:20px}
+  .wm-pc-h{margin:0;font-size:clamp(56px,7.6vw,116px);line-height:.9}
+  .wm-pc-photo{margin:0;aspect-ratio:7/5;border-radius:20px;overflow:hidden;box-shadow:0 50px 90px -45px rgba(0,0,0,.95)}
+  .wm-pc-photo img{width:100%;height:100%;object-fit:cover}
+  .wm-three{list-style:none;margin:clamp(56px,7vw,96px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(217,164,60,.3)}
+  .wm-three li{display:flex;flex-direction:column;gap:8px;padding:28px 28px 0 0}
+  .wm-three li+li{padding-left:28px;border-left:1px solid rgba(250,250,247,.08)}
+  .wm-three-n{font-family:var(--display);font-size:18px;color:var(--gold)}
+  .wm-three b{font-family:var(--display);font-weight:400;font-size:clamp(30px,3vw,42px);text-transform:uppercase;color:var(--bone);line-height:1}
+  .wm-three span:last-child{font-size:16.5px;line-height:1.6;color:var(--mist)}
+  .wm-pc-cta{margin-top:clamp(40px,5vw,64px);align-items:center;gap:24px}
+
+  .wm-talk{align-items:start}
+  .wm-talk h2{font-size:clamp(48px,6vw,88px)}
+  .wm-talk .ed-sub{margin-left:0}
+
+  @media (max-width:960px){
+    .wm-hero-grid,.wm-door-grid,.wm-pc-grid{grid-template-columns:1fr}
+    .wm-door.flip .wm-photo{order:0}
+    .wm-photo{aspect-ratio:4/3}
+    .wm-pc-photo{aspect-ratio:4/3;order:-1}
+    .wm-three{grid-template-columns:1fr}
+    .wm-three li+li{padding-left:0;border-left:0;border-top:1px solid rgba(250,250,247,.08)}
+    .wm-three li{padding-bottom:20px}
+  }
+</style>
