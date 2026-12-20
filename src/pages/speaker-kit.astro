@@ -1,6 +1,6 @@
 ---
 import Base from '../layouts/Base.astro';
-import PageHero from '../components/PageHero.astro';
+import EdMotion from '../components/EdMotion.astro';
 import { KEYNOTES } from '../data/content.js';
 import Video from '../components/Video.astro';
 import { VIDEOS } from '../lib/site.js';
@@ -24,75 +24,189 @@ const bios = [
   },
 ];
 
+// Web previews show the .webp; the download is a JPG that any design tool or print shop can open.
 const photos = [
-  { src: '/img/hero-mick-room.webp', alt: 'Mick Hunt speaking to a room with a microphone', label: 'Working the room' },
-  { src: '/img/hero-mick-speaking.webp', alt: 'Mick Hunt speaking on stage', label: 'On stage, portrait' },
-  { src: '/img/les-brown-book.webp', alt: 'Mick Hunt and Les Brown with the book', label: 'With Les Brown and the book' },
-  { src: '/img/fireside-host.webp', alt: 'Mick Hunt hosting a fireside conversation', label: 'Fireside host' },
-  { src: '/img/book-cover.webp', alt: "How to Be a Good Leader When You've Never Had One book cover", label: 'Book cover' },
+  { src: '/img/founder-office.webp', file: '/press/mick-hunt-headshot-office.jpg', alt: 'Mick Hunt in a dark green blazer in an office', label: 'Headshot, office', pos: '72% 30%' },
+  { src: '/img/mick-blazer-sitting.webp', file: '/press/mick-hunt-portrait-seated.jpg', alt: 'Mick Hunt seated in a blue blazer', label: 'Portrait, seated', pos: '50% 30%' },
+  { src: '/img/stage-maroon-blazer.webp', file: '/press/mick-hunt-on-stage.jpg', alt: 'Mick Hunt on stage in a maroon blazer', label: 'On stage', pos: '50% 18%' },
+  { src: '/img/hero-mick-room.webp', file: '/press/mick-hunt-in-the-room.jpg', alt: 'Mick Hunt with a microphone, speaking to a room', label: 'Working the room', pos: '35% 25%' },
+  { src: '/img/about-mick-black.webp', file: '/press/mick-hunt-portrait-black.jpg', alt: 'Mick Hunt in black, MH monogram on the sleeve', label: 'Portrait, black', pos: '50% 8%' },
+  { src: '/img/fireside-host.webp', file: '/press/mick-hunt-fireside-host.jpg', alt: 'Mick Hunt hosting a fireside conversation with Robert Irvine', label: 'Fireside host', pos: '55% 40%' },
+  { src: '/img/book-cover.webp', file: '/press/mick-hunt-book-cover.jpg', alt: "How to Be a Good Leader When You've Never Had One book cover", label: 'Book cover', pos: '50% 50%' },
+];
+const chapters = [
+  { id: 'reels', n: '01', label: 'Reels' },
+  { id: 'bios', n: '02', label: 'Bios and intro' },
+  { id: 'talks', n: '03', label: 'Keynotes' },
+  { id: 'photos', n: '04', label: 'Photos' },
 ];
 ---
 <Base title="Speaker Kit" description="Mick Hunt speaker kit: bios, an introduction script, keynote descriptions and photos for event organizers." crumbs={crumbs}>
-  <PageHero image="/img/hero-mick-speaking.webp" pos="55% 20%" eyebrow="For event organizers" title="Speaker" gold="kit." lede="Everything you need to promote and introduce Mick. Copy what you need. If you need something that is not here, just ask." />
+<EdMotion chapters={chapters} railStart="reels" />
+<div class="ed sk">
 
-  <section class="section">
-    <div class="narrow stack-lg">
-      <div class="grid" style="--min:300px">
-        <div class="stack" style="gap:10px"><Video url={VIDEOS.sizzle} still="/img/sizzle-still.webp" alt="Mick Hunt keynote sizzle reel" title="2026 keynote sizzle reel" /><p class="small muted">2026 keynote sizzle reel</p></div>
-        <div class="stack" style="gap:10px"><Video url={VIDEOS.speakerReel} still="https://i.ytimg.com/vi/lZd8ravuf4k/hqdefault.jpg" alt="Mick Hunt speaker and media reel" title="Speaker and media reel" /><p class="small muted">Speaker and media reel</p></div>
-      </div>
-      {bios.map((b) => (
-        <div class="card solid">
-          <div class="row" style="gap:12px;justify-content:space-between;align-items:center">
-            <h2 style="font-family:var(--body);text-transform:none;font-size:20px;font-weight:800;letter-spacing:0;flex:1 1 auto">{b.label}</h2>
-            <button class="btn btn-outline copy" type="button" data-copy={b.id} style="flex:0 0 auto;padding:10px 16px;font-size:14px">Copy</button>
-          </div>
-          <div id={`bio-${b.id}`} class="prose" style="font-size:17px">
-            {b.text.split('\n\n').map((p) => <p>{p}</p>)}
-          </div>
+  <!-- Opening -->
+  <header class="ed-hero">
+    <div class="wrap ed-hero-grid">
+      <div class="ed-hero-copy">
+        <p class="ed-dateline rv">For event organizers</p>
+        <h1 class="rv" style="--d:1">Speaker <em>kit.</em></h1>
+        <p class="ed-hero-lede rv" style="--d:2">Everything you need to promote and introduce Mick. Copy what you need. If you need something that is not here, just ask.</p>
+        <div class="btn-row rv" style="--d:3">
+          <a class="btn btn-gold btn-lg" href="#bios">Bios and intro script</a>
+          <a class="btn btn-ghost btn-lg" href="#photos">Download photos</a>
         </div>
-      ))}
-
-      <div class="stack">
-        <h2 style="font-size:36px">Keynote descriptions</h2>
-        {KEYNOTES.map((k) => (
-          <div class="card">
-            <h3>{k.title}</h3>
-            <p><b style="color:var(--bone)">{k.hook}</b> {k.detail}</p>
-          </div>
-        ))}
+        <ul class="sk-jump rv" style="--d:4">
+          <li><a href="#reels">Reels</a></li><li><a href="#talks">Keynote descriptions</a></li><li><a href="#name">Name and title</a></li>
+        </ul>
       </div>
+      <figure class="ed-hero-photo">
+        <img src="/img/mick-blazer-sitting.webp" alt="Mick Hunt seated in a blue blazer" fetchpriority="high" style="object-position:50% 30%" />
+      </figure>
+    </div>
+  </header>
 
-      <div class="stack">
-        <h2 style="font-size:36px">Photos</h2>
-        <p class="muted">Right-click or long-press to save. For print-resolution files, <a href="/contact?topic=media">ask Mick's team</a>.</p>
-        <div class="grid" style="--min:220px">
-          {photos.map((p) => (
-            <figure>
-              <a href={p.src} download><img class="rounded" src={p.src} alt={p.alt} loading="lazy" style="aspect-ratio:4/5;object-fit:cover;width:100%" /></a>
-              <figcaption>{p.label}</figcaption>
-            </figure>
-          ))}
-        </div>
-      </div>
-
-      <div class="card solid stack">
-        <h2 style="font-family:var(--body);text-transform:none;font-size:20px;font-weight:800;letter-spacing:0">Name and title</h2>
-        <p>Please use <b style="color:var(--bone)">Mick Hunt</b>, keynote speaker and USA TODAY bestselling author. Book title: <i>How to Be a Good Leader When You've Never Had One</i> (Wiley, 2025).</p>
-        <div class="btn-row"><a class="btn btn-gold" href="/speaking#book">Book Mick for your event</a></div>
+  <!-- 01 Reels -->
+  <section id="reels" class="ed-ch ed-ch-dark">
+    <div class="wrap">
+      <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>01</p>
+      <h2 class="ed-h rv">The <em>reels.</em></h2>
+      <div class="sk-reels">
+        <figure class="rv"><div class="sk-clip"><Video url={VIDEOS.sizzle} still="/img/sizzle-still.webp" alt="Mick Hunt keynote sizzle reel" title="2026 keynote sizzle reel" /></div><figcaption>2026 keynote sizzle reel</figcaption></figure>
+        <figure class="rv" style="--d:1"><div class="sk-clip"><Video url={VIDEOS.speakerReel} still="https://i.ytimg.com/vi/lZd8ravuf4k/hqdefault.jpg" alt="Mick Hunt speaker and media reel" title="Speaker and media reel" /></div><figcaption>Speaker and media reel</figcaption></figure>
       </div>
     </div>
   </section>
-  <script>
-    document.querySelectorAll('[data-copy]').forEach((b) =>
-      b.addEventListener('click', async () => {
-        const el = document.getElementById('bio-' + b.dataset.copy);
-        try {
-          await navigator.clipboard.writeText(el.innerText);
-          b.textContent = 'Copied';
-          setTimeout(() => (b.textContent = 'Copy'), 1800);
-        } catch {}
-      })
-    );
-  </script>
+
+  <!-- 02 Bios -->
+  <section id="bios" class="ed-ch ed-ch-navy">
+    <div class="wrap">
+      <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>02</p>
+      <h2 class="ed-h rv">Bios and the <em>intro script.</em></h2>
+      <div class="sk-bios">
+        {bios.map((b, i) => (
+          <article class="sk-bio rv" style={`--d:${i}`}>
+            <header>
+              <h3>{b.label}</h3>
+              <button class="btn btn-ghost sk-copy" type="button" data-copy={b.id}>Copy</button>
+            </header>
+            <div id={`bio-${b.id}`} class="sk-bio-text">
+              {b.text.split('\n\n').map((p) => <p>{p}</p>)}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Keynotes -->
+  <section id="talks" class="ed-ch ed-ch-dark">
+    <div class="wrap ed-two">
+      <div class="ed-two-head">
+        <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>03</p>
+        <h2 class="ed-h rv">Keynote <em>descriptions.</em></h2>
+        <p class="ed-sub rv">For your program, website and session listings.</p>
+      </div>
+      <ol class="ed-list">
+        {KEYNOTES.map((k, i) => (
+          <li class="rv" style={`--d:${i}`}>
+            <a class="ed-list-row" href={`/speaking#${k.slug}`}>
+              <span class="ed-list-i">{String(i + 1).padStart(2, '0')}</span>
+              <span class="ed-list-t"><strong>{k.title}</strong><span><b class="sk-hook">{k.hook}</b> {k.detail}</span></span>
+              <span class="ed-list-arrow" aria-hidden="true">→</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 04 Photos -->
+  <section id="photos" class="ed-ch ed-ch-navy">
+    <div class="wrap">
+      <div class="sk-photos-head">
+        <div>
+          <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>04</p>
+          <h2 class="ed-h rv">Photos.</h2>
+        </div>
+        <p class="ed-sub rv">Click any photo to download a JPG. For print-resolution files, <a href="/contact?topic=media">ask Mick's team</a>.</p>
+      </div>
+      <div class="sk-photos">
+        {photos.map((p, i) => (
+          <figure class="rv" style={`--d:${i % 4}`}>
+            <a class="sk-photo" href={p.file} download>
+              <img src={p.src} alt={p.alt} loading="lazy" style={`object-position:${p.pos}`} />
+              <span class="sk-dl" aria-hidden="true">Download JPG ↓</span>
+            </a>
+            <figcaption>{p.label}</figcaption>
+          </figure>
+        ))}
+      </div>
+    </div>
+  </section>
+
+  <!-- Name and title -->
+  <section id="name" class="ed-close">
+    <div class="ed-narrow ed-close-head">
+      <p class="ed-dateline rv">Name and title</p>
+      <h2 class="rv" style="margin-top:18px">Please use <em>Mick Hunt.</em></h2>
+      <p class="ed-sub rv">Keynote speaker and USA TODAY bestselling author. Book title: <i>How to Be a Good Leader When You've Never Had One</i> (Wiley, 2025).</p>
+      <div class="btn-row rv" style="margin-top:36px">
+        <a class="btn btn-gold btn-lg" href="/speaking#book">Book Mick for your event</a>
+        <a class="btn btn-ghost btn-lg" href="/contact?topic=media">Ask for something else</a>
+      </div>
+    </div>
+  </section>
+</div>
+<script>
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) =>
+    b.addEventListener('click', async () => {
+      const el = document.getElementById('bio-' + b.dataset.copy);
+      if (!el) return;
+      try {
+        await navigator.clipboard.writeText(el.innerText);
+        b.textContent = 'Copied';
+        setTimeout(() => (b.textContent = 'Copy'), 1800);
+      } catch {}
+    })
+  );
+</script>
 </Base>
+
+<style>
+  .sk .ed-hero h1{font-size:clamp(64px,9vw,140px);line-height:.88}
+  .sk-jump{list-style:none;margin:4px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px}
+  .sk-jump a{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:rgba(250,250,247,.6);text-decoration:none;border-bottom:1px solid rgba(217,164,60,.4);padding-bottom:3px}
+  .sk-jump a:hover{color:var(--gold)}
+  .sk-reels{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:24px}
+  .sk-reels figure{margin:0}
+  .sk-clip{border-radius:16px;overflow:hidden;box-shadow:0 40px 70px -40px rgba(0,0,0,.95)}
+  .sk-clip :global(.media){border-radius:0}
+  .sk-reels figcaption{margin-top:12px;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:rgba(250,250,247,.6)}
+  .sk-bios{margin-top:clamp(40px,5vw,64px);display:flex;flex-direction:column;border-top:1px solid rgba(217,164,60,.35)}
+  .sk-bio{padding:clamp(28px,3.4vw,44px) 0;border-bottom:1px solid rgba(250,250,247,.08)}
+  .sk-bio header{display:flex;justify-content:space-between;align-items:center;gap:16px}
+  .sk-bio h3{margin:0;font-family:var(--body);font-size:13px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--gold)}
+  .sk-copy{padding:8px 16px!important;font-size:14px!important}
+  .sk-bio-text{margin-top:18px;max-width:72ch}
+  .sk-bio-text p{margin:0;font-size:clamp(18px,1.5vw,20px);line-height:1.7;color:var(--bone)}
+  .sk-bio-text p+p{margin-top:1em}
+  .sk-hook{color:var(--bone);font-weight:700}
+  .sk .ed-two-head{position:static}
+  .sk-photos-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,80px);align-items:end}
+  .sk-photos-head .ed-sub{margin:0 0 8px}
+  .sk-photos-head a{color:var(--gold)}
+  .sk-photos{margin-top:clamp(40px,5vw,64px);display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px}
+  .sk-photos figure{margin:0}
+  .sk-photo{position:relative;display:block;aspect-ratio:4/5;border-radius:14px;overflow:hidden;background:#111}
+  .sk-photo img{width:100%;height:100%;object-fit:cover;transition:transform .8s cubic-bezier(.2,.7,.2,1)}
+  .sk-dl{position:absolute;left:12px;bottom:12px;padding:7px 12px;border-radius:999px;background:rgba(7,10,19,.78);backdrop-filter:blur(8px);font-size:12px;font-weight:700;color:var(--bone);opacity:0;transform:translateY(6px);transition:opacity .3s ease,transform .3s ease}
+  .sk-photo:hover img{transform:scale(1.04)}
+  .sk-photo:hover .sk-dl,.sk-photo:focus-visible .sk-dl{opacity:1;transform:none}
+  .sk-photos figcaption{margin-top:10px;font-size:13px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:rgba(250,250,247,.6)}
+  @media (hover:none){.sk-dl{opacity:1;transform:none}}
+  @media (max-width:960px){
+    .sk-reels,.sk-photos-head{grid-template-columns:1fr}
+    .sk-photos{grid-template-columns:repeat(2,minmax(0,1fr))}
+  }
+</style>

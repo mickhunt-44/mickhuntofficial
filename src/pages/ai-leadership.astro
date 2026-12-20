@@ -3,6 +3,7 @@ import Base from '../layouts/Base.astro';
 import Video from '../components/Video.astro';
 import Field from '../components/Field.astro';
 import CrmForm from '../components/CrmForm.astro';
+import EdMotion from '../components/EdMotion.astro';
 import { VIDEOS, LINKS } from '../lib/site.js';
 import { bySlug } from '../data/frameworks.js';
 import { serviceSchema } from '../lib/schema.js';
@@ -14,71 +15,115 @@ const steps = [
   { n: '03', t: 'Set the human standard', d: 'Write down what your people still own when AI helps: understanding, judgment, care and ownership.' },
   { n: '04', t: 'Pilot, measure, decide', d: 'Run one use case against one outcome. Keep it, change it or kill it, out loud. That is The 70% Rule.' },
 ];
+const ways = [
+  { tag: 'Keynote', t: 'The Human Standard', d: 'For all-hands, conferences and AI summits. 45 to 60 minutes.', href: '/speaking#the-human-standard', cta: 'Keynote details' },
+  { tag: 'Working session', t: 'AI readiness for leaders', d: 'A half-day with your executive team to pick the first use cases, set the standard and assign owners.', href: '/programs/ai-consulting', cta: 'AI consulting and engineering' },
+  { tag: 'For P&C insurance', t: 'The Intelligent Agent', d: 'AI agents built for property and casualty insurance agencies, from the company Mick founded.', href: LINKS.tia, cta: 'Visit The Intelligent Agent', ext: true },
+];
+const chapters = [
+  { id: 'standard', n: '01', label: 'The Human Standard' },
+  { id: 'question', n: '02', label: 'Ask this first' },
+  { id: 'ways', n: '03', label: 'Three ways in' },
+  { id: 'talk', n: '', label: 'Talk to Mick\'s team' },
+];
 ---
 <Base title="AI and Leadership Speaker" description="Mick Hunt builds AI and builds leaders. Keynotes and working sessions that help leadership teams decide what AI should do and what only people can." crumbs={crumbs} jsonld={[serviceSchema('AI readiness for leadership teams', 'Keynotes and working sessions that help leadership teams adopt AI with a human standard.', '/ai-leadership')]}>
-  <section class="section" style="padding-top:56px">
-    <div class="wrap row">
-      <div class="stack">
-        <p class="eyebrow">AI + Leadership</p>
-        <h1 style="font-size:clamp(44px,6vw,80px)">AI raised the floor. <span class="gold">Leaders set the ceiling.</span></h1>
-        <p class="lede">Mick Hunt founded The Intelligent Agent, an AI platform for property and casualty insurance. He knows what the machine can do because he builds it. That is exactly why he teaches what it can't.</p>
-        <div class="btn-row">
+<EdMotion chapters={chapters} railStart="standard" />
+<div class="ed ai">
+
+  <!-- Opening -->
+  <header class="ed-hero">
+    <div class="wrap ed-hero-grid ai-hero-grid">
+      <div class="ed-hero-copy">
+        <p class="ed-dateline rv">AI + Leadership</p>
+        <h1 class="rv" style="--d:1">AI raised the floor. <em>Leaders set the ceiling.</em></h1>
+        <p class="ed-hero-lede rv" style="--d:2">Mick Hunt founded The Intelligent Agent, an AI platform for property and casualty insurance. He knows what the machine can do because he builds it. That is exactly why he teaches what it can't.</p>
+        <div class="btn-row rv" style="--d:3">
           <a class="btn btn-gold btn-lg" href="#talk">Talk to Mick's team</a>
           <a class="btn btn-ghost btn-lg" href="#masterclass">Watch the masterclass</a>
         </div>
       </div>
-      <div style="flex-grow:1.3" id="masterclass">
+      <div id="masterclass" class="ai-video">
         <Video url={VIDEOS.humanStandard} still="/img/human-standard-still.webp" alt="Mick Hunt delivering The Human Standard masterclass" title="The Human Standard masterclass" label="The Human Standard masterclass · 4:46" eager />
       </div>
     </div>
-  </section>
+  </header>
 
-  <section class="section bg-navy">
-    <div class="wrap stack-lg">
-      <div class="stack" style="max-width:820px">
-        <p class="eyebrow">The Human Standard</p>
-        <h2>When anyone can sound smart, <span class="gold">sounding smart stops being the job.</span></h2>
-        <p class="lede">Harvard and BCG handed 758 consultants AI. The weakest performers jumped 43%. The question every leadership team now has to answer: as technology becomes more capable, what will we demand of ourselves?</p>
+  <!-- 01 The Human Standard -->
+  <section id="standard" class="ed-ch ed-ch-dark">
+    <div class="ed-vow ai-vow">
+      <p data-words>When anyone can sound smart, sounding smart stops being the job.</p>
+    </div>
+    <div class="wrap ed-two">
+      <div class="ed-two-head">
+        <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>01</p>
+        <h2 class="ed-h rv">The Human <em>Standard.</em></h2>
+        <p class="ed-sub rv">Harvard and BCG handed 758 consultants AI. The weakest performers jumped 43%. The question every leadership team now has to answer: as technology becomes more capable, what will we demand of ourselves?</p>
+        <a class="link-arrow rv" href="/frameworks/the-human-standard" style="display:inline-flex;margin-top:24px">The full framework</a>
       </div>
-      <div class="grid" style="--min:240px">
-        {hs.parts.map((p, i) => (
-          <div class="card">
-            <span class="num">0{i + 1}</span>
-            <h3>{p.name}</h3>
-            <p>{p.text}</p>
-          </div>
+      <ol class="ai-parts">
+        {hs.parts.map((x, i) => (
+          <li class="rv" style={`--d:${i}`}>
+            <span class="ai-part-n">{String(i + 1).padStart(2, '0')}</span>
+            <strong class={i === hs.parts.length - 1 ? 'gold' : ''}>{x.name}</strong>
+            <span class="ai-part-t">{x.text}</span>
+          </li>
         ))}
-      </div>
-      <a class="link-arrow" href="/frameworks/the-human-standard">The full framework</a>
+      </ol>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap stack-lg">
-      <div class="stack" style="max-width:780px">
-        <p class="eyebrow">How Mick works with leadership teams</p>
-        <h2>Before you buy another AI tool, <span class="gold">ask this question.</span></h2>
-        <p class="lede">What work needs to get better, and how will we know it did? Mick's AI readiness sessions start there, then build the standard your people will hold.</p>
+  <!-- 02 The question -->
+  <section id="question" class="ed-ch ed-ch-navy">
+    <div class="wrap ed-two">
+      <div class="ed-two-head">
+        <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>02</p>
+        <h2 class="ed-h rv">Before you buy another AI tool, <em>ask this question.</em></h2>
+        <p class="ed-sub rv">What work needs to get better, and how will we know it did? Mick's AI readiness sessions start there, then build the standard your people will hold.</p>
       </div>
-      <div class="grid" style="--min:250px">
-        {steps.map((s) => <div class="card"><span class="num">{s.n}</span><h3>{s.t}</h3><p>{s.d}</p></div>)}
-      </div>
-      <div class="grid" style="--min:300px">
-        <div class="card solid"><span class="tag">Keynote</span><h3>The Human Standard</h3><p>For all-hands, conferences and AI summits. 45 to 60 minutes.</p><a class="link-arrow push" href="/speaking#the-human-standard">Keynote details</a></div>
-        <div class="card solid"><span class="tag">Working session</span><h3>AI readiness for leaders</h3><p>A half-day with your executive team to pick the first use cases, set the standard and assign owners.</p><a class="link-arrow push" href="/programs/ai-consulting">AI consulting and engineering</a></div>
-        <div class="card solid"><span class="tag">For P&amp;C insurance</span><h3>The Intelligent Agent</h3><p>AI agents built for property and casualty insurance agencies, from the company Mick founded.</p><a class="link-arrow push" href={LINKS.tia} rel="noopener">Visit The Intelligent Agent</a></div>
-      </div>
+      <ol class="ed-list">
+        {steps.map((x, i) => (
+          <li class="rv" style={`--d:${i}`}>
+            <div class="ed-list-row">
+              <span class="ed-list-i">{x.n}</span>
+              <span class="ed-list-t"><strong>{x.t}</strong><span>{x.d}</span></span>
+              <span></span>
+            </div>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
-  <section class="section bg-navy" id="talk" style="scroll-margin-top:80px">
-    <div class="narrow stack-lg" style="max-width:920px">
-      <div class="stack" style="text-align:center;align-items:center">
-        <p class="eyebrow">Get your team AI-ready</p>
-        <h2>Where is your team with AI?</h2>
-        <p class="lede">Tell us where you are. Mick's team will come back with the right next step: a keynote, a working session, or a straight answer.</p>
+  <!-- 03 Three ways -->
+  <section id="ways" class="ed-ch ed-ch-dark">
+    <div class="wrap">
+      <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>03</p>
+      <h2 class="ed-h rv">Three ways <em>in.</em></h2>
+      <ol class="ai-ways">
+        {ways.map((w, i) => (
+          <li class="rv" style={`--d:${i}`}>
+            <a href={w.href} rel={w.ext ? 'noopener' : undefined}>
+              <span class="ai-way-tag">{w.tag}</span>
+              <strong>{w.t}</strong>
+              <span class="ai-way-d">{w.d}</span>
+              <span class="ai-way-go">{w.cta} <span aria-hidden="true">→</span></span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- Talk -->
+  <section id="talk" class="ed-close">
+    <div class="wrap">
+      <div class="ed-close-head">
+        <p class="ed-dateline rv">Get your team AI-ready</p>
+        <h2 class="rv" style="margin-top:18px">Where is your team <em>with AI?</em></h2>
+        <p class="ed-sub rv">Tell us where you are. Mick's team will come back with the right next step: a keynote, a working session, or a straight answer.</p>
       </div>
-      <div class="form-box">
+      <div class="ed-glass rv ai-form">
         <CrmForm form="ai_readiness" submit="Send" doneTitle="Got it." doneText="Mick's team will review where you are and come back with a recommended next step.">
           <Field name="first_name" label="First name" required autocomplete="given-name" />
           <Field name="last_name" label="Last name" required autocomplete="family-name" />
@@ -92,4 +137,39 @@ const steps = [
       </div>
     </div>
   </section>
+</div>
 </Base>
+
+<style>
+  .ai-hero-grid{grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr)}
+  .ai .ed-hero h1{font-size:clamp(46px,5.8vw,88px)}
+  .ai-video{scroll-margin-top:100px;border-radius:20px;overflow:hidden;box-shadow:0 60px 110px -50px rgba(0,0,0,1),0 0 0 1px rgba(217,164,60,.22)}
+  .ai-video :global(.media){border-radius:0}
+  .ai-vow{margin-bottom:clamp(72px,9vw,128px)}
+  .ai .ed-two-head{position:static}
+  .ai-parts{list-style:none;margin:clamp(0px,4vw,64px) 0 0;padding:0;border-top:1px solid rgba(250,250,247,.1)}
+  .ai-parts li{display:grid;grid-template-columns:40px minmax(0,1fr);column-gap:18px;row-gap:8px;padding:22px 0;border-bottom:1px solid rgba(250,250,247,.1)}
+  .ai-part-n{grid-row:span 2;font-family:var(--display);font-size:18px;color:rgba(250,250,247,.4);padding-top:10px}
+  .ai-parts strong{font-family:var(--display);font-weight:400;font-size:clamp(40px,4.4vw,68px);line-height:1;text-transform:uppercase;color:var(--bone)}
+  .ai-parts strong.gold{color:var(--gold)}
+  .ai-part-t{font-size:16.5px;line-height:1.6;color:var(--mist)}
+  .ai-ways{list-style:none;margin:clamp(48px,6vw,80px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));border-top:1px solid rgba(217,164,60,.35)}
+  .ai-ways li+li{border-left:1px solid rgba(250,250,247,.08)}
+  .ai-ways a{position:relative;height:100%;display:flex;flex-direction:column;gap:12px;padding:28px 28px 32px;color:inherit;text-decoration:none}
+  .ai-ways li:first-child a{padding-left:0}
+  .ai-ways a::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
+  .ai-ways a:hover::before{transform:scaleX(1)}
+  .ai-way-tag{font-size:11.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
+  .ai-ways strong{font-family:var(--display);font-weight:400;font-size:clamp(30px,2.8vw,42px);line-height:1;text-transform:uppercase;color:var(--bone)}
+  .ai-way-d{font-size:16.5px;line-height:1.6;color:var(--mist)}
+  .ai-way-go{margin-top:auto;padding-top:10px;font-size:15px;font-weight:700;color:var(--bone)}
+  .ai-way-go span{color:var(--gold);display:inline-block;transition:transform .35s ease}
+  .ai-ways a:hover .ai-way-go span{transform:translateX(5px)}
+  .ai-form{max-width:980px;margin:clamp(40px,5vw,64px) auto 0}
+  @media (max-width:960px){
+    .ai-hero-grid{grid-template-columns:1fr}
+    .ai-ways{grid-template-columns:1fr}
+    .ai-ways li+li{border-left:0;border-top:1px solid rgba(250,250,247,.08)}
+    .ai-ways a,.ai-ways li:first-child a{padding-left:0;padding-right:0}
+  }
+</style>
