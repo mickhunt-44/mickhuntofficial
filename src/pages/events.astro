@@ -1,50 +1,148 @@
 ---
 import Base from '../layouts/Base.astro';
 import Video from '../components/Video.astro';
+import EdMotion from '../components/EdMotion.astro';
 import { VIDEOS, LINKS } from '../lib/site.js';
 import { eventSchema } from '../lib/schema.js';
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Events', href: '/events' }];
+const lineup = [
+  { name: 'Daymond John', role: 'Shark Tank, FUBU', img: '/img/daymond-john.webp', pos: '50% 30%' },
+  { name: 'Robert Irvine', role: 'Chef and entrepreneur', img: '/img/robert-irvine.webp', pos: '72% 30%' },
+  { name: 'Chris Voss', role: 'Never Split the Difference', img: '/img/chris-voss.webp', pos: '52% 30%' },
+];
+const chapters = [
+  { id: 'lineup', n: '01', label: 'The lineup' },
+  { id: 'mission', n: '02', label: 'Why Greenville' },
+  { id: 'leadloud', n: '03', label: 'Lead Loud' },
+];
 ---
 <Base title="Events: Gravity Greenville and Lead Loud" description="Gravity Greenville, March 18 and 19, 2027 in Greenville, SC with Mick Hunt, Daymond John, Robert Irvine and Chris Voss. Plus a look back at Lead Loud." crumbs={crumbs} jsonld={[eventSchema()]}>
-  <section class="section" style="padding-top:56px">
-    <div class="wrap row">
-      <div class="stack" style="flex-grow:1.6">
-        <p class="eyebrow">Gravity Greenville · March 18 + 19, 2027</p>
-        <h1 style="font-size:clamp(46px,6vw,80px)">Greenville <span class="gold">has pull.</span></h1>
-        <p class="lede">Two days with Mick, Daymond John, Robert Irvine and Chris Voss, built for the founders, entrepreneurs and leaders of the Upstate. Innovation, AI, growth, success and failure, told by the people who lived it.</p>
-        <p class="lede">Gravity Greenville is a nonprofit with one mission: to be a hub that fuels businesses in the Greenville area and gives Upstate founders and leaders access they would not get anywhere else.</p>
-        <div class="grid" style="--min:140px;gap:12px" aria-label="Mick with the Gravity Greenville lineup">
-          <figure><img class="rounded" src="/img/daymond-john.webp" alt="Mick Hunt with Daymond John" loading="lazy" style="aspect-ratio:1;object-fit:cover;width:100%" /><figcaption>Daymond John</figcaption></figure>
-          <figure><img class="rounded" src="/img/robert-irvine.webp" alt="Mick Hunt with Robert Irvine" loading="lazy" style="aspect-ratio:1;object-fit:cover;width:100%" /><figcaption>Robert Irvine</figcaption></figure>
-          <figure><img class="rounded" src="/img/chris-voss.webp" alt="Mick Hunt with Chris Voss" loading="lazy" style="aspect-ratio:1;object-fit:cover;width:100%;object-position:52% 30%" /><figcaption>Chris Voss</figcaption></figure>
+<EdMotion chapters={chapters} railStart="lineup" />
+<div class="ed ev">
+
+  <!-- Opening -->
+  <header class="ed-hero ev-hero">
+    <div class="wrap ed-hero-grid ev-hero-grid">
+      <div class="ed-hero-copy">
+        <p class="ed-dateline rv">March 18 + 19, 2027 · Greenville, SC</p>
+        <h1 class="rv" style="--d:1">Greenville <em>has pull.</em></h1>
+        <p class="ed-hero-lede rv" style="--d:2">Two days with Mick, Daymond John, Robert Irvine and Chris Voss, built for the founders, entrepreneurs and leaders of the Upstate. Innovation, AI, growth, success and failure, told by the people who lived it.</p>
+        <div class="btn-row rv" style="--d:3">
+          <a class="btn btn-gold btn-lg" href={LINKS.gravity} rel="noopener">Get two-day passes</a>
+          <a class="btn btn-ghost btn-lg" href="#lineup">See the lineup</a>
         </div>
-        <div class="btn-row">
-          <a class="btn btn-gold btn-lg" href={LINKS.gravity} rel="noopener">Get passes at gravitygreenville.com</a>
-        </div>
+        <ul class="ev-days rv" style="--d:4">
+          <li><span>Innovation · AI · Growth</span><b>Put AI to work.</b></li>
+          <li><span>Leadership · Success · Failure</span><b>Leave with a plan.</b></li>
+        </ul>
       </div>
-      <div style="flex:0 1 320px;max-width:320px;margin:0 auto">
+      <div class="ev-trailer">
         <Video url={VIDEOS.gravityTrailer} still="/img/gravity-still.webp" alt="Gravity Greenville, March 18 and 19, 2027" title="Gravity Greenville trailer" ratio="9 / 16" eager />
       </div>
     </div>
-  </section>
-  <section class="section bg-navy">
-    <div class="wrap row">
-      <div style="flex-grow:1.3">
-        <Video url={VIDEOS.leadLoudRecap} still="/img/stage-gift.webp" alt="Mick Hunt on stage at Lead Loud with guests" title="Lead Loud recap" label="Lead Loud, Greenville" />
+  </header>
+
+  <!-- 01 Lineup -->
+  <section id="lineup" class="ed-ch ed-ch-dark">
+    <div class="wrap">
+      <div class="ev-head">
+        <div>
+          <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>01</p>
+          <h2 class="ed-h rv">Four names. <em>One room.</em></h2>
+        </div>
+        <p class="ed-sub rv" style="--d:1">Mick takes the stage alongside three of the people who opened doors for him.</p>
       </div>
-      <div class="stack">
-        <p class="eyebrow">Where it started</p>
-        <h2 style="font-size:clamp(34px,4vw,50px)">Lead Loud.</h2>
-        <p class="lede">Before Gravity, there was Lead Loud: a room in Greenville with Les Brown, Daymond John, Robert Irvine and Mick, and the leaders who came to learn from them. Gravity Greenville is what happens when a city asks for more.</p>
-        <a class="link-arrow" href="/frameworks/lead-loud">The Lead Loud framework</a>
+      <div class="ev-lineup">
+        {lineup.map((p, i) => (
+          <figure class="ev-person" style={`--d:${i}`}>
+            <div class="ev-person-img rv-clip"><img src={p.img} alt={'Mick Hunt with ' + p.name} loading="lazy" style={`object-position:${p.pos}`} /></div>
+            <figcaption class="rv" style={`--d:${i}`}><b>{p.name}</b><span>{p.role}</span></figcaption>
+          </figure>
+        ))}
       </div>
     </div>
   </section>
-  <section class="section">
-    <div class="narrow stack" style="text-align:center;align-items:center">
-      <p class="eyebrow">Want Mick at your event?</p>
-      <h2>Bring the standard to your stage.</h2>
-      <div class="btn-row" style="justify-content:center"><a class="btn btn-gold btn-lg" href="/speaking#book">Book Mick to Speak</a></div>
+
+  <!-- 02 Mission -->
+  <section id="mission" class="ed-ch ed-ch-warm">
+    <div class="wrap ed-two">
+      <div class="ed-two-head">
+        <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>02</p>
+        <h2 class="ed-h rv">Built for the <em>Upstate.</em></h2>
+      </div>
+      <div class="ed-prose">
+        <p class="rv ed-lead">Gravity Greenville is a nonprofit with one mission: to be a hub that fuels businesses in the Greenville area.</p>
+        <p class="rv">It gives Upstate founders and leaders access they would not get anywhere else. Bring a real business problem. Leave with a plan.</p>
+        <p class="rv"><a class="btn btn-gold btn-lg" href={LINKS.gravity} rel="noopener">Get passes at gravitygreenville.com</a></p>
+      </div>
     </div>
   </section>
+
+  <!-- 03 Lead Loud -->
+  <section id="leadloud" class="ed-ch ed-ch-navy">
+    <div class="wrap ev-ll">
+      <div class="ev-ll-video rv-clip">
+        <Video url={VIDEOS.leadLoudRecap} still="/img/leadloud-recap.webp" alt="Mick Hunt on stage at Lead Loud in Greenville" title="Lead Loud recap" label="Lead Loud, Greenville" />
+      </div>
+      <div>
+        <p class="ed-num rv" aria-hidden="true"><span>Where it started</span>03</p>
+        <h2 class="ed-h rv">Lead <em>Loud.</em></h2>
+        <p class="ed-sub rv">Before Gravity, there was Lead Loud: a room in Greenville with Les Brown, Daymond John, Robert Irvine and Mick, and the leaders who came to learn from them. Gravity Greenville is what happens when a city asks for more.</p>
+        <a class="link-arrow rv ev-ll-link" href="/frameworks/lead-loud">The Lead Loud framework</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Close -->
+  <section class="ed-close">
+    <div class="ed-narrow ed-close-head">
+      <p class="ed-dateline rv">Want Mick at your event?</p>
+      <h2 class="rv" style="margin-top:18px">Bring the standard <em>to your stage.</em></h2>
+      <div class="btn-row rv" style="margin-top:36px">
+        <a class="btn btn-gold btn-lg" href="/speaking#book">Book Mick to Speak</a>
+        <a class="btn btn-ghost btn-lg" href="/speaking">See the keynotes</a>
+      </div>
+    </div>
+  </section>
+</div>
 </Base>
+
+<style>
+  .ev-hero{background:radial-gradient(700px 560px at 80% 45%,rgba(217,164,60,.14),transparent 70%)}
+  .ev-hero-grid{grid-template-columns:minmax(0,1.4fr) minmax(0,.6fr)}
+  .ev .ed-hero h1{font-size:clamp(60px,8vw,128px);line-height:.9}
+  .ev-days{list-style:none;margin:16px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));border-top:1px solid rgba(217,164,60,.3)}
+  .ev-days li{padding:20px 20px 0 0;display:flex;flex-direction:column;gap:8px}
+  .ev-days li+li{padding-left:24px;border-left:1px solid rgba(250,250,247,.08)}
+  .ev-days span{font-size:11.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:var(--gold)}
+  .ev-days b{font-family:var(--display);font-weight:400;font-size:clamp(26px,2.4vw,34px);text-transform:uppercase;color:var(--bone)}
+  .ev-trailer{max-width:330px;width:100%;margin-left:auto;border-radius:18px;overflow:hidden;box-shadow:0 60px 110px -50px rgba(0,0,0,1),0 0 0 1px rgba(217,164,60,.2)}
+  .ev-trailer :global(.media){border-radius:0}
+
+  .ev-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:clamp(24px,5vw,80px);align-items:end}
+  .ev-head .ed-sub{margin:0 0 8px}
+  .ev-lineup{margin-top:clamp(56px,7vw,96px);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+  .ev-person{margin:0}
+  .ev-person-img{aspect-ratio:4/5;border-radius:18px;overflow:hidden;background:#111;box-shadow:0 40px 70px -40px rgba(0,0,0,.95)}
+  .ev-person-img img{width:100%;height:100%;object-fit:cover;transition:transform .9s cubic-bezier(.2,.7,.2,1)}
+  .ev-person:hover img{transform:scale(1.04)}
+  .ev-person figcaption{margin-top:18px;display:flex;flex-direction:column;gap:4px}
+  .ev-person b{font-family:var(--display);font-weight:400;font-size:clamp(30px,3vw,44px);line-height:1;text-transform:uppercase;color:var(--bone)}
+  .ev-person span{font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)}
+
+  .ev-ll{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(32px,6vw,96px);align-items:center}
+  .ev-ll-video{border-radius:18px;overflow:hidden;box-shadow:0 50px 90px -45px rgba(0,0,0,.95)}
+  .ev-ll-video :global(.media){border-radius:0}
+  .ev-ll-link{display:inline-flex;margin-top:24px}
+
+  @media (max-width:960px){
+    .ev-hero-grid,.ev-head,.ev-ll{grid-template-columns:1fr}
+    .ev-trailer{margin:0 auto}
+    .ev-lineup{grid-template-columns:1fr}
+    .ev-person-img{aspect-ratio:4/3}
+  }
+  @media (max-width:560px){
+    .ev-days{grid-template-columns:1fr}
+    .ev-days li+li{padding-left:0;border-left:0}
+  }
+</style>

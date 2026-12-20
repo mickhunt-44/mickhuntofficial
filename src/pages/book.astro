@@ -1,8 +1,8 @@
 ---
 import Base from '../layouts/Base.astro';
-import CtaBand from '../components/CtaBand.astro';
 import Field from '../components/Field.astro';
 import CrmForm from '../components/CrmForm.astro';
+import EdMotion from '../components/EdMotion.astro';
 import { LINKS } from '../lib/site.js';
 import { bookSchema } from '../lib/schema.js';
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Book', href: '/book' }];
@@ -12,46 +12,89 @@ const inside = [
   { t: 'Real frameworks, real stories', d: 'The tools Mick built leading teams of 30 to more than 1,000 people, with the stories behind them.' },
   { t: 'Foreword by Les Brown', d: 'The man who trained Mick, named The MICK Factor, and called him "The Chosen One."' },
 ];
+const chapters = [
+  { id: 'inside', n: '01', label: 'Inside the book' },
+  { id: 'foreword', n: '02', label: 'The foreword' },
+  { id: 'bulk', n: '03', label: 'Bulk orders' },
+];
 ---
 <Base title="How to Be a Good Leader When You've Never Had One" description="The USA TODAY bestseller by Mick Hunt (Wiley, 2025), with a foreword by Les Brown. The blueprint for modern leadership, for leaders who never had one." crumbs={crumbs} jsonld={[bookSchema()]} type="book">
-  <section class="section" style="padding-top:56px">
-    <div class="wrap row">
-      <div style="flex:0 1 380px;max-width:380px;margin:0 auto">
-        <img src="/img/book-cover.webp" alt="How to Be a Good Leader When You've Never Had One, by Mick Hunt, foreword by Les Brown" width="579" height="866" style="width:100%;height:auto;border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.5)" fetchpriority="high" />
-      </div>
-      <div class="stack" style="flex-grow:1.4">
-        <p class="eyebrow">USA TODAY bestseller · Wiley, 2025</p>
-        <h1 style="font-size:clamp(42px,5.4vw,70px)">How to Be a Good Leader <span class="gold">When You've Never Had One</span></h1>
-        <p class="lede">The blueprint for modern leadership. For every leader who got the title before anyone showed them the job.</p>
-        <div class="btn-row">
+<EdMotion chapters={chapters} railStart="inside" />
+<div class="ed bk">
+
+  <!-- Opening -->
+  <header class="ed-hero bk-hero">
+    <div class="wrap ed-hero-grid bk-hero-grid">
+      <div class="ed-hero-copy">
+        <p class="ed-dateline rv">USA TODAY bestseller · Wiley, 2025</p>
+        <h1 class="rv" style="--d:1">How to Be a Good Leader <em>When You've Never Had One</em></h1>
+        <p class="ed-hero-lede rv" style="--d:2">The blueprint for modern leadership. For every leader who got the title before anyone showed them the job.</p>
+        <div class="btn-row rv" style="--d:3">
           <a class="btn btn-gold btn-lg" href={LINKS.book} rel="noopener">Get the book</a>
           <a class="btn btn-ghost btn-lg" href="#bulk">Bulk orders for your team</a>
         </div>
-        <p class="small muted">Foreword by Les Brown.</p>
+        <p class="bk-fw rv" style="--d:4">Foreword by <b>Les Brown</b>.</p>
       </div>
+      <div class="bk-cover-stage">
+        <img class="bk-cover" src="/img/book-cover.webp" alt="How to Be a Good Leader When You've Never Had One, by Mick Hunt, foreword by Les Brown" width="579" height="866" fetchpriority="high" />
+      </div>
+    </div>
+  </header>
+
+  <!-- Vow -->
+  <section class="ed-ch ed-ch-navy bk-vow-ch" aria-label="The promise of the book">
+    <div class="ed-vow">
+      <p data-words>You are not behind. You just never had the blueprint.</p>
     </div>
   </section>
 
-  <section class="section bg-navy">
-    <div class="wrap stack-lg">
-      <div class="stack" style="max-width:760px">
-        <p class="eyebrow">Inside the book</p>
-        <h2>You are not behind. <span class="gold">You just never had the blueprint.</span></h2>
+  <!-- 01 Inside -->
+  <section id="inside" class="ed-ch ed-ch-dark">
+    <div class="wrap ed-two">
+      <div class="ed-two-head">
+        <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>01</p>
+        <h2 class="ed-h rv">Inside <em>the book.</em></h2>
+        <p class="ed-sub rv">Not theory from a corner office. The playbook Mick wished someone had handed him.</p>
       </div>
-      <div class="grid" style="--min:250px">{inside.map((i) => <div class="card"><h3>{i.t}</h3><p>{i.d}</p></div>)}</div>
+      <ol class="ed-list">
+        {inside.map((x, i) => (
+          <li class="rv" style={`--d:${i}`}>
+            <div class="ed-list-row">
+              <span class="ed-list-i">{String(i + 1).padStart(2, '0')}</span>
+              <span class="ed-list-t"><strong>{x.t}</strong><span>{x.d}</span></span>
+              <span></span>
+            </div>
+          </li>
+        ))}
+      </ol>
     </div>
   </section>
 
-  <section class="section">
-    <div class="wrap row">
-      <figure>
-        <img class="rounded" src="/img/les-brown-book.webp" alt="Les Brown and Mick Hunt holding the book at Lead Loud" loading="lazy" style="width:100%;aspect-ratio:7/6;object-fit:cover" />
-        <figcaption>Les Brown and Mick at Lead Loud.</figcaption>
+  <!-- 02 Foreword -->
+  <section id="foreword" class="ed-ch ed-ch-warm">
+    <div class="wrap bk-fw-grid">
+      <figure class="bk-fw-photo rv-clip">
+        <img src="/img/les-brown-book.webp" alt="Les Brown and Mick Hunt holding the book at Lead Loud" loading="lazy" />
+        <span class="bk-shade" aria-hidden="true"></span>
       </figure>
-      <div class="stack" id="bulk" style="scroll-margin-top:100px">
-        <p class="eyebrow">Bulk orders and book-plus-keynote</p>
-        <h2 style="font-size:clamp(32px,3.6vw,44px)">Put the book in every leader's hands.</h2>
-        <p class="lede">Ordering for a team, a conference or a leadership program? Tell us how many. Pair it with a keynote or the Leadership Foundations program and every participant gets a copy.</p>
+      <div class="bk-fw-copy">
+        <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>02</p>
+        <h2 class="ed-h rv">The man who called him <em>"The Chosen One."</em></h2>
+        <p class="ed-sub rv">Les Brown trained Mick, named The MICK Factor, and wrote the foreword. Here they are at Lead Loud in Greenville, book in hand.</p>
+        <a class="link-arrow rv" href="/about#men">The men who shaped Mick</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Bulk -->
+  <section id="bulk" class="ed-ch ed-ch-dark">
+    <div class="wrap ed-two">
+      <div class="ed-two-head">
+        <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>03</p>
+        <h2 class="ed-h rv">Put the book in <em>every leader's hands.</em></h2>
+        <p class="ed-sub rv">Ordering for a team, a conference or a leadership program? Tell us how many. Pair it with a keynote or the Leadership Foundations program and every participant gets a copy.</p>
+      </div>
+      <div class="ed-glass rv bk-form">
         <CrmForm form="general" submit="Ask about bulk orders" extra={{ topic: 'Bulk book order' }} doneTitle="Thank you." doneText="Mick's team will follow up about your bulk order.">
           <Field name="name" label="Name" required autocomplete="name" />
           <Field name="email" label="Email" type="email" required autocomplete="email" />
@@ -62,5 +105,48 @@ const inside = [
       </div>
     </div>
   </section>
-  <CtaBand title="Bring the book" gold="to the stage." text="Every keynote can include signed books for your audience." />
+
+  <!-- Close -->
+  <section class="ed-close">
+    <div class="ed-narrow ed-close-head">
+      <h2 class="rv">Bring the book <em>to the stage.</em></h2>
+      <p class="ed-sub rv">Every keynote can include signed books for your audience.</p>
+      <div class="btn-row rv" style="margin-top:36px">
+        <a class="btn btn-gold btn-lg" href="/speaking#book">Book Mick to Speak</a>
+        <a class="btn btn-ghost btn-lg" href={LINKS.book} rel="noopener">Get your copy</a>
+      </div>
+    </div>
+  </section>
+</div>
 </Base>
+
+<style>
+  .bk-hero{background:radial-gradient(640px 520px at 76% 52%,rgba(217,164,60,.18),transparent 70%)}
+  .bk-hero-grid{grid-template-columns:minmax(0,1.2fr) minmax(0,.8fr)}
+  .bk .ed-hero h1{font-size:clamp(44px,5.4vw,80px);line-height:.95}
+  .bk .ed-hero h1 em{display:block}
+  .bk-fw{margin:0;font-size:15px;color:rgba(250,250,247,.62)}
+  .bk-fw b{color:var(--bone)}
+  .bk-cover-stage{display:grid;place-items:center;perspective:1400px;padding:24px 0}
+  .bk-cover{width:min(360px,100%);height:auto;border-radius:4px 10px 10px 4px;box-shadow:-18px 30px 60px -20px rgba(0,0,0,.95),inset 4px 0 0 rgba(255,255,255,.08);transform:rotateY(-16deg) rotateX(3deg);transition:transform 1s cubic-bezier(.2,.7,.2,1);animation:bk-in 1.8s cubic-bezier(.2,.7,.2,1) both}
+  .bk-cover-stage:hover .bk-cover{transform:rotateY(-4deg) rotateX(0)}
+  @keyframes bk-in{from{opacity:0;transform:rotateY(-40deg) rotateX(6deg) translateY(30px)}to{opacity:1;transform:rotateY(-16deg) rotateX(3deg)}}
+
+  .bk-vow-ch{padding:clamp(88px,11vw,150px) 0}
+
+  .bk-fw-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+  .bk-fw-photo{position:relative;margin:0;aspect-ratio:1/1;border-radius:20px;overflow:hidden;box-shadow:0 50px 90px -45px rgba(0,0,0,.95)}
+  .bk-fw-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 85%;filter:saturate(.75)}
+  .bk-shade{position:absolute;inset:0;z-index:2;background:linear-gradient(180deg,rgba(10,14,26,.92) 0,rgba(10,14,26,.7) 34%,rgba(10,14,26,.15) 62%,transparent 75%),radial-gradient(120% 90% at 50% 75%,transparent 55%,rgba(10,14,26,.6));pointer-events:none}
+  .bk-fw-copy .ed-h{max-width:15ch}
+  .bk-fw-copy .link-arrow{display:inline-flex;margin-top:24px}
+
+  .bk-form{margin-top:clamp(0px,4vw,64px)}
+
+  @media (max-width:960px){
+    .bk-hero-grid,.bk-fw-grid{grid-template-columns:1fr}
+    .bk-cover-stage{order:-1}
+    .bk-cover{width:min(240px,64vw)}
+  }
+  @media (prefers-reduced-motion:reduce){.bk-cover{animation:none}}
+</style>

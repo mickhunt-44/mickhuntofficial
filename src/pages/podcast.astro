@@ -2,51 +2,135 @@
 import Base from '../layouts/Base.astro';
 import Field from '../components/Field.astro';
 import CrmForm from '../components/CrmForm.astro';
+import EdMotion from '../components/EdMotion.astro';
 import { LINKS } from '../lib/site.js';
 import { podcastSchema } from '../lib/schema.js';
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Podcast', href: '/podcast' }];
 const guests = ['Les Brown', 'Gary Vee', 'Daymond John', "Kevin O'Leary", 'Robert Irvine'];
+const platforms = [
+  { href: LINKS.apple, t: 'Apple Podcasts', s: 'Subscribe and never miss an episode.' },
+  { href: LINKS.spotify, t: 'Spotify', s: 'Listen on the go, follow the show.' },
+  { href: LINKS.youtube, t: 'YouTube', s: 'Watch the full conversations, faces and all.' },
+];
+const chapters = [
+  { id: 'guests', n: '01', label: 'The guests' },
+  { id: 'room', n: '02', label: 'The room' },
+  { id: 'listen', n: '03', label: 'Listen' },
+  { id: 'partners', n: '04', label: 'Partners' },
+  { id: 'guest', n: '', label: 'Be a guest' },
+];
 ---
 <Base title="Mick Unplugged Podcast" description="Mick Unplugged is the Signal Award-winning podcast hosted by Mick Hunt, with 1M+ monthly listens. Raw conversations with Les Brown, Gary Vee, Daymond John and more." crumbs={crumbs} jsonld={[podcastSchema()]}>
-  <section class="section" style="padding-top:56px">
-    <div class="wrap row">
-      <div style="flex:0 1 420px;max-width:420px;margin:0 auto">
-        <img class="rounded" src="/img/podcast-cover.webp" alt="Mick Unplugged podcast cover" width="700" height="700" style="width:100%;height:auto" fetchpriority="high" />
+<EdMotion chapters={chapters} railStart="guests" />
+<div class="ed pc">
+
+  <!-- Opening -->
+  <header class="ed-hero">
+    <div class="wrap ed-hero-grid pc-hero-grid">
+      <div class="ed-hero-copy">
+        <p class="pc-onair rv"><span class="pc-dot" aria-hidden="true"></span>Signal Award winner · 1M+ monthly listens</p>
+        <h1 class="rv" style="--d:1">Mick <em>Unplugged.</em></h1>
+        <p class="ed-hero-lede rv" style="--d:2">Raw, unfiltered conversations with the people who built something real. No scripts, no polish, just the truth about what it took.</p>
+        <div class="btn-row rv" style="--d:3">
+          <a class="btn btn-gold btn-lg" href={LINKS.apple} rel="noopener">Apple Podcasts</a>
+          <a class="btn btn-ghost btn-lg" href={LINKS.spotify} rel="noopener">Spotify</a>
+          <a class="btn btn-ghost btn-lg" href={LINKS.youtube} rel="noopener">YouTube</a>
+        </div>
+        <a class="link-arrow rv pc-apply" style="--d:4" href="#guest">Have a story worth telling? Apply to be a guest</a>
       </div>
-      <div class="stack" style="flex-grow:1.4">
-        <p class="eyebrow">Signal Award winner · 1M+ monthly listens</p>
-        <h1 style="font-size:clamp(46px,6vw,82px)">Mick <span class="gold">Unplugged.</span></h1>
-        <p class="lede">Raw, unfiltered conversations with the people who built something real. No scripts, no polish, just the truth about what it took.</p>
-        <p class="small" style="font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)">{guests.join(' · ')} · and 200+ more</p>
-        <div class="btn-row">
-          <a class="btn btn-gold" href={LINKS.apple} rel="noopener">Apple Podcasts</a>
-          <a class="btn btn-ghost" href={LINKS.spotify} rel="noopener">Spotify</a>
-          <a class="btn btn-ghost" href={LINKS.youtube} rel="noopener">YouTube</a>
+      <div class="pc-cover-wrap">
+        <div class="pc-wave" aria-hidden="true">{Array.from({ length: 28 }).map((_, i) => <span style={`--i:${i};height:${24 + ((i * 37) % 150)}px`}></span>)}</div>
+        <img class="pc-cover" src="/img/podcast-cover.webp" alt="Mick Unplugged podcast cover" width="700" height="700" fetchpriority="high" />
+      </div>
+    </div>
+  </header>
+
+  <!-- Proof -->
+  <section class="pc-proof" aria-label="Proof">
+    <div class="wrap">
+      <div class="ed-stats" style="--n:3">
+        <div class="ed-stat rv"><b data-count="1" data-suffix="M+">1M+</b><span>Monthly listens across Apple, Spotify and YouTube</span></div>
+        <div class="ed-stat rv" style="--d:1"><b data-count="200" data-suffix="+">200+</b><span>Guests who built something real</span></div>
+        <div class="ed-stat rv" style="--d:2"><b>Signal</b><span>Award winner</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 01 Guests -->
+  <section id="guests" class="ed-ch ed-ch-dark">
+    <div class="wrap">
+      <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>01</p>
+      <h2 class="ed-h rv">Who has sat <em>across the table.</em></h2>
+      <p class="pc-wall" aria-label={guests.join(', ') + ' and 200 more'}>
+        {guests.map((g, i) => <span class={'pc-name rv' + (i % 2 ? ' dim' : '')} style={`--d:${i}`} aria-hidden="true">{g}</span>)}
+        <span class="pc-name gold rv" style={`--d:${guests.length}`} aria-hidden="true">and 200+ more.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- 02 The room -->
+  <section id="room" class="ed-ch ed-ch-navy">
+    <div class="wrap ed-two pc-room">
+      <div class="ed-two-head">
+        <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>02</p>
+        <h2 class="ed-h rv">No scripts. <em>No polish.</em></h2>
+        <p class="ed-sub rv">The best answers come after the rehearsed ones run out. Mick keeps asking until the real story shows up: the failure, the bet, the moment it almost ended.</p>
+      </div>
+      <div class="pc-shots">
+        <figure class="pc-shot big rv-clip"><img src="/img/ai-mick-studio.webp" alt="Mick Hunt on the Mick Unplugged set" loading="lazy" style="object-position:50% 30%" /></figure>
+        <figure class="pc-shot rv-clip"><img src="/img/podcast-studio.webp" alt="Mick Hunt with a guest in the Mick Unplugged studio" loading="lazy" style="object-position:60% 35%" /></figure>
+        <p class="pc-cap rv">In the Mick Unplugged studio.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 Listen -->
+  <section id="listen" class="ed-ch ed-ch-dark">
+    <div class="wrap ed-two">
+      <div class="ed-two-head">
+        <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>03</p>
+        <h2 class="ed-h rv">Pick your <em>platform.</em></h2>
+        <p class="ed-sub rv">New conversations every week.</p>
+      </div>
+      <ol class="ed-list">
+        {platforms.map((p, i) => (
+          <li class="rv" style={`--d:${i}`}>
+            <a class="ed-list-row" href={p.href} rel="noopener">
+              <span class="ed-list-i">{String(i + 1).padStart(2, '0')}</span>
+              <span class="ed-list-t"><strong>{p.t}</strong><span>{p.s}</span></span>
+              <span class="ed-list-arrow" aria-hidden="true">↗</span>
+            </a>
+          </li>
+        ))}
+      </ol>
+    </div>
+  </section>
+
+  <!-- 04 Partners -->
+  <section id="partners" class="ed-ch ed-ch-warm">
+    <div class="wrap">
+      <div class="pc-partner ed-glass rv">
+        <div>
+          <p class="ed-num" aria-hidden="true"><span>Sponsors and partners</span>04</p>
+          <h2 class="ed-h">Put your brand in front of <em>leaders who act.</em></h2>
+        </div>
+        <div class="pc-partner-copy">
+          <p>Mick Unplugged reaches business owners, executives and ambitious leaders across Apple, Spotify and YouTube. Talk to us about sponsorships and brand partnerships.</p>
+          <a class="btn btn-gold btn-lg" href="/contact?topic=partnership">Partner with Mick Unplugged</a>
         </div>
       </div>
     </div>
   </section>
 
-  <section class="section bg-navy">
-    <div class="wrap row">
-      <figure><img class="rounded" src="/img/podcast-studio.webp" alt="Mick Hunt with a guest in the Mick Unplugged studio" loading="lazy" style="width:100%;aspect-ratio:3/2;object-fit:cover" /><figcaption>In the Mick Unplugged studio.</figcaption></figure>
-      <div class="stack">
-        <p class="eyebrow">Sponsors and partners</p>
-        <h2 style="font-size:clamp(32px,3.6vw,44px)">Put your brand in front of <span class="gold">leaders who act.</span></h2>
-        <p class="lede">Mick Unplugged reaches business owners, executives and ambitious leaders across Apple, Spotify and YouTube. Talk to us about sponsorships and brand partnerships.</p>
-        <div class="btn-row"><a class="btn btn-outline" href="/contact?topic=partnership">Partner with Mick Unplugged</a></div>
+  <!-- Be a guest -->
+  <section id="guest" class="ed-close">
+    <div class="wrap">
+      <div class="ed-close-head">
+        <p class="ed-dateline rv">Be a guest</p>
+        <h2 class="rv" style="margin-top:18px">Have a story <em>worth telling?</em></h2>
+        <p class="ed-sub rv">Mick looks for guests who built something real and will tell the truth about it. Every application is reviewed by the team.</p>
       </div>
-    </div>
-  </section>
-
-  <section class="section" id="guest" style="scroll-margin-top:80px">
-    <div class="narrow stack-lg" style="max-width:920px">
-      <div class="stack" style="text-align:center;align-items:center">
-        <p class="eyebrow">Be a guest</p>
-        <h2>Have a story worth telling?</h2>
-        <p class="lede" style="margin:0 auto">Mick looks for guests who built something real and will tell the truth about it. Every application is reviewed by the team.</p>
-      </div>
-      <div class="form-box">
+      <div class="ed-glass pc-form rv">
         <CrmForm form="podcast_guest" submit="Submit guest application" doneTitle="Application received." doneText="Thank you. The Mick Unplugged team reviews every application and will be in touch if it is a fit.">
           <Field name="submitter_role" label="I am" type="select" required full options={['The guest', 'A publicist or manager for the guest']} />
           <Field name="name" label="Guest full name" required autocomplete="name" />
@@ -65,4 +149,52 @@ const guests = ['Les Brown', 'Gary Vee', 'Daymond John', "Kevin O'Leary", 'Rober
       </div>
     </div>
   </section>
+</div>
 </Base>
+
+<style>
+  .pc-hero-grid{grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr)}
+  .pc .ed-hero h1{font-size:clamp(64px,9vw,140px);line-height:.88}
+  .pc-onair{margin:0;display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)}
+  .pc-dot{width:10px;height:10px;border-radius:50%;background:#E5484D;box-shadow:0 0 0 0 rgba(229,72,77,.6);animation:pc-pulse 2s ease-out infinite}
+  @keyframes pc-pulse{0%{box-shadow:0 0 0 0 rgba(229,72,77,.55)}70%{box-shadow:0 0 0 12px rgba(229,72,77,0)}100%{box-shadow:0 0 0 0 rgba(229,72,77,0)}}
+  .pc-apply{display:inline-flex;margin-top:4px}
+  .pc-cover-wrap{position:relative;display:grid;place-items:center;padding:40px 0}
+  .pc-cover{position:relative;z-index:1;width:min(440px,100%);height:auto;border-radius:18px;box-shadow:0 60px 110px -50px rgba(0,0,0,1),0 0 0 1px rgba(217,164,60,.25);transform:rotate(-2.5deg);animation:pc-in 1.6s cubic-bezier(.2,.7,.2,1) both}
+  @keyframes pc-in{from{opacity:0;transform:rotate(-8deg) translateY(30px) scale(.96)}to{opacity:1;transform:rotate(-2.5deg)}}
+  .pc-wave{position:absolute;left:-16%;right:-16%;top:50%;height:200px;transform:translateY(-50%);display:flex;align-items:center;justify-content:space-between;opacity:.55;mask-image:linear-gradient(90deg,transparent,#000 18%,#000 82%,transparent)}
+  .pc-wave span{width:5px;border-radius:3px;background:linear-gradient(180deg,var(--gold-hi),var(--gold-dark));animation:pc-bar 1.6s ease-in-out infinite alternate;animation-delay:calc(var(--i) * -97ms)}
+  @keyframes pc-bar{from{transform:scaleY(.35)}to{transform:scaleY(1)}}
+
+  .pc-proof{padding:0 0 clamp(64px,8vw,96px)}
+  .pc-proof .ed-stat b{white-space:nowrap}
+
+  .pc-wall{margin:clamp(48px,6vw,80px) 0 0;display:flex;flex-direction:column;font-family:var(--display);font-size:clamp(52px,8.4vw,136px);line-height:.98;text-transform:uppercase}
+  .pc-name{display:block;color:var(--bone)}
+  .pc-name.dim{color:rgba(250,250,247,.32)}
+  .pc-name.gold{color:var(--gold)}
+
+  .pc-shots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:clamp(0px,4vw,64px)}
+  .pc-shot{margin:0;border-radius:18px;overflow:hidden;box-shadow:0 40px 70px -40px rgba(0,0,0,.95);background:#111}
+  .pc-shot img{width:100%;height:100%;object-fit:cover;display:block}
+  .pc-shot.big{grid-column:1 / -1;aspect-ratio:16/9}
+  .pc-shot:not(.big){grid-column:2 / -1;aspect-ratio:3/2}
+  .pc-cap{grid-column:1 / 2;grid-row:2;align-self:end;margin:0;font-size:13px;line-height:1.5;color:rgba(250,250,247,.55)}
+
+  .pc-partner{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(28px,5vw,72px);align-items:end}
+  .pc-partner .ed-h{max-width:14ch}
+  .pc-partner-copy p{margin:0 0 28px;font-size:18px;line-height:1.7;color:var(--mist)}
+
+  .pc-form{max-width:980px;margin:clamp(40px,5vw,64px) auto 0}
+
+  @media (max-width:960px){
+    .pc-hero-grid,.pc-partner{grid-template-columns:1fr}
+    .pc-cover-wrap{order:-1;padding:8px 0 0}
+    .pc-cover{width:min(300px,78vw)}
+    .pc-wave{height:140px}
+    .pc-shots{grid-template-columns:1fr}
+    .pc-shot:not(.big){grid-column:1}
+    .pc-cap{grid-column:1;grid-row:auto}
+  }
+  @media (prefers-reduced-motion:reduce){.pc-dot,.pc-wave span,.pc-cover{animation:none}}
+</style>
