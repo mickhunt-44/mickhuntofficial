@@ -1,136 +1,183 @@
 ---
 import Base from '../layouts/Base.astro';
-import { STATS, CREDENTIALS, LINKS } from '../lib/site.js';
+import { CREDENTIALS, LINKS } from '../lib/site.js';
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'About', href: '/about' }];
 
-// The men who shaped him, in Mick's own words.
+// The page reads like a book: chapters of Mick's story, in his own words.
+const chapters = [
+  { id: 'promise', n: '01', label: 'The promise' },
+  { id: 'blueprint', n: '02', label: 'No blueprint' },
+  { id: 'lesson', n: '03', label: 'The lesson' },
+  { id: 'men', n: '04', label: 'The men who shaped me' },
+  { id: 'grounded', n: '05', label: 'Who keeps me grounded' },
+  { id: 'now', n: '06', label: 'What I am building' },
+  { id: 'because', n: '', label: 'Your BECAUSE' },
+];
+
 const mentors = [
+  {
+    name: 'Robert Irvine', role: 'Celebrity chef and entrepreneur',
+    img: '/img/robert-irvine.webp', pos: '55% 30%', alt: 'Mick Hunt with Robert Irvine',
+    pull: '"Mick, you have talent. But talent without discipline is just wasted potential."',
+    body: [
+      'Robert taught me about discipline. Real discipline. The kind that shows up at 4 AM when no one is watching. The kind that does the work even when you do not feel like it.',
+      'When he said it, it broke me open. I had been relying on talent my whole life. And it was not enough.',
+    ],
+    because: 'Because of Robert, I stopped making excuses. I started making results.',
+  },
   {
     name: 'Les Brown', role: 'Motivational speaker and author',
     img: '/img/les-brown-fireside.webp', pos: '50% 40%', alt: 'Les Brown and Mick Hunt on stage at Lead Loud',
+    pull: 'He called me "The Chosen One."',
     body: [
-      'Les trained me. He saw something in me before I could see it in myself. He named The MICK Factor, he called me "The Chosen One," and he wrote the foreword to my book.',
+      'Les trained me. He saw something in me before I could see it in myself. He named The MICK Factor, and he wrote the foreword to my book.',
       'I have hosted the Les Brown Power Tour. Standing on a stage next to the man who once trained me is a debt I will spend my life paying forward.',
     ],
     because: 'Because of Les, I stopped hiding my story. I started telling it.',
   },
   {
-    name: 'Robert Irvine', role: 'Celebrity chef and entrepreneur',
-    img: '/img/robert-irvine.webp', pos: '55% 30%', alt: 'Mick Hunt with Robert Irvine',
-    body: [
-      'Robert taught me about discipline. Real discipline. The kind that shows up at 4 AM when no one is watching. The kind that does the work even when you do not feel like it.',
-      'He looked at me one day and said, "Mick, you have talent. But talent without discipline is just wasted potential." That broke me open. Because I had been relying on talent my whole life. And it was not enough.',
-    ],
-    because: 'Because of Robert, I stopped making excuses. I started making results.',
-  },
-  {
     name: 'Daymond John', role: 'Shark Tank investor and FUBU founder',
     img: '/img/daymond-john.webp', pos: '50% 35%', alt: 'Mick Hunt with Daymond John',
+    pull: '"Mick, the people who make it are not the smartest. They are the ones who refuse to quit."',
     body: [
       'Daymond did not just teach me about business. He taught me about belief. He showed me what it looks like to build something from nothing when the world tells you that you do not belong.',
-      'He told me something I will never forget: "Mick, the people who make it are not the smartest. They are the ones who refuse to quit." That hit different. I had been trying to be the smartest when I should have been the most relentless.',
+      'That hit different. I had been trying to be the smartest when I should have been the most relentless.',
     ],
     because: 'Because of Daymond, I stopped asking for permission. I started taking my seat at the table.',
   },
   {
     name: 'Chris Voss', role: 'Former FBI lead hostage negotiator',
     img: '/img/chris-voss.webp', pos: '52% 30%', alt: 'Mick Hunt with Chris Voss',
+    pull: 'The most powerful weapon in any room is not your voice. It is your ability to listen.',
     body: [
-      'Chris taught me that the most powerful weapon in any room is not your voice. It is your ability to listen. He showed me that negotiation is not about winning. It is about understanding.',
+      'Chris showed me that negotiation is not about winning. It is about understanding.',
       'When I sat across from him, I realized I had spent years talking when I should have been listening. He gave me the tools to hear what people are really saying. That changed everything.',
     ],
     because: 'Because of Chris, I learned that silence is not weakness. It is strategy.',
   },
 ];
----
-<Base title="About Mick Hunt" description="Mick Hunt made a promise at ten years old to be the leader his family needed. No blueprint, then the right rooms: Les Brown, Robert Irvine, Daymond John and Chris Voss. This is his story." crumbs={crumbs}>
 
-  <!-- 1. Hero -->
-  <section class="about-hero">
-    <div class="wrap about-hero-grid">
-      <div class="about-hero-copy">
-        <p class="eyebrow">About Mick · December 24th, 1988</p>
-        <h1>I made a promise at <span class="gold">ten years old.</span></h1>
-        <p class="lede">That promise shaped everything I have become. Not because I wanted success. <strong>Because I needed to change my family's story.</strong></p>
-        <div class="btn-row">
+const building = [
+  { title: 'The Intelligent Agent', href: LINKS.tia, ext: true, text: 'An AI platform built for property and casualty insurance agencies. The leaders who understand AI lead the next decade. This is what that conviction looks like when it ships.' },
+  { title: 'How to Be a Good Leader When You\'ve Never Had One', href: '/book', text: 'A USA TODAY bestseller from Wiley, with a foreword by Les Brown. Written for the leader I used to be.' },
+  { title: 'Mick Unplugged', href: '/podcast', text: 'A Signal Award-winning podcast with more than a million monthly listens. Real conversations with people who built something from nothing.' },
+];
+---
+<Base title="About Mick Hunt" description="Mick Hunt made a promise at ten years old to be the leader his family needed. No blueprint, then the right rooms: Robert Irvine, Les Brown, Daymond John and Chris Voss. This is his story." crumbs={crumbs}>
+<script is:inline>
+  // Motion only when it can run and is wanted; without it, everything simply shows.
+  if (!window.matchMedia('(prefers-reduced-motion: reduce)').matches && 'IntersectionObserver' in window) document.documentElement.classList.add('ab-motion');
+</script>
+<div class="ab">
+
+  <nav class="ab-rail" aria-label="Chapters">
+    <span class="ab-rail-line" aria-hidden="true"><span class="ab-rail-fill"></span></span>
+    <ol>
+      {chapters.map((c) => <li><a href={'#' + c.id} data-ch={c.id}><span class="ab-rail-n">{c.n || '·'}</span><span class="ab-rail-l">{c.label}</span></a></li>)}
+    </ol>
+  </nav>
+
+  <!-- Opening -->
+  <header class="ab-hero">
+    <div class="wrap ab-hero-grid">
+      <div class="ab-hero-copy">
+        <p class="ab-dateline rv">December 24th, 1988</p>
+        <h1 class="rv" style="--d:1">I made a promise at <em>ten years old.</em></h1>
+        <p class="ab-hero-lede rv" style="--d:2">That promise shaped everything I have become. Not because I wanted success. Because I needed to change my family's story.</p>
+        <div class="btn-row rv" style="--d:3">
           <a class="btn btn-gold btn-lg" href="/speaking#book">Book Mick to Speak</a>
           <a class="btn btn-ghost btn-lg" href="/book">Read the book</a>
         </div>
-        <ul class="about-hero-proof" aria-label="At a glance">
-          <li><strong>25+ years</strong><span>leading teams of 30 to 1,000+</span></li>
-          <li><strong>USA TODAY</strong><span>bestselling author, Wiley 2025</span></li>
-          <li><strong>1M+</strong><span>monthly podcast listens</span></li>
-        </ul>
+        <dl class="ab-proof rv" style="--d:4">
+          <div><dt>25+ years</dt><dd>leading teams of 30 to 1,000+</dd></div>
+          <div><dt>USA TODAY</dt><dd>bestselling author, Wiley 2025</dd></div>
+          <div><dt>1M+</dt><dd>monthly podcast listens</dd></div>
+        </dl>
       </div>
-      <figure class="about-hero-photo">
+      <figure class="ab-hero-photo">
         <img src="/img/about-mick-black.webp" alt="Mick Hunt in black, MH monogram on the sleeve" width="1100" height="2200" fetchpriority="high" />
       </figure>
     </div>
-  </section>
+    <a class="ab-scroll" href="#promise" aria-label="Start the story"><span></span></a>
+  </header>
 
-  <!-- 2. My BECAUSE -->
-  <section class="section bg-navy">
-    <div class="narrow prose about-story">
-      <p class="eyebrow">My BECAUSE</p>
-      <p>I was ten years old when I made a decision that would shape the rest of my life. I looked at my mother. I looked at my sister. And I made a promise to myself.</p>
-      <p>I was going to be the one who showed them what happiness looked like. I was going to be the representation of what leadership looked like in a household where there was no blueprint for it.</p>
-      <p class="pull" style="color:var(--bone)">"I am going to be the leader <span class="gold">this family needs."</span></p>
-      <p>That promise became my BECAUSE. Not a goal. Not a dream. A burning responsibility that I carry in my bones to this day.</p>
-      <p>And later, when my brother came along, that responsibility only grew. Because now there was someone watching me. Someone who would learn what a man looks like by watching how I moved through the world.</p>
-      <p>That promise in my household translated to the classroom. It translated to the field. And eventually, it translated to the boardroom. Because leadership is not something you turn on and off. It is who you are.</p>
+  <!-- I. The promise -->
+  <section id="promise" class="ab-ch ab-ch-promise" data-chapter>
+    <div class="ab-narrow">
+      <p class="ab-num rv" aria-hidden="true"><span>Chapter</span>01</p>
+      <h2 class="ab-h rv">My BECAUSE</h2>
+      <div class="ab-prose">
+        <p class="rv">I was ten years old when I made a decision that would shape the rest of my life. I looked at my mother. I looked at my sister. And I made a promise to myself.</p>
+        <p class="rv">I was going to be the one who showed them what happiness looked like. I was going to be the representation of what leadership looked like in a household where there was no blueprint for it.</p>
+      </div>
+    </div>
+    <blockquote class="ab-vow">
+      <p class="ab-words" data-words>"I am going to be the leader this family needs."</p>
+    </blockquote>
+    <div class="ab-narrow ab-prose">
+      <p class="rv">That promise became my BECAUSE. Not a goal. Not a dream. A burning responsibility that I carry in my bones to this day.</p>
+      <p class="rv">And later, when my brother came along, that responsibility only grew. Because now there was someone watching me. Someone who would learn what a man looks like by watching how I moved through the world.</p>
+      <p class="rv">That promise in my household translated to the classroom. It translated to the field. And eventually, it translated to the boardroom. <strong>Because leadership is not something you turn on and off. It is who you are.</strong></p>
     </div>
   </section>
 
-  <!-- 3. No blueprint -->
-  <section class="section">
-    <div class="wrap about-split">
-      <div class="stack">
-        <p class="eyebrow">The truth about my journey</p>
-        <h2>I did not have <span class="gold">a blueprint.</span></h2>
+  <!-- II. No blueprint -->
+  <section id="blueprint" class="ab-ch ab-ch-dark" data-chapter>
+    <div class="wrap ab-two">
+      <div class="ab-two-head">
+        <p class="ab-num rv" aria-hidden="true"><span>Chapter</span>02</p>
+        <h2 class="ab-h rv">I did not have a blueprint.</h2>
       </div>
-      <div class="prose">
-        <p>There was no one in my life who showed me what a leader looked like. No father figure. No mentor. No roadmap.</p>
-        <p>I failed. A lot. I lost team members. I lost relationships. I lost years chasing the wrong things because I did not know any better.</p>
-        <p>There were nights I wanted to quit. Nights I questioned if the promise I made to my mother was too big for someone like me.</p>
-        <p>But I could not quit. Because every time I thought about giving up, I saw my mother's face. I saw my sister. I saw my brother. <strong>And I kept going.</strong></p>
+      <div class="ab-prose">
+        <p class="rv ab-lead">No father figure. No mentor. No roadmap.</p>
+        <p class="rv">I failed. A lot. I lost team members. I lost relationships. I lost years chasing the wrong things because I did not know any better.</p>
+        <p class="rv">There were nights I wanted to quit. Nights I questioned if the promise I made to my mother was too big for someone like me.</p>
+        <p class="rv">But I could not quit. Because every time I thought about giving up, I saw my mother's face. I saw my sister. I saw my brother.</p>
+        <p class="rv ab-kept">And I kept going.</p>
       </div>
     </div>
   </section>
 
-  <!-- 4. The loudest voice -->
-  <section class="section gold-band">
-    <div class="wrap about-split">
-      <div class="stack">
-        <p class="eyebrow">What the journey taught me</p>
-        <h2>The loudest voice in the room is <span class="gold">rarely the strongest.</span></h2>
-      </div>
-      <div class="prose">
-        <p>The world told me that leaders are loud. That success means showing everyone what you have. That winning means making sure everyone knows you won.</p>
-        <p>But the men who changed my life taught me something different. Real power is quiet. Real strength is choosing not to react. Real leadership is about who you become when no one is watching.</p>
-      </div>
-    </div>
+  <!-- III. The lesson -->
+  <section id="lesson" class="ab-ch ab-ch-lesson" data-chapter>
     <div class="wrap">
-      <p class="statement about-statement">I do not teach motivation. I teach transformation. <span class="dim">I do not inspire people to feel good.</span> <span class="gold">I equip them to become dangerous.</span></p>
+      <div class="ab-two">
+        <div class="ab-two-head">
+          <p class="ab-num rv" aria-hidden="true"><span>Chapter</span>03</p>
+          <h2 class="ab-h rv">The loudest voice in the room is rarely the strongest.</h2>
+        </div>
+        <div class="ab-prose">
+          <p class="rv">The world told me that leaders are loud. That success means showing everyone what you have. That winning means making sure everyone knows you won.</p>
+          <p class="rv">But the men who changed my life taught me something different. Real power is quiet. Real strength is choosing not to react. Real leadership is about who you become when no one is watching.</p>
+        </div>
+      </div>
+      <p class="ab-manifesto" aria-label="I do not teach motivation. I teach transformation. I do not inspire people to feel good. I equip them to become dangerous.">
+        <span class="ab-line rv" aria-hidden="true">I do not teach motivation.</span>
+        <span class="ab-line rv" style="--d:1" aria-hidden="true">I teach transformation.</span>
+        <span class="ab-line ab-dim rv" style="--d:2" aria-hidden="true">I do not inspire people to feel good.</span>
+        <span class="ab-line ab-gold rv" style="--d:3" aria-hidden="true">I equip them to become dangerous.</span>
+      </p>
     </div>
   </section>
 
-  <!-- 5. The men who shaped me -->
-  <section class="section">
-    <div class="wrap stack-lg">
-      <div class="stack" style="max-width:780px">
-        <p class="eyebrow">The men who shaped me</p>
-        <h2>I did not build this <span class="gold">alone.</span></h2>
-        <p class="lede">Remember when I said I had no blueprint? That was true. Until I found the men who would rewrite everything I thought I knew about leadership, success, and what it means to become the man you were meant to be.</p>
+  <!-- IV. The men who shaped me -->
+  <section id="men" class="ab-ch ab-ch-dark" data-chapter>
+    <div class="wrap">
+      <div class="ab-men-head">
+        <p class="ab-num rv" aria-hidden="true"><span>Chapter</span>04</p>
+        <h2 class="ab-h rv">The men who shaped me.</h2>
+        <p class="ab-sub rv">Remember when I said I had no blueprint? That was true. Until I found the men who would rewrite everything I thought I knew about leadership, success, and what it means to become the man you were meant to be.</p>
       </div>
-      <div class="mentors">
+      <div class="ab-men">
         {mentors.map((m, i) => (
-          <article class={'mentor' + (i % 2 ? ' flip' : '')}>
-            <figure class="mentor-photo"><img src={m.img} alt={m.alt} loading="lazy" style={`object-position:${m.pos}`} /></figure>
-            <div class="mentor-copy">
-              <p class="eyebrow">{m.role}</p>
-              <h3>{m.name}</h3>
-              {m.body.map((p) => <p>{p}</p>)}
-              <p class="mentor-because">{m.because}</p>
+          <article class={'ab-man' + (i % 2 ? ' flip' : '')}>
+            <figure class="ab-man-photo rv-clip"><img src={m.img} alt={m.alt} loading="lazy" style={`object-position:${m.pos}`} /></figure>
+            <div class="ab-man-copy">
+              <p class="ab-man-role rv"><span class="ab-man-i">{String(i + 1).padStart(2, '0')}</span>{m.role}</p>
+              <h3 class="rv">{m.name}</h3>
+              <p class="ab-man-pull rv">{m.pull}</p>
+              {m.body.map((p) => <p class="rv">{p}</p>)}
+              <p class="ab-man-because rv">{m.because}</p>
             </div>
           </article>
         ))}
@@ -138,125 +185,258 @@ const mentors = [
     </div>
   </section>
 
-  <!-- 6. Family -->
-  <section class="section bg-navy">
-    <div class="wrap about-split">
-      <figure class="about-family"><img src="/img/about-family.webp" alt="Mick Hunt with his family and Daymond John at Lead Loud" loading="lazy" width="1600" height="1067" /></figure>
-      <div class="stack">
-        <p class="eyebrow">Family meets purpose</p>
-        <h2>The people who keep me <span class="gold">grounded.</span></h2>
-        <p class="lede">My brother, my sister, my mother, my wife, and one of my greatest mentors. This is why I do what I do.</p>
-      </div>
+  <!-- V. Family -->
+  <section id="grounded" class="ab-family" data-chapter>
+    <figure class="ab-family-photo rv-clip">
+      <img src="/img/about-family.webp" alt="Mick Hunt with his family and Daymond John at Lead Loud" loading="lazy" width="1600" height="1067" />
+    </figure>
+    <div class="wrap ab-family-copy">
+      <p class="ab-num rv" aria-hidden="true"><span>Chapter</span>05</p>
+      <h2 class="ab-h rv">The people who keep me grounded.</h2>
+      <p class="ab-sub rv">My brother, my sister, my mother, my wife, and one of my greatest mentors. This is why I do what I do.</p>
     </div>
   </section>
 
-  <!-- 7. Building now -->
-  <section class="section">
-    <div class="wrap stack-lg">
-      <div class="stack" style="max-width:780px">
-        <p class="eyebrow">What I am building now</p>
-        <h2>Leaders <span class="gold">and AI.</span></h2>
+  <!-- VI. Now -->
+  <section id="now" class="ab-ch" data-chapter>
+    <div class="wrap">
+      <div class="ab-two">
+        <div class="ab-two-head">
+          <p class="ab-num rv" aria-hidden="true"><span>Chapter</span>06</p>
+          <h2 class="ab-h rv">What I am building now.</h2>
+          <p class="ab-sub rv">Two things: leaders, and AI that serves them.</p>
+        </div>
+        <ol class="ab-build">
+          {building.map((b, i) => (
+            <li class="rv" style={`--d:${i}`}>
+              <a href={b.href} rel={b.ext ? 'noopener' : undefined}>
+                <span class="ab-build-i">{String(i + 1).padStart(2, '0')}</span>
+                <span class="ab-build-t"><strong>{b.title}</strong><span>{b.text}</span></span>
+                <span class="ab-build-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ol>
       </div>
-      <div class="grid" style="--min:260px">
-        <a class="card" href={LINKS.tia} rel="noopener"><h3>The Intelligent Agent</h3><p>An AI platform built for property and casualty insurance agencies. The leaders who understand AI lead the next decade. This is what that conviction looks like when it ships.</p></a>
-        <a class="card" href="/book"><h3>The book</h3><p>How to Be a Good Leader When You've Never Had One. A USA TODAY bestseller from Wiley, with a foreword by Les Brown. Written for the leader I used to be.</p></a>
-        <a class="card" href="/podcast"><h3>Mick Unplugged</h3><p>A Signal Award-winning podcast with more than a million monthly listens. Real conversations with people who built something from nothing.</p></a>
+
+      <div class="ab-cause rv">
+        <span class="ab-cause-logo"><img src="/img/rif-logo.svg" alt="Robert Irvine Foundation" width="157" height="72" loading="lazy" /></span>
+        <div>
+          <p class="ab-cause-k">The cause I stand behind</p>
+          <p>Robert is more than a mentor. He is a friend who lives the truth that leadership is who you serve when no one is watching. I serve on the Robert Irvine Foundation council, and I stand behind its four pillars of Food, Wellness, Community and Financial Assistance, which support the military members, veterans, first responders and families who serve us first.</p>
+        </div>
+        <a class="btn btn-gold" href={LINKS.robertIrvineFoundation} rel="noopener">Support the Foundation</a>
       </div>
+
+      <ul class="ab-creds rv" aria-label="Recognition">{CREDENTIALS.map((c) => <li>{c}</li>)}</ul>
     </div>
   </section>
 
-  <!-- 8. Causes -->
-  <section class="section bg-navy">
-    <div class="wrap about-split">
-      <div class="stack">
-        <p class="eyebrow">Causes I stand behind</p>
-        <h2>Proud supporter of the <span class="gold">Robert Irvine Foundation.</span></h2>
-      </div>
-      <div class="prose">
-        <img src="/img/rif-logo.svg" alt="Robert Irvine Foundation" width="157" height="72" loading="lazy" class="rif-logo" />
-        <p>Robert is more than a mentor. He is a friend who lives the truth that leadership is who you serve when no one is watching. I serve on the foundation's council, and I stand behind its four pillars of Food, Wellness, Community and Financial Assistance, which support the military members, veterans, first responders and families who serve us first.</p>
-        <div class="btn-row"><a class="btn btn-gold" href={LINKS.robertIrvineFoundation} rel="noopener">Support the Foundation</a></div>
-      </div>
-    </div>
-  </section>
-
-  <!-- 9. Proof -->
-  <section class="section">
-    <div class="wrap stack-lg">
-      <div class="stats">{STATS.map((s) => <div class="stat"><div class="v">{s.value}</div><div class="l">{s.label}</div></div>)}</div>
-      <div class="creds">{CREDENTIALS.map((c) => <span>{c}</span>)}</div>
-    </div>
-  </section>
-
-  <!-- 10. Close -->
-  <section class="section gold-band">
-    <div class="narrow about-close">
-      <p class="eyebrow">Your story is not over</p>
-      <h2>What is your <span class="gold">BECAUSE?</span></h2>
-      <p class="lede">Who is the person you made a promise to? What is the weight you have been carrying? What is the legacy you want to leave behind?</p>
-      <p class="lede">That is what we are going to build. Not a business. Not a brand. A life that honors the promise you made.</p>
-      <blockquote class="about-letter">
-        <p>In case no one has told you today: I believe in you. I believe in your ability to change your story. And I believe your BECAUSE is waiting for you to finally honor it.</p>
-        <footer>With purpose,<br /><img src="/img/signature.webp" alt="Mick Hunt" class="about-signature" loading="lazy" onerror="this.replaceWith(document.createTextNode('Mick Hunt'))" /></footer>
-      </blockquote>
-      <div class="btn-row" style="justify-content:center">
+  <!-- Your BECAUSE -->
+  <section id="because" class="ab-close" data-chapter>
+    <div class="ab-narrow ab-close-in">
+      <h2 class="rv">What is your <em>BECAUSE?</em></h2>
+      <p class="ab-sub rv">Who is the person you made a promise to? What is the weight you have been carrying? What is the legacy you want to leave behind?</p>
+      <p class="ab-sub rv">That is what we are going to build. Not a business. Not a brand. A life that honors the promise you made.</p>
+      <figure class="ab-letter rv">
+        <blockquote><p>In case no one has told you today: I believe in you. I believe in your ability to change your story. And I believe your BECAUSE is waiting for you to finally honor it.</p></blockquote>
+        <figcaption>With purpose,<img src="/img/signature.webp" alt="Mick Hunt" loading="lazy" /></figcaption>
+      </figure>
+      <div class="btn-row rv">
         <a class="btn btn-gold btn-lg" href="/programs/power-circle#apply">Apply to the Power Circle</a>
         <a class="btn btn-ghost btn-lg" href="/speaking#book">Book Mick to Speak</a>
       </div>
     </div>
   </section>
+</div>
 </Base>
 
-<style>
-  .about-hero{position:relative;padding:48px 0 72px;overflow:hidden;background:radial-gradient(760px 520px at 78% 52%,rgba(217,164,60,.09),transparent 70%)}
-  .about-hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,72px);align-items:center}
-  .about-hero-copy{display:flex;flex-direction:column;gap:20px}
-  .about-hero-copy h1{font-size:clamp(46px,6.2vw,84px);line-height:.95;margin:0}
-  .about-hero-copy .lede{margin:0;max-width:36ch}
-  .about-hero-copy .lede strong{color:var(--bone)}
-  .about-hero-copy .btn-row{margin-top:8px}
-  .about-hero-proof{list-style:none;margin:16px 0 0;padding:20px 0 0;border-top:1px solid rgba(250,250,247,.1);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
-  .about-hero-proof li{display:flex;flex-direction:column;gap:4px}
-  .about-hero-proof strong{font-family:var(--display);font-weight:400;font-size:26px;letter-spacing:.01em;color:var(--gold);text-transform:uppercase}
-  .about-hero-proof span{font-size:14px;line-height:1.4;color:rgba(250,250,247,.7)}
-  .about-hero-photo{position:relative;margin:0;height:clamp(520px,76vh,760px);border-radius:24px;overflow:hidden;background:#1a1a1a;box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
-  .about-hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 6%}
-  .about-hero-photo::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(180deg,transparent,rgba(10,14,26,.55))}
+<script>
+  const root = document.documentElement;
+  if (root.classList.contains('ab-motion')) {
+    // Split the vow into words so it lands one word at a time.
+    document.querySelectorAll<HTMLElement>('[data-words]').forEach((el) => {
+      const words = (el.textContent || '').trim().split(/\s+/);
+      el.setAttribute('aria-label', el.textContent || '');
+      el.textContent = '';
+      words.forEach((w, i) => {
+        const s = document.createElement('span');
+        s.className = 'ab-w';
+        s.style.setProperty('--i', String(i));
+        s.setAttribute('aria-hidden', 'true');
+        s.textContent = w;
+        el.append(s, ' ');
+      });
+      el.classList.add('rv');
+    });
 
-  .about-story .pull{margin:36px 0}
-  .about-story p strong,.prose p strong{color:var(--bone)}
-  .about-split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
-  .about-split h2{font-size:clamp(36px,4.4vw,60px);line-height:1}
-  .about-statement{margin-top:64px;max-width:22ch}
-
-  .mentors{display:flex;flex-direction:column;gap:clamp(40px,6vw,80px)}
-  .mentor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
-  .mentor.flip .mentor-photo{order:2}
-  .mentor-photo{margin:0;aspect-ratio:4/3;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -36px rgba(0,0,0,.9)}
-  .mentor-photo img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
-  .mentor:hover .mentor-photo img{transform:scale(1.03)}
-  .mentor-copy{display:flex;flex-direction:column;gap:14px}
-  .mentor-copy h3{font-size:clamp(32px,3.4vw,46px);margin:0}
-  .mentor-copy p{margin:0;color:var(--mist);font-size:17px;line-height:1.65}
-  .mentor-copy .eyebrow{color:var(--gold)}
-  .mentor-because{margin-top:6px!important;padding-left:18px;border-left:3px solid var(--gold);color:var(--bone)!important;font-weight:600;font-size:18px!important}
-
-  .about-family{margin:0;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -36px rgba(0,0,0,.9)}
-  .about-family img{width:100%;height:auto}
-  .rif-logo{height:56px;width:auto;margin-bottom:8px;filter:brightness(0) invert(1);opacity:.9}
-
-  .about-close{text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
-  .about-close h2{font-size:clamp(44px,6vw,80px);margin:0}
-  .about-letter{margin:24px 0 8px;padding:28px 32px;border-radius:16px;background:rgba(10,14,26,.55);border:1px solid rgba(217,164,60,.3);font-style:italic;font-size:19px;line-height:1.6;color:var(--bone);max-width:640px}
-  .about-letter p{margin:0}
-  .about-letter footer{margin-top:16px;font-style:normal;font-size:15px;color:var(--mist)}
-  .about-signature{height:84px;width:auto;margin:6px auto 0}
-
-  @media (max-width:900px){
-    .about-hero-grid,.about-split,.mentor{grid-template-columns:1fr}
-    .about-hero-photo{order:-1;height:min(62vh,500px)}
-    .about-hero-copy .lede{max-width:none}
-    .mentor.flip .mentor-photo{order:0}
+    const seen = new IntersectionObserver((entries) => {
+      entries.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); seen.unobserve(e.target); } });
+    }, { rootMargin: '0px 0px -12% 0px', threshold: 0.12 });
+    document.querySelectorAll('.ab .rv, .ab .rv-clip').forEach((el) => seen.observe(el));
   }
-  @media (max-width:520px){.about-hero-proof{grid-template-columns:1fr}}
+
+  // Chapter rail: highlight where you are and fill the line as you read.
+  const links = new Map<string, HTMLElement>();
+  document.querySelectorAll<HTMLElement>('.ab-rail a').forEach((a) => links.set(a.dataset.ch || '', a));
+  const fill = document.querySelector<HTMLElement>('.ab-rail-fill');
+  const rail = document.querySelector<HTMLElement>('.ab-rail');
+  const story = document.getElementById('promise');
+  const onScroll = () => {
+    const sections = [...document.querySelectorAll<HTMLElement>('[data-chapter]')];
+    const mid = window.innerHeight * 0.4;
+    let current = sections[0]?.id;
+    for (const s of sections) if (s.getBoundingClientRect().top < mid) current = s.id;
+    links.forEach((a, id) => a.toggleAttribute('aria-current', id === current));
+    if (story && rail) rail.classList.toggle('show', story.getBoundingClientRect().top < window.innerHeight * 0.6);
+    if (fill) {
+      const doc = document.documentElement;
+      const start = story ? story.offsetTop - window.innerHeight * 0.4 : 0;
+      const p = Math.min(1, Math.max(0, (window.scrollY - start) / (doc.scrollHeight - window.innerHeight - start)));
+      fill.style.transform = `scaleY(${p})`;
+    }
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  onScroll();
+</script>
+
+<style>
+  .ab{--ease:cubic-bezier(.2,.7,.2,1);position:relative}
+  .ab em{font-style:normal;color:var(--gold)}
+
+  /* Motion: present by default, animated only when .ab-motion is set. */
+  :global(html.ab-motion) .ab .rv{opacity:0;transform:translateY(26px);transition:opacity .9s var(--ease),transform .9s var(--ease);transition-delay:calc(var(--d,0) * 110ms)}
+  :global(html.ab-motion) .ab .rv.in{opacity:1;transform:none}
+  :global(html.ab-motion) .ab .rv-clip img{clip-path:inset(0 0 100% 0);transform:scale(1.12);transition:clip-path 1.3s var(--ease),transform 1.8s var(--ease)}
+  :global(html.ab-motion) .ab .rv-clip.in img{clip-path:inset(0 0 0 0);transform:scale(1)}
+  :global(html.ab-motion) .ab [data-words].rv{opacity:1;transform:none}
+  :global(html.ab-motion) .ab .ab-w{display:inline-block;opacity:0;transform:translateY(.4em);filter:blur(6px);transition:opacity .7s var(--ease),transform .7s var(--ease),filter .7s var(--ease);transition-delay:calc(var(--i) * 90ms)}
+  :global(html.ab-motion) .ab [data-words].in .ab-w{opacity:1;transform:none;filter:none}
+
+  /* Chapter rail */
+  .ab-rail{position:fixed;left:28px;top:50%;transform:translateY(-50%);z-index:20;display:none;opacity:0;pointer-events:none;transition:opacity .4s ease}
+  .ab-rail.show{opacity:1;pointer-events:auto}
+  .ab-rail ol{list-style:none;margin:0;padding:0 0 0 18px;display:flex;flex-direction:column;gap:14px}
+  .ab-rail-line{position:absolute;left:0;top:4px;bottom:4px;width:2px;background:rgba(250,250,247,.12);border-radius:2px;overflow:hidden}
+  .ab-rail-fill{position:absolute;inset:0;background:var(--gold);transform-origin:top;transform:scaleY(0)}
+  .ab-rail a{display:flex;align-items:baseline;gap:10px;color:rgba(250,250,247,.45);font-size:12px;letter-spacing:.08em;text-transform:uppercase;text-decoration:none;transition:color .25s ease}
+  .ab-rail-n{font-family:var(--display);font-size:14px;min-width:24px}
+  .ab-rail-l{max-width:0;overflow:hidden;white-space:nowrap;transition:max-width .35s var(--ease)}
+  .ab-rail:hover .ab-rail-l{max-width:220px}
+  .ab-rail:hover{background:rgba(10,14,26,.86);backdrop-filter:blur(10px);border-radius:12px;padding:12px 14px 12px 0;margin-left:-0px}
+  .ab-rail a:hover,.ab-rail a[aria-current]{color:var(--gold)}
+  @media (min-width:1480px){.ab-rail{display:block}}
+
+  /* Opening */
+  .ab-hero{position:relative;padding:40px 0 96px;background:radial-gradient(760px 520px at 78% 50%,rgba(217,164,60,.09),transparent 70%)}
+  .ab-hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,80px);align-items:center}
+  .ab-hero-copy{display:flex;flex-direction:column;gap:22px}
+  .ab-dateline{margin:0;display:flex;align-items:center;gap:14px;font-size:13px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--gold)}
+  .ab-dateline::before{content:"";width:40px;height:1px;background:var(--gold)}
+  .ab-hero h1{margin:0;font-size:clamp(48px,6.4vw,92px);line-height:.92}
+  .ab-hero-lede{margin:0;max-width:30ch;font-size:clamp(19px,1.7vw,23px);line-height:1.5;color:var(--mist)}
+  .ab-proof{margin:18px 0 0;padding-top:22px;border-top:1px solid rgba(250,250,247,.1);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
+  .ab-proof dt{font-family:var(--display);font-size:26px;color:var(--gold);text-transform:uppercase}
+  .ab-proof dd{margin:4px 0 0;font-size:14px;line-height:1.4;color:rgba(250,250,247,.68)}
+  .ab-hero-photo{position:relative;margin:0;height:clamp(540px,78vh,780px);border-radius:24px;overflow:hidden;background:#161616;box-shadow:0 50px 90px -45px rgba(0,0,0,.95)}
+  .ab-hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 6%;animation:ab-settle 2.4s var(--ease) both}
+  .ab-hero-photo::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(180deg,transparent,rgba(10,14,26,.55))}
+  @keyframes ab-settle{from{transform:scale(1.08);opacity:.2}to{transform:scale(1);opacity:1}}
+  .ab-scroll{position:absolute;left:50%;bottom:28px;width:26px;height:42px;margin-left:-13px;border:1.5px solid rgba(250,250,247,.35);border-radius:14px}
+  .ab-scroll span{position:absolute;left:50%;top:8px;width:4px;height:8px;margin-left:-2px;border-radius:2px;background:var(--gold);animation:ab-cue 1.8s ease-in-out infinite}
+  @keyframes ab-cue{0%{opacity:0;transform:translateY(0)}40%{opacity:1}100%{opacity:0;transform:translateY(14px)}}
+
+  /* Chapters */
+  .ab-ch{position:relative;padding:clamp(96px,12vw,160px) 0}
+  .ab-ch-dark{background:linear-gradient(180deg,var(--midnight) 0,var(--ink) 18%,var(--ink) 82%,var(--midnight) 100%)}
+  .ab-ch-promise{background:linear-gradient(180deg,var(--midnight),var(--navy) 30%,var(--navy) 70%,var(--midnight))}
+  .ab-narrow{max-width:760px;margin:0 auto;padding:0 32px}
+  .ab-num{margin:0 0 14px;display:flex;align-items:flex-end;gap:14px;font-family:var(--display);font-size:clamp(64px,7vw,104px);line-height:.8;color:transparent;-webkit-text-stroke:1.5px rgba(217,164,60,.6)}
+  .ab-num span{font-family:var(--body);font-size:12px;font-weight:700;letter-spacing:.28em;text-transform:uppercase;color:var(--gold);-webkit-text-stroke:0;padding-bottom:8px;order:2}
+  .ab-h{margin:0;font-size:clamp(38px,4.8vw,68px);line-height:.98;max-width:16ch}
+  .ab-sub{margin:20px 0 0;font-size:clamp(18px,1.5vw,21px);line-height:1.6;color:var(--mist);max-width:56ch}
+  .ab-prose{margin-top:36px;font-size:19px;line-height:1.8;color:var(--mist)}
+  .ab-prose p{margin:0}
+  .ab-prose p+p{margin-top:1.15em}
+  .ab-prose strong{color:var(--bone)}
+  .ab-two{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(32px,6vw,96px);align-items:start}
+  .ab-two .ab-prose{margin-top:clamp(0px,4vw,64px)}
+  .ab-two-head{position:sticky;top:120px}
+  .ab-lead{font-size:clamp(24px,2.2vw,30px);line-height:1.3;color:var(--bone)}
+  .ab-kept{font-family:var(--display);font-size:clamp(34px,3.6vw,52px);line-height:1;text-transform:uppercase;color:var(--gold);margin-top:1.4em!important}
+
+  .ab-vow{margin:clamp(56px,8vw,96px) auto;padding:0 32px;max-width:1100px;text-align:center}
+  .ab-vow p{margin:0;font-family:var(--display);font-size:clamp(44px,6.6vw,100px);line-height:.98;text-transform:uppercase;color:var(--bone)}
+
+  .ab-ch-lesson{background:linear-gradient(180deg,var(--midnight) 0,#17120a 40%,#1d1608 70%,var(--midnight) 100%)}
+  .ab-manifesto{margin:clamp(72px,10vw,140px) 0 0;display:flex;flex-direction:column;font-family:var(--display);font-size:clamp(40px,6.2vw,96px);line-height:1;text-transform:uppercase}
+  .ab-line{display:block}
+  .ab-dim{color:rgba(250,250,247,.28)}
+  .ab-gold{color:var(--gold)}
+
+  /* The men */
+  .ab-men-head{max-width:820px}
+  .ab-men{margin-top:clamp(64px,8vw,112px);display:flex;flex-direction:column;gap:clamp(80px,10vw,140px)}
+  .ab-man{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:clamp(28px,5vw,80px);align-items:center}
+  .ab-man.flip .ab-man-photo{order:2}
+  .ab-man-photo{margin:0;aspect-ratio:5/4;border-radius:18px;overflow:hidden;box-shadow:0 40px 70px -40px rgba(0,0,0,.95)}
+  .ab-man-photo img{width:100%;height:100%;object-fit:cover}
+  .ab-man-copy{display:flex;flex-direction:column;gap:16px}
+  .ab-man-copy p{margin:0;font-size:17.5px;line-height:1.7;color:var(--mist)}
+  .ab-man-role{display:flex;align-items:center;gap:14px;font-size:12.5px!important;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)!important}
+  .ab-man-i{font-family:var(--display);font-size:15px;letter-spacing:0;color:rgba(250,250,247,.45)}
+  .ab-man-copy h3{margin:0;font-size:clamp(40px,4.4vw,64px);line-height:.95}
+  .ab-man-pull{font-size:clamp(21px,1.9vw,26px)!important;line-height:1.4!important;font-style:italic;color:var(--bone)!important;padding:4px 0 4px 22px;border-left:2px solid var(--gold)}
+  .ab-man-because{margin-top:8px!important;font-weight:700;color:var(--gold)!important;font-size:18px!important}
+
+  /* Family */
+  .ab-family{position:relative;padding:0 0 clamp(80px,10vw,128px)}
+  .ab-family-photo{margin:0 auto;max-width:1440px;height:clamp(420px,72vh,760px);overflow:hidden;border-radius:0}
+  .ab-family-photo img{width:100%;height:100%;object-fit:cover;object-position:50% 40%}
+    .ab-family-copy{position:relative;margin-top:-140px;max-width:1176px}
+  .ab-family-copy .ab-h,.ab-family-copy .ab-sub{text-shadow:0 2px 24px rgba(0,0,0,.6)}
+  .ab-family::before{content:"";position:absolute;left:0;right:0;top:calc(clamp(420px,72vh,760px) - 320px);height:320px;background:linear-gradient(180deg,transparent,var(--midnight));z-index:1;pointer-events:none}
+  .ab-family-copy{z-index:2}
+
+  /* Now */
+  .ab-build{list-style:none;margin:clamp(0px,4vw,64px) 0 0;padding:0;border-top:1px solid rgba(250,250,247,.1)}
+  .ab-build li{border-bottom:1px solid rgba(250,250,247,.1)}
+  .ab-build a{position:relative;display:grid;grid-template-columns:44px minmax(0,1fr) 28px;gap:18px;align-items:start;padding:28px 0;color:inherit;text-decoration:none}
+  .ab-build a::after{content:"";position:absolute;left:0;bottom:-1px;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .5s var(--ease)}
+  .ab-build a:hover::after,.ab-build a:focus-visible::after{transform:scaleX(1)}
+  .ab-build-i{font-family:var(--display);font-size:18px;color:var(--gold);padding-top:3px}
+  .ab-build-t{display:flex;flex-direction:column;gap:8px}
+  .ab-build-t strong{font-size:clamp(21px,1.9vw,26px);line-height:1.2;color:var(--bone)}
+  .ab-build-t span{font-size:16.5px;line-height:1.6;color:var(--mist)}
+  .ab-build-arrow{font-size:22px;color:var(--gold);transition:transform .35s var(--ease)}
+  .ab-build a:hover .ab-build-arrow{transform:translateX(6px)}
+  .ab-cause{margin-top:clamp(72px,9vw,120px);display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:clamp(20px,3vw,40px);align-items:center;padding:clamp(24px,3vw,36px);border-radius:20px;background:linear-gradient(120deg,rgba(255,255,255,.05),rgba(255,255,255,.015));border:1px solid rgba(250,250,247,.08)}
+  .ab-cause-logo{display:grid;place-items:center;width:150px;height:92px;border-radius:14px;background:#05070D;border:1px solid rgba(250,250,247,.08)}
+  .ab-cause-logo img{width:122px;height:auto}
+  .ab-cause p{margin:0;font-size:16.5px;line-height:1.65;color:var(--mist)}
+  .ab-cause-k{font-size:12.5px!important;font-weight:700;letter-spacing:.24em;text-transform:uppercase;color:var(--gold)!important;margin-bottom:8px!important}
+  .ab-creds{list-style:none;margin:48px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:10px 28px;font-size:12.5px;font-weight:700;letter-spacing:.18em;text-transform:uppercase;color:rgba(250,250,247,.5)}
+
+  /* Close */
+  .ab-close{position:relative;padding:clamp(110px,13vw,170px) 0;overflow:hidden;background:radial-gradient(900px 560px at 50% 40%,rgba(217,164,60,.16),transparent 70%),linear-gradient(180deg,var(--midnight),#120e06 60%,var(--midnight))}
+  .ab-close-in{text-align:center;display:flex;flex-direction:column;align-items:center}
+  .ab-close h2{margin:0;font-size:clamp(52px,7.4vw,112px);line-height:.92}
+  .ab-close .ab-sub{margin-left:auto;margin-right:auto}
+  .ab-letter{margin:48px 0 40px;max-width:620px}
+  .ab-letter blockquote{margin:0}
+  .ab-letter p{margin:0;font-size:clamp(20px,1.8vw,24px);line-height:1.55;font-style:italic;color:var(--bone)}
+  .ab-letter figcaption{margin-top:22px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:15px;color:var(--mist)}
+  .ab-letter img{height:96px;width:auto}
+  .ab-close .btn-row{justify-content:center}
+
+  @media (max-width:960px){
+    .ab-hero-grid,.ab-two,.ab-man{grid-template-columns:1fr}
+    .ab-hero-photo{order:-1;height:min(62vh,520px)}
+    .ab-two-head{position:static}
+    .ab-man.flip .ab-man-photo{order:0}
+    .ab-cause{grid-template-columns:1fr;justify-items:start}
+    .ab-family-copy{margin-top:-90px}
+  }
+  @media (max-width:560px){.ab-scroll{display:none}.ab-proof{grid-template-columns:1fr}.ab-narrow{padding:0 20px}.ab-vow{padding:0 20px}}
+  @media (prefers-reduced-motion:reduce){.ab-hero-photo img,.ab-scroll span{animation:none}}
 </style>
