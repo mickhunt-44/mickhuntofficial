@@ -1,23 +1,57 @@
 ---
 import Base from '../layouts/Base.astro';
-import CtaBand from '../components/CtaBand.astro';
 import { STATS, CREDENTIALS, LINKS } from '../lib/site.js';
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'About', href: '/about' }];
+
+// The men who shaped him, in Mick's own words.
 const mentors = [
-  { name: 'Les Brown', text: 'Trained Mick, named The MICK Factor, wrote the foreword to his book, and called him "The Chosen One." Mick has hosted the Les Brown Power Tour.' },
-  { name: 'Daymond John', text: 'Shark Tank investor and FUBU founder. Built a global brand out of his mother\'s house in Queens. His lesson anchors Beliefs in The B.E.D. Has Got to Go.' },
-  { name: 'Chris Voss', text: 'Former FBI lead international kidnapping negotiator. At his table, an excuse meant somebody did not come home.' },
-  { name: 'Robert Irvine', text: 'Chef, entrepreneur and Mick\'s best friend and accountability partner. Every decision should bring impact. Mick serves on the Robert Irvine Foundation council.' },
+  {
+    name: 'Les Brown', role: 'Motivational speaker and author',
+    img: '/img/les-brown-fireside.webp', pos: '50% 40%', alt: 'Les Brown and Mick Hunt on stage at Lead Loud',
+    body: [
+      'Les trained me. He saw something in me before I could see it in myself. He named The MICK Factor, he called me "The Chosen One," and he wrote the foreword to my book.',
+      'I have hosted the Les Brown Power Tour. Standing on a stage next to the man who once trained me is a debt I will spend my life paying forward.',
+    ],
+    because: 'Because of Les, I stopped hiding my story. I started telling it.',
+  },
+  {
+    name: 'Robert Irvine', role: 'Celebrity chef and entrepreneur',
+    img: '/img/robert-irvine.webp', pos: '55% 30%', alt: 'Mick Hunt with Robert Irvine',
+    body: [
+      'Robert taught me about discipline. Real discipline. The kind that shows up at 4 AM when no one is watching. The kind that does the work even when you do not feel like it.',
+      'He looked at me one day and said, "Mick, you have talent. But talent without discipline is just wasted potential." That broke me open. Because I had been relying on talent my whole life. And it was not enough.',
+    ],
+    because: 'Because of Robert, I stopped making excuses. I started making results.',
+  },
+  {
+    name: 'Daymond John', role: 'Shark Tank investor and FUBU founder',
+    img: '/img/daymond-john.webp', pos: '50% 35%', alt: 'Mick Hunt with Daymond John',
+    body: [
+      'Daymond did not just teach me about business. He taught me about belief. He showed me what it looks like to build something from nothing when the world tells you that you do not belong.',
+      'He told me something I will never forget: "Mick, the people who make it are not the smartest. They are the ones who refuse to quit." That hit different. I had been trying to be the smartest when I should have been the most relentless.',
+    ],
+    because: 'Because of Daymond, I stopped asking for permission. I started taking my seat at the table.',
+  },
+  {
+    name: 'Chris Voss', role: 'Former FBI lead hostage negotiator',
+    img: '/img/chris-voss.webp', pos: '52% 30%', alt: 'Mick Hunt with Chris Voss',
+    body: [
+      'Chris taught me that the most powerful weapon in any room is not your voice. It is your ability to listen. He showed me that negotiation is not about winning. It is about understanding.',
+      'When I sat across from him, I realized I had spent years talking when I should have been listening. He gave me the tools to hear what people are really saying. That changed everything.',
+    ],
+    because: 'Because of Chris, I learned that silence is not weakness. It is strategy.',
+  },
 ];
 ---
-<Base title="About Mick Hunt" description="Mick Hunt never had a leader to learn from. He became one: 25+ years leading teams, a USA TODAY bestselling book, an AI company and a podcast with 1M+ monthly listens." crumbs={crumbs}>
+<Base title="About Mick Hunt" description="Mick Hunt made a promise at ten years old to be the leader his family needed. No blueprint, then the right rooms: Les Brown, Robert Irvine, Daymond John and Chris Voss. This is his story." crumbs={crumbs}>
+
+  <!-- 1. Hero -->
   <section class="about-hero">
     <div class="wrap about-hero-grid">
       <div class="about-hero-copy">
-        <p class="eyebrow">About Mick</p>
-        <h1>December 24th, <span class="gold">1988.</span></h1>
-        <p class="lede">A ten-year-old boy sits on the edge of his bed, watching his mother cry. That night he makes her a promise: he is going to change her life.</p>
-        <p class="lede">Nobody handed him a blueprint. Nobody showed him how to lead. <strong>He decided anyway.</strong></p>
+        <p class="eyebrow">About Mick · December 24th, 1988</p>
+        <h1>I made a promise at <span class="gold">ten years old.</span></h1>
+        <p class="lede">That promise shaped everything I have become. Not because I wanted success. <strong>Because I needed to change my family's story.</strong></p>
         <div class="btn-row">
           <a class="btn btn-gold btn-lg" href="/speaking#book">Book Mick to Speak</a>
           <a class="btn btn-ghost btn-lg" href="/book">Read the book</a>
@@ -34,45 +68,143 @@ const mentors = [
     </div>
   </section>
 
+  <!-- 2. My BECAUSE -->
   <section class="section bg-navy">
-    <div class="narrow prose">
-      <p class="pull" style="color:var(--bone)">He never had a leader. <span class="gold">So he became one.</span></p>
-      <p>Mick Hunt spent more than 25 years leading teams, from groups of 30 to organizations of more than 1,000 people. He learned leadership the hard way: by doing it before anyone taught him, then by putting himself in rooms with people who had done it better.</p>
-      <p>Those rooms changed everything. Les Brown trained him. Daymond John, Chris Voss and Robert Irvine became mentors, and then friends. One dinner with the three of them, after they had all come off the same stage, turned into the most important mentoring session of his life. It is the story at the center of his keynote, <a href="/speaking#you-are-a-leader-regardless-of-title">You Are a Leader. Regardless of Title.</a></p>
-      <p>In 2025 Wiley published his book, <a href="/book">How to Be a Good Leader When You've Never Had One</a>, with a foreword by Les Brown. It became a USA TODAY bestseller. It was written for the leader he used to be: talented, ambitious, and figuring it out alone.</p>
-      <p>Today Mick builds two things: leaders and AI. He founded <a href={LINKS.tia} rel="noopener">The Intelligent Agent</a>, an AI platform for property and casualty insurance agencies. That work is why his message about AI is neither fear nor hype. He sees every day what the machine can do, and what it never will. That is <a href="/frameworks/the-human-standard">The Human Standard</a>.</p>
-      <p>He hosts <a href="/podcast">Mick Unplugged</a>, a Signal Award-winning podcast with more than a million monthly listens, and he is building <a href="/events">Gravity Greenville</a>, a nonprofit that brings world-class founders and leaders to the Upstate of South Carolina, where he lives. He is a proud UNC grad.</p>
-      <blockquote>Leadership is not a privilege. It's an obligation.</blockquote>
+    <div class="narrow prose about-story">
+      <p class="eyebrow">My BECAUSE</p>
+      <p>I was ten years old when I made a decision that would shape the rest of my life. I looked at my mother. I looked at my sister. And I made a promise to myself.</p>
+      <p>I was going to be the one who showed them what happiness looked like. I was going to be the representation of what leadership looked like in a household where there was no blueprint for it.</p>
+      <p class="pull" style="color:var(--bone)">"I am going to be the leader <span class="gold">this family needs."</span></p>
+      <p>That promise became my BECAUSE. Not a goal. Not a dream. A burning responsibility that I carry in my bones to this day.</p>
+      <p>And later, when my brother came along, that responsibility only grew. Because now there was someone watching me. Someone who would learn what a man looks like by watching how I moved through the world.</p>
+      <p>That promise in my household translated to the classroom. It translated to the field. And eventually, it translated to the boardroom. Because leadership is not something you turn on and off. It is who you are.</p>
     </div>
   </section>
 
+  <!-- 3. No blueprint -->
+  <section class="section">
+    <div class="wrap about-split">
+      <div class="stack">
+        <p class="eyebrow">The truth about my journey</p>
+        <h2>I did not have <span class="gold">a blueprint.</span></h2>
+      </div>
+      <div class="prose">
+        <p>There was no one in my life who showed me what a leader looked like. No father figure. No mentor. No roadmap.</p>
+        <p>I failed. A lot. I lost team members. I lost relationships. I lost years chasing the wrong things because I did not know any better.</p>
+        <p>There were nights I wanted to quit. Nights I questioned if the promise I made to my mother was too big for someone like me.</p>
+        <p>But I could not quit. Because every time I thought about giving up, I saw my mother's face. I saw my sister. I saw my brother. <strong>And I kept going.</strong></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. The loudest voice -->
+  <section class="section gold-band">
+    <div class="wrap about-split">
+      <div class="stack">
+        <p class="eyebrow">What the journey taught me</p>
+        <h2>The loudest voice in the room is <span class="gold">rarely the strongest.</span></h2>
+      </div>
+      <div class="prose">
+        <p>The world told me that leaders are loud. That success means showing everyone what you have. That winning means making sure everyone knows you won.</p>
+        <p>But the men who changed my life taught me something different. Real power is quiet. Real strength is choosing not to react. Real leadership is about who you become when no one is watching.</p>
+      </div>
+    </div>
+    <div class="wrap">
+      <p class="statement about-statement">I do not teach motivation. I teach transformation. <span class="dim">I do not inspire people to feel good.</span> <span class="gold">I equip them to become dangerous.</span></p>
+    </div>
+  </section>
+
+  <!-- 5. The men who shaped me -->
   <section class="section">
     <div class="wrap stack-lg">
-      <div class="stack" style="max-width:760px">
-        <p class="eyebrow">The people who shaped him</p>
-        <h2>No blueprint. <span class="gold">Then the right rooms.</span></h2>
+      <div class="stack" style="max-width:780px">
+        <p class="eyebrow">The men who shaped me</p>
+        <h2>I did not build this <span class="gold">alone.</span></h2>
+        <p class="lede">Remember when I said I had no blueprint? That was true. Until I found the men who would rewrite everything I thought I knew about leadership, success, and what it means to become the man you were meant to be.</p>
       </div>
-      <div class="grid" style="--min:260px">
-        {mentors.map((m) => <div class="card"><h3>{m.name}</h3><p>{m.text}</p></div>)}
-      </div>
-      <div class="grid" style="--min:230px">
-        <figure><img class="rounded" src="/img/les-brown-fireside.webp" alt="Les Brown speaking on stage beside Mick Hunt" loading="lazy" style="aspect-ratio:3/2;object-fit:cover;width:100%" /><figcaption>With Les Brown at Lead Loud</figcaption></figure>
-        <figure><img class="rounded" src="/img/daymond-john.webp" alt="Mick Hunt with Daymond John" loading="lazy" style="aspect-ratio:3/2;object-fit:cover;width:100%" /><figcaption>With Daymond John</figcaption></figure>
-        <figure><img class="rounded" src="/img/chris-voss.webp" alt="Mick Hunt with Chris Voss" loading="lazy" style="aspect-ratio:3/2;object-fit:cover;width:100%;object-position:50% 30%" /><figcaption>With Chris Voss</figcaption></figure>
-        <figure><img class="rounded" src="/img/robert-irvine.webp" alt="Mick Hunt with Robert Irvine" loading="lazy" style="aspect-ratio:3/2;object-fit:cover;width:100%" /><figcaption>With Robert Irvine</figcaption></figure>
+      <div class="mentors">
+        {mentors.map((m, i) => (
+          <article class={'mentor' + (i % 2 ? ' flip' : '')}>
+            <figure class="mentor-photo"><img src={m.img} alt={m.alt} loading="lazy" style={`object-position:${m.pos}`} /></figure>
+            <div class="mentor-copy">
+              <p class="eyebrow">{m.role}</p>
+              <h3>{m.name}</h3>
+              {m.body.map((p) => <p>{p}</p>)}
+              <p class="mentor-because">{m.because}</p>
+            </div>
+          </article>
+        ))}
       </div>
     </div>
   </section>
 
+  <!-- 6. Family -->
   <section class="section bg-navy">
+    <div class="wrap about-split">
+      <figure class="about-family"><img src="/img/about-family.webp" alt="Mick Hunt with his family and Daymond John at Lead Loud" loading="lazy" width="1600" height="1067" /></figure>
+      <div class="stack">
+        <p class="eyebrow">Family meets purpose</p>
+        <h2>The people who keep me <span class="gold">grounded.</span></h2>
+        <p class="lede">My brother, my sister, my mother, my wife, and one of my greatest mentors. This is why I do what I do.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Building now -->
+  <section class="section">
+    <div class="wrap stack-lg">
+      <div class="stack" style="max-width:780px">
+        <p class="eyebrow">What I am building now</p>
+        <h2>Leaders <span class="gold">and AI.</span></h2>
+      </div>
+      <div class="grid" style="--min:260px">
+        <a class="card" href={LINKS.tia} rel="noopener"><h3>The Intelligent Agent</h3><p>An AI platform built for property and casualty insurance agencies. The leaders who understand AI lead the next decade. This is what that conviction looks like when it ships.</p></a>
+        <a class="card" href="/book"><h3>The book</h3><p>How to Be a Good Leader When You've Never Had One. A USA TODAY bestseller from Wiley, with a foreword by Les Brown. Written for the leader I used to be.</p></a>
+        <a class="card" href="/podcast"><h3>Mick Unplugged</h3><p>A Signal Award-winning podcast with more than a million monthly listens. Real conversations with people who built something from nothing.</p></a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 8. Causes -->
+  <section class="section bg-navy">
+    <div class="wrap about-split">
+      <div class="stack">
+        <p class="eyebrow">Causes I stand behind</p>
+        <h2>Proud supporter of the <span class="gold">Robert Irvine Foundation.</span></h2>
+      </div>
+      <div class="prose">
+        <img src="/img/rif-logo.svg" alt="Robert Irvine Foundation" width="157" height="72" loading="lazy" class="rif-logo" />
+        <p>Robert is more than a mentor. He is a friend who lives the truth that leadership is who you serve when no one is watching. I serve on the foundation's council, and I stand behind its four pillars of Food, Wellness, Community and Financial Assistance, which support the military members, veterans, first responders and families who serve us first.</p>
+        <div class="btn-row"><a class="btn btn-gold" href={LINKS.robertIrvineFoundation} rel="noopener">Support the Foundation</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 9. Proof -->
+  <section class="section">
     <div class="wrap stack-lg">
       <div class="stats">{STATS.map((s) => <div class="stat"><div class="v">{s.value}</div><div class="l">{s.label}</div></div>)}</div>
       <div class="creds">{CREDENTIALS.map((c) => <span>{c}</span>)}</div>
-      <p class="muted small">Mick has hosted the Les Brown Power Tour and serves on the Robert Irvine Foundation council. He is a member of the Forbes Business Council and Forbes Coaches Council.</p>
     </div>
   </section>
 
-  <CtaBand />
+  <!-- 10. Close -->
+  <section class="section gold-band">
+    <div class="narrow about-close">
+      <p class="eyebrow">Your story is not over</p>
+      <h2>What is your <span class="gold">BECAUSE?</span></h2>
+      <p class="lede">Who is the person you made a promise to? What is the weight you have been carrying? What is the legacy you want to leave behind?</p>
+      <p class="lede">That is what we are going to build. Not a business. Not a brand. A life that honors the promise you made.</p>
+      <blockquote class="about-letter">
+        <p>In case no one has told you today: I believe in you. I believe in your ability to change your story. And I believe your BECAUSE is waiting for you to finally honor it.</p>
+        <footer>With purpose,<br /><img src="/img/signature.webp" alt="Mick Hunt" class="about-signature" loading="lazy" onerror="this.replaceWith(document.createTextNode('Mick Hunt'))" /></footer>
+      </blockquote>
+      <div class="btn-row" style="justify-content:center">
+        <a class="btn btn-gold btn-lg" href="/programs/power-circle#apply">Apply to the Power Circle</a>
+        <a class="btn btn-ghost btn-lg" href="/speaking#book">Book Mick to Speak</a>
+      </div>
+    </div>
+  </section>
 </Base>
 
 <style>
@@ -80,20 +212,51 @@ const mentors = [
   .about-hero-grid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(32px,5vw,72px);align-items:center}
   .about-hero-copy{display:flex;flex-direction:column;gap:20px}
   .about-hero-copy h1{font-size:clamp(46px,6.2vw,84px);line-height:.95;margin:0}
-  .about-hero-copy .lede{margin:0;max-width:34ch}
-  .about-hero-copy .lede strong{color:var(--bone,#FAFAF7)}
+  .about-hero-copy .lede{margin:0;max-width:36ch}
+  .about-hero-copy .lede strong{color:var(--bone)}
   .about-hero-copy .btn-row{margin-top:8px}
   .about-hero-proof{list-style:none;margin:16px 0 0;padding:20px 0 0;border-top:1px solid rgba(250,250,247,.1);display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:18px}
   .about-hero-proof li{display:flex;flex-direction:column;gap:4px}
-  .about-hero-proof strong{font-family:var(--display,Anton),Impact,sans-serif;font-weight:400;font-size:26px;letter-spacing:.01em;color:var(--gold,#D9A43C);text-transform:uppercase}
+  .about-hero-proof strong{font-family:var(--display);font-weight:400;font-size:26px;letter-spacing:.01em;color:var(--gold);text-transform:uppercase}
   .about-hero-proof span{font-size:14px;line-height:1.4;color:rgba(250,250,247,.7)}
   .about-hero-photo{position:relative;margin:0;height:clamp(520px,76vh,760px);border-radius:24px;overflow:hidden;background:#1a1a1a;box-shadow:0 40px 80px -40px rgba(0,0,0,.9)}
   .about-hero-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 6%}
   .about-hero-photo::after{content:"";position:absolute;inset:auto 0 0 0;height:30%;background:linear-gradient(180deg,transparent,rgba(10,14,26,.55))}
+
+  .about-story .pull{margin:36px 0}
+  .about-story p strong,.prose p strong{color:var(--bone)}
+  .about-split{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:start}
+  .about-split h2{font-size:clamp(36px,4.4vw,60px);line-height:1}
+  .about-statement{margin-top:64px;max-width:22ch}
+
+  .mentors{display:flex;flex-direction:column;gap:clamp(40px,6vw,80px)}
+  .mentor{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(24px,4vw,56px);align-items:center}
+  .mentor.flip .mentor-photo{order:2}
+  .mentor-photo{margin:0;aspect-ratio:4/3;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -36px rgba(0,0,0,.9)}
+  .mentor-photo img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s ease}
+  .mentor:hover .mentor-photo img{transform:scale(1.03)}
+  .mentor-copy{display:flex;flex-direction:column;gap:14px}
+  .mentor-copy h3{font-size:clamp(32px,3.4vw,46px);margin:0}
+  .mentor-copy p{margin:0;color:var(--mist);font-size:17px;line-height:1.65}
+  .mentor-copy .eyebrow{color:var(--gold)}
+  .mentor-because{margin-top:6px!important;padding-left:18px;border-left:3px solid var(--gold);color:var(--bone)!important;font-weight:600;font-size:18px!important}
+
+  .about-family{margin:0;border-radius:18px;overflow:hidden;box-shadow:0 30px 60px -36px rgba(0,0,0,.9)}
+  .about-family img{width:100%;height:auto}
+  .rif-logo{height:56px;width:auto;margin-bottom:8px;filter:brightness(0) invert(1);opacity:.9}
+
+  .about-close{text-align:center;display:flex;flex-direction:column;align-items:center;gap:18px}
+  .about-close h2{font-size:clamp(44px,6vw,80px);margin:0}
+  .about-letter{margin:24px 0 8px;padding:28px 32px;border-radius:16px;background:rgba(10,14,26,.55);border:1px solid rgba(217,164,60,.3);font-style:italic;font-size:19px;line-height:1.6;color:var(--bone);max-width:640px}
+  .about-letter p{margin:0}
+  .about-letter footer{margin-top:16px;font-style:normal;font-size:15px;color:var(--mist)}
+  .about-signature{height:84px;width:auto;margin:6px auto 0}
+
   @media (max-width:900px){
-    .about-hero-grid{grid-template-columns:1fr}
+    .about-hero-grid,.about-split,.mentor{grid-template-columns:1fr}
     .about-hero-photo{order:-1;height:min(62vh,500px)}
     .about-hero-copy .lede{max-width:none}
+    .mentor.flip .mentor-photo{order:0}
   }
   @media (max-width:520px){.about-hero-proof{grid-template-columns:1fr}}
 </style>
