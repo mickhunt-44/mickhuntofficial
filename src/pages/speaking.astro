@@ -5,6 +5,7 @@ import Field from '../components/Field.astro';
 import CrmForm from '../components/CrmForm.astro';
 import EdMotion from '../components/EdMotion.astro';
 import Quotes from '../components/Quotes.astro';
+import Orgs from '../components/Orgs.astro';
 import { SPEAKING_QUOTES } from '../data/testimonials.js';
 import { VIDEOS, CREDENTIALS } from '../lib/site.js';
 import { KEYNOTES, FORMATS, SPEAKING_FAQ } from '../data/content.js';
@@ -97,6 +98,7 @@ const promises = [
           </div>
         ))}
       </div>
+      <div class="sp-orgs"><Orgs /></div>
     </div>
   </section>
 
@@ -290,6 +292,7 @@ const promises = [
   .sp-reel{margin-top:clamp(48px,6vw,80px);border-radius:20px;overflow:hidden;box-shadow:0 60px 120px -60px rgba(0,0,0,.95)}
   .sp-reel :global(.media){border-radius:0}
   .sp-stats{margin-top:clamp(48px,6vw,80px)}
+  .sp-orgs{margin-top:clamp(48px,6vw,72px)}
 
   /* Keynote index */
   .sp-index{margin-top:clamp(40px,5vw,64px);display:flex;flex-wrap:wrap;gap:10px}

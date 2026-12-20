@@ -59,6 +59,9 @@ export const CREDENTIALS = [
   'Fortune 500 and government clients',
 ];
 
+// Organizations Mick has worked with, spoken for, or partnered with as a brand or podcast sponsor (from Mick, Dec 20, 2026).
+export const ORGS = ['Nationwide', "McDonald's", 'Chase', 'AT&T', 'BNY Mellon', 'Chime', 'MasterClass', 'University of North Carolina', 'Applied Client Network', 'SIAA', 'City of Greenville', 'Greater Easley Chamber', 'Carolina Public Gas Association', 'Robert Irvine Foundation'];
+
 export const NAV = [
   { href: '/speaking', label: 'Speaking' },
   { href: '/ai-leadership', label: 'AI + Leadership' },

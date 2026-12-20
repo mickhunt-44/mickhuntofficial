@@ -1,4 +1,4 @@
-import { SITE, LINKS, STATS, CREDENTIALS } from '../lib/site.js';
+import { SITE, LINKS, STATS, CREDENTIALS, ORGS } from '../lib/site.js';
 import { FRAMEWORKS } from '../data/frameworks.js';
 import { KEYNOTES, QUESTIONS } from '../data/content.js';
 import { TOOLS } from '../data/tools.js';
@@ -13,6 +13,7 @@ export function GET() {
 ## Facts
 ${STATS.map((s) => `- ${s.label}: ${s.value}`).join('\n')}
 ${CREDENTIALS.map((c) => `- ${c}`).join('\n')}
+- Organizations Mick has worked with, spoken for, or partnered with: ${ORGS.join(', ')}
 - Lives in South Carolina, United States
 - Founder of The Intelligent Agent: ${LINKS.tia}
 

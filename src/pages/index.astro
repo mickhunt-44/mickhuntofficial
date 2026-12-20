@@ -4,7 +4,7 @@ import Video from '../components/Video.astro';
 import EdMotion from '../components/EdMotion.astro';
 import Quotes from '../components/Quotes.astro';
 import { SPEAKING_QUOTES } from '../data/testimonials.js';
-import { CREDENTIALS, VIDEOS, LINKS } from '../lib/site.js';
+import { CREDENTIALS, VIDEOS, LINKS, ORGS } from '../lib/site.js';
 import { KEYNOTES } from '../data/content.js';
 import { POSTS, fmtDate } from '../lib/blog.js';
 const latest = POSTS.slice(0, 3);
@@ -75,6 +75,16 @@ const chapters = [
             <b data-count={s.count} data-suffix={s.suffix}>{s.text}</b>
             <span>{s.label}</span>
           </div>
+        ))}
+      </div>
+    </div>
+    <div class="wrap hm-orgs">
+      <p class="ed-k rv">Worked with, spoken for and partnered with</p>
+    </div>
+    <div class="hm-ticker hm-ticker-orgs" aria-label={'Organizations: ' + ORGS.join(', ')}>
+      <div class="hm-ticker-track">
+        {[0, 1].map((k) => (
+          <ul aria-hidden="true">{ORGS.map((c) => <li>{c}</li>)}</ul>
         ))}
       </div>
     </div>
@@ -320,6 +330,12 @@ const chapters = [
   .hm-ticker li::after{content:"·";margin-left:56px;color:var(--gold)}
   @keyframes hm-tick{to{transform:translateX(-50%)}}
   .hm-ticker:hover .hm-ticker-track{animation-play-state:paused}
+  .hm-orgs{margin-top:clamp(48px,6vw,72px)}
+  .hm-ticker-orgs{margin-top:16px}
+  .hm-ticker-orgs .hm-ticker-track{animation-duration:56s;animation-direction:reverse}
+  .hm-ticker-orgs li{font-family:var(--display);font-weight:400;font-size:clamp(24px,2.4vw,36px);letter-spacing:.01em;color:rgba(250,250,247,.7)}
+  .hm-ticker-orgs li::after{margin-left:40px}
+  .hm-ticker-orgs + .hm-ticker{margin-top:28px}
 
   .hm-vow{margin-bottom:clamp(72px,9vw,128px)}
   .hm-clip{margin-top:36px;border-radius:16px;overflow:hidden;box-shadow:0 40px 70px -40px rgba(0,0,0,.95)}
