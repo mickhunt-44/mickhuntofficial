@@ -4,6 +4,76 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/course/:slug/:rest+",
+      "destination": "https://hq.mickhuntofficial.com/course/:slug/:rest+",
+      "permanent": false
+    },
+    {
+      "source": "/invoice/:path*",
+      "destination": "https://hq.mickhuntofficial.com/invoice/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/proposal/:path*",
+      "destination": "https://hq.mickhuntofficial.com/proposal/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/questionnaire/:path*",
+      "destination": "https://hq.mickhuntofficial.com/questionnaire/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/workbook/:path*",
+      "destination": "https://hq.mickhuntofficial.com/workbook/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/checkout/:path*",
+      "destination": "https://hq.mickhuntofficial.com/checkout/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/itc",
+      "destination": "https://hq.mickhuntofficial.com/itc",
+      "permanent": false
+    },
+    {
+      "source": "/itc/:path*",
+      "destination": "https://hq.mickhuntofficial.com/itc/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/travel",
+      "destination": "https://hq.mickhuntofficial.com/travel",
+      "permanent": false
+    },
+    {
+      "source": "/n",
+      "destination": "https://hq.mickhuntofficial.com/n",
+      "permanent": false
+    },
+    {
+      "source": "/n/:path*",
+      "destination": "https://hq.mickhuntofficial.com/n/:path*",
+      "permanent": false
+    },
+    {
+      "source": "/resources/why-you",
+      "destination": "https://hq.mickhuntofficial.com/resources/why-you",
+      "permanent": false
+    },
+    {
+      "source": "/cart",
+      "destination": "https://hq.mickhuntofficial.com/cart",
+      "permanent": false
+    },
+    {
+      "source": "/not-authorized",
+      "destination": "https://hq.mickhuntofficial.com/not-authorized",
+      "permanent": false
+    },
+    {
       "source": "/crm",
       "destination": "https://hq.mickhuntofficial.com/crm/my-day",
       "permanent": false
