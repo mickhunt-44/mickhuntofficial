@@ -22,12 +22,21 @@ function firstTouch() {
   }
 }
 
+// Mick's private podcast invite goes straight to HQ, which checks the invite code.
+const HQ_INVITE_URL = 'https://hq.mickhuntofficial.com/api/public/guest-invite';
+
 export async function submitToCRM(form, data, page) {
-  const res = await fetch(`${SUPABASE.url}/rest/v1/rpc/site_submit`, {
-    method: 'POST',
-    headers: { 'Content-Type': 'application/json', apikey: SUPABASE.key },
-    body: JSON.stringify({ p_form: form, p_data: data, p_page: page || location.pathname, p_utm: firstTouch() }),
-  });
+  const res = form === 'podcast_vip'
+    ? await fetch(HQ_INVITE_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...data, code: data.invite_code || '', page: page || location.pathname }),
+      })
+    : await fetch(`${SUPABASE.url}/rest/v1/rpc/site_submit`, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', apikey: SUPABASE.key },
+        body: JSON.stringify({ p_form: form, p_data: data, p_page: page || location.pathname, p_utm: firstTouch() }),
+      });
   if (!res.ok) {
     let msg = 'Something went wrong. Please try again.';
     try {
