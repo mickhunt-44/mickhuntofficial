@@ -455,7 +455,10 @@ const chapters = [
     .hm-head,.hm-quotes,.hm-pair,.hm-grav,.hm-story-grid{grid-template-columns:1fr}
     .hm-mentors{grid-template-columns:1fr}
     .hm-grav-video{margin:0 auto}
+    /* Start the reveal zoom small enough to stay inside the page margin, so the page never slides sideways */
+    :global(html.ed-motion .ed) .hm-story-photo:not(.in) img{transform:scale(1.04)}
   }
+  @media (max-width:389px){.hm-four li{font-size:11.7vw}}
   @media (max-width:760px){
     .hm-mf-stage{min-height:0;flex-direction:column;align-items:stretch}
     .hm-mf-loop{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:4/3}
