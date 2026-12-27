@@ -1,0 +1,268 @@
+---
+// The MICK Factor has its own page. Every other framework uses [slug].astro.
+import Base from '../../layouts/Base.astro';
+import EdMotion from '../../components/EdMotion.astro';
+import { bySlug } from '../../data/frameworks.js';
+import { definedTermSchema } from '../../lib/schema.js';
+const f = bySlug['the-mick-factor'];
+const crumbs = [{ name: 'Home', href: '/' }, { name: 'Frameworks', href: '/frameworks' }, { name: f.name, href: `/frameworks/${f.slug}` }];
+const chapters = [
+  { id: 'gift', n: '01', label: 'The gift' },
+  { id: 'four', n: '02', label: 'The four letters' },
+  { id: 'use', n: '03', label: 'Use it' },
+  { id: 'bring', n: '', label: 'Bring it in' },
+];
+---
+<Base title={`${f.name}: Mick Hunt's Leadership Framework`} description="The MICK Factor, given to Mick Hunt by Les Brown: Master what you love, Invest in yourself, Commit to greatness, Kindred spirits." crumbs={crumbs} jsonld={[definedTermSchema(f)]} type="article">
+<EdMotion chapters={chapters} railStart="gift" />
+<div class="ed mf">
+
+  <!-- Opening -->
+  <header class="ed-hero mf-hero">
+    <div class="wrap mf-hero-grid">
+      <div class="ed-hero-copy">
+        <p class="ed-dateline rv">Named by Les Brown</p>
+        <!-- Logo: /img/mick-factor-logo.svg -->
+        <h1 class="mf-logo rv" style="--d:1"><img src="/img/mick-factor-logo.svg" alt="The MICK Factor" /></h1>
+        <p class="ed-hero-lede rv" style="--d:2">Four letters. Four decisions you make again every morning. Les Brown gave them to Mick. Mick built on them. Your team can tell by Friday whether you are living them.</p>
+        <div class="btn-row rv" style="--d:3">
+          <a class="btn btn-gold btn-lg" href="/speaking#book">Book Mick to Speak</a>
+          <a class="btn btn-ghost btn-lg" href="/programs/team-development#start">Bring it to your team</a>
+        </div>
+      </div>
+      <!-- The MICK Factor film. To swap it, replace /video/mick-factor-film.mp4 and /img/mick-factor-still.webp. Captions are in the picture. -->
+      <figure class="mf-film rv" style="--d:2">
+        <video src="/video/mick-factor-film.mp4" poster="/img/mick-factor-still.webp" width="1280" height="720" preload="none" playsinline aria-label="The MICK Factor film, with Les Brown and Mick Hunt"></video>
+        <button class="mf-play" type="button" aria-label="Play the MICK Factor film"><svg width="30" height="30" viewBox="0 0 24 24" fill="#0A0E1A" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4" /></svg></button>
+      </figure>
+    </div>
+    <nav class="wrap mf-letters" aria-label="The four letters">
+      <a class="rv" href="#master"><span><b>M</b>aster what you love</span></a>
+      <a class="rv" style="--d:1" href="#invest"><span><b>I</b>nvest in yourself</span></a>
+      <a class="rv" style="--d:2" href="#commit"><span><b>C</b>ommit to greatness</span></a>
+      <a class="rv" style="--d:3" href="#kindred"><span><b>K</b>indred spirits</span></a>
+    </nav>
+  </header>
+
+  <!-- 01 The gift -->
+  <section id="gift" class="ed-ch ed-ch-warm">
+    <div class="wrap ed-two">
+      <div class="ed-two-head">
+        <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>01</p>
+        <h2 class="ed-h rv">He came for an interview. <em>He left a framework.</em></h2>
+      </div>
+      <div>
+        <div class="ed-prose mf-gift">
+          <p class="rv">Mick had Les Brown on Mick Unplugged. First question in, Les had an assignment for everybody listening.</p>
+          <blockquote class="mf-les rv"><p>"I want you to write this down. The MICK factor."</p><cite>Les Brown, on Mick Unplugged</cite></blockquote>
+          <p class="rv">Then he spelled it out, one letter at a time. Mick's own name, handed back to him as a standard to live up to.</p>
+          <p class="rv">Les trained Mick. He wrote the foreword to Mick's book. He called him "The Chosen One." This is the gift Mick teaches with.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 02 The four -->
+  <section id="four" class="ed-ch ed-ch-dark">
+    <div class="wrap">
+      <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>02</p>
+      <h2 class="ed-h rv">Four letters. <em>Nowhere to hide.</em></h2>
+      <p class="ed-sub rv">None of the four are talents. All four are choices. That is good news, and it is also the end of your excuses.</p>
+
+      <article id="master" class="mf-l">
+        <p class="mf-big rv" aria-hidden="true">M</p>
+        <div class="mf-copy">
+          <h3 class="rv">Master what you love</h3>
+          <p class="rv">Talent gets you in the room. Mastery gets you asked back. Pick the one thing you love enough to practice when it gets boring, then get so good at it that nobody can compare you on price.</p>
+          <p class="rv">Your people know the difference between a leader who has the job and a leader who has mastered it. They are learning which one is acceptable by watching you.</p>
+        </div>
+        <div class="mf-side">
+          <blockquote class="mf-les rv"><p>"Average is over."</p><cite>Les Brown</cite></blockquote>
+          <div class="mf-do rv"><p class="ed-k">Do this week</p><p>Name the one skill your team needs you to be great at. Block three 30-minute sessions to work on it. Guard them like a meeting with your biggest client.</p></div>
+        </div>
+      </article>
+
+      <article id="invest" class="mf-l">
+        <p class="mf-big rv" aria-hidden="true">I</p>
+        <div class="mf-copy">
+          <h3 class="rv">Invest in yourself</h3>
+          <p class="rv">Your skills compound or they decay. There is no neutral.</p>
+          <p class="rv">You will sign off on software, trucks and trade shows without blinking. When did you last sign off on you? A business stops growing at the size of the person running it. Raise the person and you raise the ceiling.</p>
+        </div>
+        <div class="mf-side">
+          <blockquote class="mf-les rv"><p>"You don't get in life what you want, you get in life what you are."</p><cite>Les Brown</cite></blockquote>
+          <div class="mf-do rv"><p class="ed-k">Do this week</p><p>Open last month's calendar. Find one hour you spent getting better. If it is not there, book one before Friday: a book, a coach, a class or a room you have no business being in yet.</p></div>
+        </div>
+      </article>
+
+      <article id="commit" class="mf-l">
+        <p class="mf-big rv" aria-hidden="true">C</p>
+        <div class="mf-copy">
+          <h3 class="rv">Commit to greatness</h3>
+          <p class="rv">Anybody can commit on a Monday. Greatness requires you to keep going on the Thursday when the number is ugly and nobody is clapping.</p>
+          <p class="rv"><strong>Keep going is the receipt.</strong> It is how your team finds out whether you were committed or just excited. People quit right before it works. Do not be one of them.</p>
+        </div>
+        <div class="mf-side">
+          <blockquote class="mf-les rv"><p>"When you're pursuing your greatness, you don't know what your limits are, and you act like you don't have any."</p><cite>Les Brown</cite></blockquote>
+          <div class="mf-do rv"><p class="ed-k">Do this week</p><p>Find the goal you have quietly stopped talking about. Recommit or kill it, today. If you recommit, tell your team the next step and the date.</p></div>
+        </div>
+      </article>
+
+      <article id="kindred" class="mf-l">
+        <p class="mf-big rv" aria-hidden="true">K</p>
+        <div class="mf-copy">
+          <h3 class="rv">Kindred spirits</h3>
+          <p class="rv">Nobody gets there alone, and not everybody gets to come with you. You need people who trust you enough to push you and care enough to tell you the truth.</p>
+          <p class="rv">Here is the part leaders skip. You attract what you are. Keep your word and you end up surrounded by people who keep theirs. Cut corners and you will find plenty of company.</p>
+        </div>
+        <div class="mf-side">
+          <blockquote class="mf-les rv"><p>"Whose pace have you adjusted to?"</p><cite>Les Brown</cite></blockquote>
+          <div class="mf-do rv"><p class="ed-k">Do this week</p><p>Write down the five people who got most of your time this month. Circle the ones who push you. Call one. Then go be that person for somebody on your team.</p></div>
+        </div>
+      </article>
+    </div>
+    <div class="ed-vow mf-vow"><p data-words>Your character decides who walks with you.</p></div>
+  </section>
+
+  <!-- 03 Use it -->
+  <section id="use" class="ed-ch ed-ch-navy">
+    <div class="wrap ed-two">
+      <div class="ed-two-head">
+        <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>03</p>
+        <h2 class="ed-h rv">Which letter are you <em>ducking?</em></h2>
+        <p class="ed-sub rv">Tap the one that stings. That is where your next 30 days start.</p>
+      </div>
+      <div class="ed-glass mf-pick rv">
+        <div class="mf-tabs" role="group" aria-label="Pick your weakest letter">
+          <button type="button" data-l="m" aria-pressed="true" aria-label="M, Master what you love">M</button>
+          <button type="button" data-l="i" aria-pressed="false" aria-label="I, Invest in yourself">I</button>
+          <button type="button" data-l="c" aria-pressed="false" aria-label="C, Commit to greatness">C</button>
+          <button type="button" data-l="k" aria-pressed="false" aria-label="K, Kindred spirits">K</button>
+        </div>
+        <div aria-live="polite">
+          <div class="mf-plan" data-p="m"><h3>Master what you love</h3><p>Thirty minutes a day on the one skill your job depends on. Before email, not after.</p></div>
+          <div class="mf-plan" data-p="i" hidden><h3>Invest in yourself</h3><p>Ten pages or ten minutes of learning a day. Write down one line you will use.</p></div>
+          <div class="mf-plan" data-p="c" hidden><h3>Commit to greatness</h3><p>One step on the hard goal before noon, every day. Small counts. Skipping does not.</p></div>
+          <div class="mf-plan" data-p="k" hidden><h3>Kindred spirits</h3><p>One message a day to somebody who pushes you, or somebody who needs you to push them.</p></div>
+        </div>
+        <p class="mf-rule"><b>The rule:</b> 30 days, and never miss two in a row.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 04 Bring it in -->
+  <section id="bring" class="ed-close mf-close">
+    <div class="wrap mf-bring">
+      <figure class="mf-bring-photo rv-clip"><img src="/img/hero-mick-room.webp" alt="Mick Hunt with a microphone, speaking to a room of leaders" loading="lazy" width="1350" height="1800" /></figure>
+      <div>
+        <h2 class="rv">Your people already know <em>which letter you skip.</em></h2>
+        <p class="ed-sub rv">So get in front of it. Put Mick in the room and give everybody the same four letters to lead by.</p>
+        <ol class="ed-list mf-doors">
+          <li class="rv"><a class="ed-list-row" href="/speaking#book"><span class="ed-list-i">01</span><span class="ed-list-t"><strong>Book Mick to speak</strong><span>For your conference, leadership summit or sales kickoff. 45 to 60 minutes, built around your audience after a prep call.</span></span><span class="ed-list-arrow" aria-hidden="true">&rarr;</span></a></li>
+          <li class="rv"><a class="ed-list-row" href="/programs/team-development#start"><span class="ed-list-i">02</span><span class="ed-list-t"><strong>Bring Mick to your leadership team</strong><span>A company-exclusive program built on E.Q.U.I.P. 360. Your people, your situations, never a mixed cohort.</span></span><span class="ed-list-arrow" aria-hidden="true">&rarr;</span></a></li>
+          <li class="rv"><a class="ed-list-row" href="/programs/power-circle#apply"><span class="ed-list-i">03</span><span class="ed-list-t"><strong>Apply to The Power Circle</strong><span>Direct mentorship with Mick. You will be held to The MICK Factor, with receipts.</span></span><span class="ed-list-arrow" aria-hidden="true">&rarr;</span></a></li>
+        </ol>
+        <div class="btn-row rv"><a class="btn btn-gold btn-lg" href="/speaking#book">Book Mick to Speak</a></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Definition, for search and AI answers -->
+  <section class="mf-def" aria-labelledby="mf-def-h">
+    <div class="wrap mf-def-in">
+      <h2 id="mf-def-h" class="ed-k">What is The MICK Factor?</h2>
+      <p>The MICK Factor is Mick Hunt's foundational leadership framework, named and given to him by his mentor Les Brown on the Mick Unplugged podcast. It stands for Master what you love, Invest in yourself, Commit to greatness and Kindred spirits.</p>
+      <p class="mf-more"><span>More frameworks:</span> <a href="/frameworks/the-human-standard">The Human Standard</a> <a href="/frameworks/the-bed-has-got-to-go">The B.E.D. Has Got to Go</a> <a href="/frameworks/lead-loud">Lead Loud</a> <a href="/frameworks">All of them</a></p>
+    </div>
+  </section>
+</div>
+</Base>
+<script>
+document.querySelectorAll('.mf-tabs button').forEach((b) => b.addEventListener('click', () => {
+  document.querySelectorAll('.mf-tabs button').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+  document.querySelectorAll('.mf-plan').forEach((p) => { p.hidden = p.dataset.p !== b.dataset.l; });
+}));
+document.querySelectorAll('.mf-film').forEach((fig) => {
+  const film = fig.querySelector('video'), play = fig.querySelector('.mf-play');
+  play.addEventListener('click', () => { play.hidden = true; film.controls = true; film.focus(); film.play().catch(() => {}); });
+});
+</script>
+<style is:global>
+.mf{overflow-x:clip}
+.mf-hero{padding:36px 0 0}
+.mf-hero-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.05fr);gap:clamp(32px,4.5vw,72px);align-items:center}
+.mf-logo{margin:0}
+.mf-logo img{width:min(100%,540px);height:auto}
+.mf-film{position:relative;margin:0;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#111;box-shadow:0 50px 90px -45px rgba(0,0,0,.95)}
+.mf-film video{display:block;width:100%;height:100%;object-fit:cover}
+.mf-play{position:absolute;top:50%;left:50%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;border:0;background:rgba(217,164,60,.95);display:flex;align-items:center;justify-content:center;cursor:pointer;transition:transform .15s}
+.mf-play:hover{transform:scale(1.06)}
+.mf-play:focus-visible{outline:3px solid var(--bone);outline-offset:4px}
+.mf-play[hidden]{display:none}
+.mf-letters{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin-top:clamp(40px,5vw,72px);border-top:1px solid rgba(217,164,60,.35)}
+.mf-letters a{padding:26px 20px 30px 0;color:var(--bone)}
+.mf-letters a+a{padding-left:clamp(14px,2vw,28px);border-left:1px solid rgba(250,250,247,.1)}
+.mf-letters b{font-weight:400;color:var(--gold)}
+.mf-letters span{font-family:var(--display);text-transform:uppercase;font-size:clamp(18px,1.8vw,26px);line-height:1.1;transition:color .3s ease}
+.mf-letters a:hover span,.mf-letters a:focus-visible span{color:var(--gold)}
+.mf-les{margin:0}
+.ed-prose .mf-les{margin:1.5em 0}
+.mf-les p{margin:0;font-size:clamp(20px,1.6vw,23px);line-height:1.45;font-weight:600;color:var(--bone);text-wrap:balance}
+.mf-gift .mf-les p{font-family:var(--display);font-weight:400;text-transform:uppercase;font-size:clamp(34px,3.6vw,52px);line-height:1.08}
+.mf-les cite{display:block;margin-top:12px;font-style:normal;font-size:14px;font-weight:700;color:var(--gold)}
+.mf-l{display:grid;grid-template-columns:minmax(0,.62fr) minmax(0,1.1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);align-items:start;padding:clamp(48px,6vw,88px) 0;border-top:1px solid rgba(250,250,247,.12);scroll-margin-top:72px}
+.ed-sub+.mf-l{margin-top:clamp(48px,6vw,80px)}
+.mf-big{margin:0;font-family:var(--display);font-size:clamp(150px,21vw,320px);line-height:.86;color:var(--gold)}
+.mf-copy{display:flex;flex-direction:column;gap:18px;font-size:18px;line-height:1.7;color:var(--mist)}
+.mf-copy h3{font-size:clamp(34px,3.6vw,52px);line-height:1;color:var(--bone);margin-bottom:6px}
+.mf-copy strong{color:var(--bone)}
+.mf-side{display:flex;flex-direction:column;gap:30px}
+.mf-do{background:rgba(217,164,60,.1);border-radius:10px;padding:24px}
+.mf-do p+p{margin-top:10px;font-size:17px;line-height:1.6;color:var(--bone)}
+.mf-vow{padding-top:clamp(56px,8vw,110px)}
+.mf-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.mf-tabs button{font-family:var(--display);font-size:clamp(44px,5.4vw,76px);line-height:1;padding:14px 0 16px;border-radius:10px;border:1.5px solid rgba(250,250,247,.22);background:transparent;color:var(--bone);cursor:pointer;transition:background .2s,color .2s,border-color .2s}
+.mf-tabs button:hover{border-color:var(--gold);color:var(--gold)}
+.mf-tabs button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--midnight)}
+.mf-plan{padding:30px 0 26px;min-height:190px}
+.mf-plan h3{font-size:clamp(28px,2.6vw,36px)}
+.mf-plan p{margin-top:12px;font-size:20px;line-height:1.55;color:var(--mist)}
+.mf-rule{padding-top:20px;border-top:1px solid rgba(250,250,247,.14);font-size:17px;color:var(--mist)}
+.mf-rule b{color:var(--gold)}
+.mf-bring{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:clamp(32px,6vw,96px);align-items:center}
+.mf .mf-close{padding:clamp(88px,10vw,140px) 0}
+.mf .mf-close h2{font-size:clamp(44px,5.4vw,82px);line-height:.95}
+.mf .mf-close .ed-sub{margin-left:0}
+.mf .mf-close .btn-row{justify-content:flex-start;margin-top:36px}
+.mf-doors{margin-top:34px}
+.mf-doors .ed-list-row{padding:22px 0}
+.mf-bring-photo{margin:0;border-radius:18px;overflow:hidden}
+.mf-bring-photo img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 40%}
+.mf-def{border-top:1px solid var(--line);padding:64px 0 72px}
+.mf-def-in{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:20px clamp(32px,6vw,96px)}
+.mf .mf-def h2{font-family:var(--body);font-size:16px;letter-spacing:0;text-transform:none;line-height:1.5}
+.mf-def p{font-size:18px;line-height:1.7;color:var(--mist)}
+.mf-more{grid-column:2;display:flex;flex-wrap:wrap;gap:6px 22px}
+.mf .mf-def .mf-more{font-size:16px}
+@media (max-width:960px){
+  .mf-hero-grid,.mf-bring,.mf-def-in{grid-template-columns:minmax(0,1fr)}
+  .mf-more{grid-column:1}
+    .mf-bring-photo img{aspect-ratio:1;object-position:50% 25%}
+  .mf-l{grid-template-columns:minmax(0,1fr) minmax(0,3fr)}
+  .mf-big{font-size:clamp(120px,24vw,220px)}
+  .mf-side{grid-column:2}
+}
+@media (max-width:640px){
+  .mf-hero{padding-top:24px}
+  .mf-letters{grid-template-columns:minmax(0,1fr)}
+  .mf-letters a,.mf-letters a+a{padding:16px 0;border-left:0}
+  .mf-letters a+a{border-top:1px solid rgba(250,250,247,.1)}
+  .mf-letters span{font-size:26px}
+  .mf-l{grid-template-columns:minmax(0,1fr);gap:22px}
+  .mf-side{grid-column:1}
+  .mf-big{font-size:170px}
+}
+.mf-letters.wrap{max-width:1176px;width:calc(100% - 64px);padding:0}
+@media (max-width:640px){.mf-letters.wrap{width:calc(100% - 40px)}}
+.mf-gift{margin-top:0}
+</style>

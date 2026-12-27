@@ -7,7 +7,7 @@ import { KEYNOTES } from '../../data/content.js';
 import { POSTS } from '../../lib/blog.js';
 import { definedTermSchema } from '../../lib/schema.js';
 export function getStaticPaths() {
-  return FRAMEWORKS.map((f) => ({ params: { slug: f.slug }, props: { f } }));
+  return FRAMEWORKS.filter((f) => !f.ownPage).map((f) => ({ params: { slug: f.slug }, props: { f } }));
 }
 const { f } = Astro.props;
 const keynote = KEYNOTES.find((k) => k.framework === f.slug);

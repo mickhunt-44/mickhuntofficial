@@ -122,7 +122,7 @@ export const QUESTIONS = [
   {
     slug: 'what-is-the-mick-factor',
     q: 'What is The MICK Factor?',
-    a: 'The MICK Factor is Mick Hunt\'s foundational mindset framework, named by Les Brown. It stands for a Mindset to dominate, Investing in yourself, Character that holds under pressure, and Keep going when most people quit.',
+    a: 'The MICK Factor is Mick Hunt\'s foundational leadership framework, named and given to him by his mentor Les Brown. It stands for Master what you love, Invest in yourself, Commit to greatness and Kindred spirits.',
     more: [],
     links: [{ href: '/frameworks/the-mick-factor', label: 'The MICK Factor' }],
   },
@@ -192,7 +192,7 @@ export const GLOSSARY = [
   { term: 'The 70% Rule', def: 'You only need about 70% of the information to decide. Enough to be responsible, not enough to be comfortable.', href: '/frameworks/the-70-percent-rule' },
   { term: 'Lead Loud', def: 'Decide Loud, Say It Loud, Prove It Loud. Visible, accountable leadership.', href: '/frameworks/lead-loud' },
   { term: 'The Dependability Standard', def: 'Capacity, Capability, Clarity and Consistency, under one question: what is it like to depend on you?', href: '/frameworks/the-dependability-standard' },
-  { term: 'The MICK Factor', def: 'Mindset to dominate, Invest in yourself, Character, Keep going. Named by Les Brown.', href: '/frameworks/the-mick-factor' },
+  { term: 'The MICK Factor', def: 'Master what you love, Invest in yourself, Commit to greatness, Kindred spirits. Named by Les Brown.', href: '/frameworks/the-mick-factor' },
   { term: 'The Power of BECAUSE', def: 'Replace "why" with BECAUSE. "Why" invites doubt. BECAUSE forces a stand.', href: '/frameworks/the-power-of-because' },
   { term: 'E.Q.U.I.P. 360', def: 'Emotional Quotient Under Intelligent Pressure. Mick\'s leadership assessment with 20 Leadership Identity Types in four families.', href: '/frameworks/equip-360' },
   { term: 'The Emotion of Leadership', def: 'Lead yourself before you lead anyone else. Composure is a trained skill.', href: '/frameworks/the-emotion-of-leadership' },

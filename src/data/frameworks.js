@@ -115,19 +115,17 @@ export const FRAMEWORKS = [
   {
     slug: 'the-mick-factor',
     name: 'The MICK Factor',
-    short: 'Mindset to dominate. Invest in yourself. Character. Keep going.',
-    def: "The MICK Factor is Mick Hunt's foundational mindset framework, a name coined by Les Brown. It stands for a Mindset to dominate, Investing in yourself, Character that holds under pressure, and the discipline to Keep going when most people quit.",
-    body: [
-      'Les Brown gave it the name. Mick built it into a daily filter: four non-negotiables that decide whether you take the harder right or the easier wrong.',
-      'None of the four are talents. All four are choices you make again every morning. That is the point.',
-    ],
+    short: 'Master what you love. Invest in yourself. Commit to greatness. Kindred spirits.',
+    def: "The MICK Factor is Mick Hunt's foundational leadership framework, named and given to him by his mentor Les Brown. It stands for Master what you love, Invest in yourself, Commit to greatness and Kindred spirits.",
+    // This framework has its own page: src/pages/frameworks/the-mick-factor.astro
+    ownPage: true,
+    body: [],
     parts: [
-      { name: 'Mindset to dominate', text: 'Not to compete. To set the standard others measure against.' },
+      { name: 'Master what you love', text: 'Talent gets you in the room. Mastery gets you asked back.' },
       { name: 'Invest in yourself', text: 'Your skills compound or they decay. There is no neutral.' },
-      { name: 'Character', text: 'Who you are when the pressure is on and nobody is clapping.' },
-      { name: 'Keep going', text: 'Most people quit right before it works. Do not be most people.' },
+      { name: 'Commit to greatness', text: 'Greatness requires you to keep going.' },
+      { name: 'Kindred spirits', text: 'Your character decides who walks with you.' },
     ],
-    use: ['Pick the letter you are weakest at this month.', 'Write one daily behavior that proves it.', 'Track it for 30 days without missing two in a row.'],
   },
   {
     slug: 'the-power-of-because',
