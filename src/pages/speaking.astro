@@ -6,6 +6,7 @@ import CrmForm from '../components/CrmForm.astro';
 import EdMotion from '../components/EdMotion.astro';
 import Quotes from '../components/Quotes.astro';
 import Orgs from '../components/Orgs.astro';
+import MickFilm from '../components/MickFilm.astro';
 import { SPEAKING_QUOTES } from '../data/testimonials.js';
 import { VIDEOS, CREDENTIALS } from '../lib/site.js';
 import { KEYNOTES, FORMATS, SPEAKING_FAQ } from '../data/content.js';
@@ -23,6 +24,7 @@ const chapters = [
 
 // Media beside each keynote. A clip where one exists; otherwise the hook carries the slot.
 const media = {
+  'the-mick-factor': { film: true, still: '/img/mick-factor-still.webp', alt: 'Les Brown and Mick Hunt, from The MICK Factor film', pos: '50% 50%' },
   'the-human-standard': { video: VIDEOS.humanStandard, still: '/img/human-standard-still.webp', alt: 'Mick Hunt delivering The Human Standard masterclass', pos: '0% 30%' },
   'you-are-a-leader-regardless-of-title': { video: 'https://youtu.be/7DVQ8FDc7m4', still: '/img/arena-maroon.webp', alt: 'Mick Hunt on stage in a maroon suit, reaching toward the audience', pos: '88% 40%' },
   'built-to-win': { video: null, still: '/img/arena-blue.webp', alt: 'Mick Hunt on stage in a blue suit in front of a full arena', pos: '74% 40%' },
@@ -46,7 +48,7 @@ const promises = [
 ---
 <Base image="/og/speaking.jpg"
   title="Keynote Speaker on Leadership and AI"
-  description="Book Mick Hunt, keynote speaker on leadership, AI and high performance. The Human Standard, Lead Loud, Built to Win and more. Check availability."
+  description="Book Mick Hunt, keynote speaker on leadership, AI and high performance. The MICK Factor, The Human Standard, Lead Loud, Built to Win and more. Check availability."
   crumbs={crumbs}
   jsonld={[faqSchema(SPEAKING_FAQ), serviceSchema('Keynote speaking', 'Keynotes, fireside conversations and workshops on leadership, AI and performance by Mick Hunt.', '/speaking')]}
 >
@@ -108,7 +110,7 @@ const promises = [
       <div class="sp-room-head">
         <div>
           <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>02</p>
-          <h2 class="ed-h rv">Four talks. <em>One standard.</em></h2>
+          <h2 class="ed-h rv">Five talks. <em>One standard.</em></h2>
         </div>
         <p class="ed-sub rv" style="--d:1">Each keynote is customized after a prep call. The big moment lands early, Q&amp;A runs throughout, and everyone leaves with a framework they can use the next day.</p>
       </div>
@@ -125,7 +127,14 @@ const promises = [
           return (
             <article id={k.slug} class={'sp-talk' + (i % 2 ? ' flip' : '')}>
               <div class="sp-talk-media">
-                {m ? (
+                {m?.film ? (
+                  <div class="rv-clip sp-clip">
+                    <div class="media" style="aspect-ratio:4 / 3">
+                      <img src={m.still} alt={m.alt} loading="lazy" style={`object-position:${m.pos}`} />
+                      <button class="play" type="button" data-mick-film aria-label="Play The MICK Factor film"><svg width="30" height="30" viewBox="0 0 24 24" fill="#0A0E1A" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4" /></svg></button>
+                    </div>
+                  </div>
+                ) : m ? (
                   <div class="rv-clip sp-clip">
                     <Video url={m.video} still={m.still} alt={m.alt} title={k.title} ratio="4 / 3" position={m.pos} />
                   </div>
@@ -284,6 +293,7 @@ const promises = [
     })
   );
 </script>
+<MickFilm />
 </Base>
 
 <style>

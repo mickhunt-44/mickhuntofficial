@@ -20,7 +20,7 @@ export const FRAMEWORKS = [
   {
     slug: 'the-human-standard',
     name: 'The Human Standard',
-    badge: 'New for 2026',
+    badge: 'AI and leadership',
     short: 'What leaders still owe their people when a machine can do more of the work.',
     def: "The Human Standard is Mick Hunt's framework for leading in the age of AI. It names what leaders still owe each other when a machine can do more of the work: understanding what we say, exercising judgment, caring about the person affected, and owning the consequences.",
     body: [

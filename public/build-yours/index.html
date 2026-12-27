@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<base href="/build-yours/">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Build your MICK Factor</title>
+<meta name="description" content="A free interactive workbook from Mick Hunt. Work through four letters and walk away with your own MICK Factor: four answers, one call to make and a 30-day tracker.">
+<link rel="canonical" href="https://mickhuntofficial.com/build-yours">
+<meta property="og:title" content="Build your MICK Factor"><meta property="og:description" content="Four letters. Four answers of your own. One call to make."><meta property="og:image" content="https://mickhuntofficial.com/og/the-mick-factor.jpg"><meta property="og:type" content="website"><meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="/favicon-32.png">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Anton&family=Archivo:wght@400;500;600;700;800&family=Sedgwick+Ave&display=swap">
+<style>
+:root{color-scheme:dark;--night:#0A0E1A;--gold:#D9A43C;--glow:#F0C46A;--bone:#FAFAF7;--mist:#C9D0DF;--block:#1A2236;--line:rgba(250,250,247,.18);--big:Anton,Impact,'Arial Narrow',sans-serif;--hand:'Sedgwick Ave','Segoe Print',cursive}
+*{box-sizing:border-box;min-width:0}
+html{background:var(--night)}
+body{margin:0;background:var(--night);color:var(--bone);font:17px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:var(--big);font-weight:400;text-transform:uppercase;line-height:1.06;margin:0;text-wrap:balance}
+p{margin:0}
+button,input,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+.top{position:sticky;top:0;z-index:5;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:8px max(16px,calc(50vw - 340px));background:rgba(10,14,26,.94);border-bottom:1px solid var(--line)}
+.top[hidden],.foot[hidden],.foot [hidden]{display:none}
+.keys{display:flex;gap:4px}
+.keys button{width:46px;height:46px;padding:0;border:0;background:none;font:400 32px/46px var(--big);color:transparent;-webkit-background-clip:text;background-clip:text;background-image:linear-gradient(to top,var(--gold) var(--f,0%),#4A546B var(--f,0%))}
+.keys button[aria-current]{box-shadow:inset 0 -3px 0 var(--gold)}
+.where{font-size:15px;color:var(--mist);text-align:right}
+.pic{position:relative;height:clamp(210px,40vh,440px);overflow:hidden;background:#05070d}
+.pic img{display:block;width:100%;height:100%;object-fit:cover;object-position:var(--at,50% 45%)}
+.pic::after{content:"";position:absolute;inset:auto 0 0;height:45%;background:linear-gradient(to top,var(--night),transparent)}
+.pic.wide{height:auto;max-height:52vh;aspect-ratio:16/9;width:100%}
+@media(min-width:900px){.pic:not(.wide){height:46vh;background:var(--night)}.pic:not(.wide) img{width:860px;margin:0 auto;-webkit-mask-image:linear-gradient(to right,transparent,#000 18%,#000 82%,transparent);mask-image:linear-gradient(to right,transparent,#000 18%,#000 82%,transparent)}.pic.wide{width:780px;max-height:none;margin:0 auto;background:none}.pic.wide img{-webkit-mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent);mask-image:linear-gradient(to right,transparent,#000 9%,#000 91%,transparent)}}
+main{min-height:60vh}
+.in{max-width:712px;margin:0 auto;padding:26px 16px 130px;display:grid;gap:22px}
+.pic+.in{padding-top:8px}
+.in h1{font-size:clamp(40px,11vw,68px)}
+.in h2{font-size:clamp(36px,9.4vw,56px)}
+.say{display:grid;gap:14px;font-size:18px;color:var(--mist)}
+.say strong{color:var(--bone)}
+.kick{font-weight:700;color:var(--gold)}
+label,.lab{display:grid;gap:8px;font-weight:700}
+label small,.lab small{font-weight:400;font-size:15px;color:var(--mist)}
+input:not([type=checkbox]),textarea{width:100%;min-height:58px;padding:12px 2px 8px;border:0;border-bottom:3px solid var(--gold);border-radius:0;background:none;font:400 27px/1.25 var(--hand);color:var(--glow);color-scheme:dark}
+textarea{resize:none;field-sizing:content;min-height:96px}
+input::placeholder,textarea::placeholder{color:#7D88A0;opacity:1;font:400 17px/1.4 Archivo,sans-serif}
+input[type=date],input[type=time]{font:600 20px/1.3 Archivo,sans-serif}
+.two{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:22px}
+.chips{display:flex;flex-wrap:wrap;gap:9px}
+.chips button{min-height:46px;padding:9px 16px;border:1.5px solid var(--line);border-radius:24px;background:none;font-size:16px;font-weight:600;text-align:left}
+.chips button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--night)}
+.box{padding:20px;border-radius:14px;background:var(--block);display:grid;gap:12px}
+.box b.num{font:400 clamp(34px,9vw,50px)/1.08 var(--big);color:var(--gold);text-transform:uppercase}
+.gold{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:58px;padding:0 28px;border:0;border-radius:10px;background:var(--gold);color:var(--night);font-weight:800;font-size:18px;text-decoration:none}
+.plain{display:inline-flex;align-items:center;justify-content:center;min-height:52px;padding:0 20px;border:1.5px solid rgba(250,250,247,.35);border-radius:10px;background:none;font-weight:700;color:var(--bone);text-decoration:none}
+.row{display:flex;flex-wrap:wrap;gap:12px;align-items:center}
+.foot{position:fixed;inset:auto 0 0;z-index:5;padding:12px max(16px,calc(50vw - 340px)) max(12px,env(safe-area-inset-bottom));background:linear-gradient(to top,var(--night) 72%,rgba(10,14,26,0));display:flex;justify-content:space-between;gap:12px}
+.foot .gold{flex:1;max-width:420px;margin-left:auto}
+</style>
+<header class="top" hidden>
+  <nav class="keys" aria-label="The four letters">
+    <button type="button" data-go="m" aria-label="M, Master what you love">M</button><button type="button" data-go="i" aria-label="I, Invest in yourself">I</button><button type="button" data-go="c" aria-label="C, Commit to greatness">C</button><button type="button" data-go="k" aria-label="K, Kindred spirits">K</button>
+  </nav>
+  <p class="where"></p>
+</header>
+<main tabindex="-1"></main>
+<div class="foot" hidden><button type="button" class="plain" data-step="-1">Back</button><button type="button" class="gold" data-step="1">Next</button></div>
+<div role="status" class="note"></div>
+
+<style>
+.cover{display:grid;min-height:100svh;grid-template-rows:minmax(300px,1fr) auto;background:#04060c}
+.cover figure{margin:0;position:relative;overflow:hidden}
+.cover figure img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 12%}
+.cover figure::after{content:"";position:absolute;inset:auto 0 0;height:50%;background:linear-gradient(to top,#04060c 6%,transparent)}
+.cover .in{margin-top:-96px;position:relative;padding-bottom:40px;width:100%}
+.cover .logo{width:min(100%,430px);height:auto;display:block}
+@media(min-width:900px){.cover{grid-template:1fr/1.05fr 1fr;align-items:stretch}.cover .in{margin:0;align-content:center;padding:60px 40px}.cover figure::after{inset:0 0 0 auto;width:40%;height:auto;background:linear-gradient(to left,#04060c,transparent)}}
+.pick{display:grid;gap:12px}
+.pick button{display:grid;grid-template-columns:64px 1fr;gap:16px;align-items:center;min-height:92px;padding:12px 18px;border:1.5px solid var(--line);border-radius:14px;background:var(--block);text-align:left}
+.pick button>span:first-child{font:400 58px/1 var(--big);color:var(--gold);text-align:center}
+.pick button b{display:block;font-size:18px}.pick button small{font-size:16px;color:var(--mist)}
+.pick button[aria-pressed=true]{border-color:var(--gold);background:#2A2A2A;box-shadow:inset 0 0 0 1.5px var(--gold)}
+.pad{display:grid;justify-items:center;gap:12px}
+.pad button.tap{width:190px;height:190px;border-radius:50%;border:0;background:radial-gradient(circle at 38% 30%,#F3CF83,#D9A43C 48%,#8F6416);color:var(--night);box-shadow:0 16px 40px rgba(217,164,60,.22);touch-action:manipulation}
+.pad button.tap:active{transform:scale(.96)}
+.pad .tap b{display:block;font:400 74px/1 var(--big)}.pad .tap span{font-weight:800}
+.bar{width:100%;height:10px;border-radius:6px;background:#2C3650;overflow:hidden}.bar i{display:block;height:100%;background:var(--gold);transition:width .2s}
+.msg{padding:18px 20px;border-radius:18px 18px 18px 4px;background:#24304C;font-size:18px;line-height:1.5}
+.blocks{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+.blocks>div{display:grid;grid-template-rows:auto 1fr;justify-items:center}
+.blocks>div>b{font:400 clamp(86px,14vw,140px)/.98 var(--big);background:linear-gradient(170deg,#F2C777,#C98A1C 55%,#8D5E10);-webkit-background-clip:text;background-clip:text;color:transparent}
+.blocks>div>section{width:100%;min-height:170px;padding:16px 14px 20px;border-top:4px solid #F2DDB6;background:linear-gradient(#222B42,#161D30);display:grid;gap:8px;align-content:start;text-align:center}
+.blocks span{font-weight:700;font-size:16px}.blocks q{quotes:none;font:400 24px/1.2 var(--hand);color:var(--glow);overflow-wrap:anywhere}
+.blocks button{border:0;background:none;color:var(--mist);text-decoration:underline;text-underline-offset:4px;min-height:44px;font-size:16px}
+@media(max-width:720px){.blocks{grid-template-columns:minmax(0,1fr);gap:10px}.blocks>div{grid-template:auto/88px 1fr;align-items:stretch}.blocks>div>b{font-size:84px;align-self:center}.blocks>div>section{min-height:104px;text-align:left;border-top:0;border-left:4px solid #F2DDB6;padding:14px 16px}}
+.shot{width:100%;max-width:440px;border-radius:12px;display:block;border:1px solid var(--line)}
+.tick{display:flex;gap:14px;align-items:center;min-height:52px;font-weight:700;font-size:18px}
+.tick input{width:30px;height:30px;accent-color:var(--gold);flex:none}
+.days{display:grid;gap:6px}
+.days>div{display:grid;grid-template-columns:minmax(76px,1fr) repeat(4,minmax(0,64px));gap:8px;align-items:center}
+.days span{font-size:16px}.days .now span{font-weight:800;color:var(--gold)}.days .far{opacity:.42}
+.days button{height:46px;border:1.5px solid var(--line);border-radius:9px;background:none;font:400 23px/1 var(--big);color:#7D88A0}
+.days button[aria-pressed=true]{background:var(--gold);border-color:var(--gold);color:var(--night)}
+.ask{display:grid;gap:10px;counter-reset:q}
+.ask p{padding:18px 20px;border-radius:14px;background:var(--bone);color:var(--night);font:400 clamp(25px,6.4vw,34px)/1.16 var(--big);text-transform:uppercase}
+.note{position:fixed;left:50%;bottom:96px;translate:-50% 0;z-index:9;max-width:min(92vw,440px);padding:12px 20px;border-radius:24px;background:var(--bone);color:var(--night);font-weight:700;opacity:0;pointer-events:none;transition:opacity .2s}.note.on{opacity:1}
+.sure{padding:16px;border:1.5px solid var(--gold);border-radius:12px;display:grid;gap:12px}
+</style>
+<script>
+{
+const $=(s,r=document)=>r.querySelector(s), all=(s,r=document)=>[...r.querySelectorAll(s)], KEY='mick-factor-1';
+const esc=t=>String(t??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const local=(d=new Date())=>`${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}`;
+const plus=n=>{const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()+n);return d}, long=d=>d.toLocaleDateString('en-US',{month:'long',day:'numeric',year:'numeric'}), short=s=>{const d=new Date(s+'T12:00:00');return isNaN(d)?'':d.toLocaleDateString('en-US',{month:'long',day:'numeric'})};
+const LET=[['m','Master what you love'],['i','Invest in yourself'],['c','Commit to greatness'],['k','Kindred spirits']];
+let S={at:'cover',reps:30,mins:30,count:0,days:{}};
+const load=()=>{try{const s=JSON.parse(localStorage.getItem(KEY));if(s&&typeof s==='object')S={...S,...s}}catch{}}, keep=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const has=k=>!!String(S[k]??'').trim(), one=k=>String(S[k]??'').trim();
+/* A question, and the line he writes on. */
+const line=(k,label,o={})=>`<label for="${k}">${label}${o.small?`<small>${o.small}</small>`:''}${o.area?`<textarea id="${k}" data-k="${k}" maxlength="${o.max||160}" placeholder="${o.ph||''}">${esc(S[k])}</textarea>`:`<input id="${k}" data-k="${k}" type="${o.type||'text'}" maxlength="${o.max||80}" autocomplete="off" placeholder="${o.ph||''}" value="${esc(S[k])}"${o.min?` min="${o.min}"`:''}>`}</label>`;
+const chips=(k,list,label)=>`<div class="lab"><span>${label}</span><div class="chips" role="group" aria-label="${label}">${list.map(t=>`<button type="button" data-pick="${k}" data-v="${esc(t)}" aria-pressed="${S[k]==t}">${esc(t)}</button>`).join('')}</div></div>`;
+const pic=(f,alt,at,wide)=>`<div class="pic${wide?' wide':''}" style="--at:${at||'50% 45%'}"><img src="img/${f}.webp" alt="${alt}"></div>`;
+const say=(...p)=>`<div class="say">${p.map(x=>`<p>${x}</p>`).join('')}</div>`;
+const PLACES={'In the car':'Put it on the dashboard.','At my desk':'Put it on the edge of the monitor.','On the couch':'Tape it to the remote.','In the kitchen':'Put it on the refrigerator, at eye level.','On my phone':'Make it your lock screen.'};
+const text=()=>`I'm working on something, and it asked me who my kindred spirit is. I wrote down your name.`, call='If you see me settling, call me on it, and I won\'t get mad.';
+const V=[
+['cover','',()=>`<section class="cover"><figure><img src="img/cover.webp" alt="Mick Hunt on stage in a maroon blazer, hand open"></figure><div class="in"><h1><img class="logo" src="img/logo.svg" alt="The MICK Factor"></h1><h2>Build yours.</h2>${say('Les Brown took my name and handed it back to me as four letters. They don\'t only work on me. Answer a few questions on each one, and you walk away with your own.')}${line('name','Your first name',{max:24,ph:'So your card has your name on it'})}<div class="row"><button type="button" class="gold" data-step="1">${has('one')?'Keep going':'Start with M'}</button></div><p style="font-size:15px;color:var(--mist)">About ten minutes. It saves on this device only, and nobody sees it but you.</p></div></section>`],
+['which','',()=>`<div class="in"><h2>Which one is your problem?</h2>${say('Be honest. Nobody is grading this.')}<div class="pick">${[['m','I know a little about everything.'],['i','I\'ll get to me when things slow down.'],['c','I start strong. Then it\'s Thursday.'],['k','I\'ve got contacts. I\'ve got nobody to call.']].map(([k,t],n)=>`<button type="button" data-pick="which" data-v="${k}" aria-pressed="${S.which===k}"><span aria-hidden="true">${k.toUpperCase()}</span><span><b>${LET[n][1]}</b><small>${t}</small></span></button>`).join('')}</div></div>`],
+['m','m',()=>`${pic('m','Master what you love, in giant gold and white letters','50% 50%',1)}<div class="in">${say('<strong>Most people don\'t master. They collect.</strong>','A course over here. A certification over there. A little podcast. A little real estate. We know a little about everything, and nobody would pay us for any of it.','Mastery runs the other way. One thing. On purpose. For a long time.','Around week three it gets boring. Love is the only thing that still practices when it\'s boring.')}</div>`],
+['one','m',()=>`${pic('bag','A heavy bag with one spot worn down to gold','70% 40%')}<div class="in"><h2>What\'s your one thing?</h2>${say('If you\'re stuck, ask your phone. What\'s the text that starts with "hey, quick question?" That\'s your one thing, trying to introduce itself.')}${line('one','What do people come to you for?',{small:'Three words or less. If you wrote four things, pick one.',max:40,ph:'Solving problems'})}</div>`],
+['small','m',()=>`<div class="in"><h2>Now shrink it.</h2>${say('You can\'t practice leadership. It\'s too big. You can practice the first sixty seconds of a hard conversation.','You can\'t practice sales. You can practice the question right before the price.')}${line('small',`What\'s the one small piece of ${has('one')?`"${esc(one('one'))}"`:'your one thing'} you can do out loud, over and over?`,{area:1,ph:'The first sentence I say when...'})}</div>`],
+['count','m',()=>{const d=Math.ceil(1e4/S.reps);return `<div class="in"><h2>Count it.</h2><div class="lab"><span>How many reps a day?</span><div class="chips" role="group" aria-label="Reps a day">${[10,20,30,50].map(n=>`<button type="button" data-pick="reps" data-n="1" data-v="${n}" aria-pressed="${S.reps===n}">${n} a day</button>`).join('')}</div></div><div class="box"><p>You hit ten thousand on</p><b class="num">${long(plus(d))}</b><p>${d<330?'':S.reps===30?'Eleven months. ':''}You\'re going to be that much older either way.</p></div><div class="pad"><button type="button" class="tap" data-rep><b>${S.count}</b><span>${S.count>=S.reps?'Done for today':'Tap for each rep'}</span></button><div class="bar"><i style="width:${Math.min(100,S.count/S.reps*100)}%"></i></div><p>${S.count>=S.reps?'That\'s day one. Come back tomorrow.':'Saying it out loud is a rep. In the car counts. In the shower counts.'}</p>${S.count?'<button type="button" class="plain" data-zero>Start the count over</button>':''}</div></div>`}],
+['i','i',()=>`${pic('i','Invest in yourself, in giant gold and white letters','50% 50%',1)}<div class="in">${say('<strong>We wait.</strong>','We wait on the company to send us. We wait on somebody to approve it. We wait for things to slow down. When\'s the last time things slowed down?','You\'ll put new tires on the car. You\'ll put a new roof on the house. And the person who drives the car and pays for the house is running on what they learned in 2009.','<strong>An excuse is a decision you didn\'t want to sign your name to.</strong>')}</div>`],
+['pay','i',()=>`${pic('frame','A hundred dollars, cash, written in a gold frame on a dark wall','50% 38%')}<div class="in"><h2>Take away the exit.</h2>${say('Warren Buffett was terrified of speaking in public. He wrote a check for a Dale Carnegie course, went home and stopped payment on it.','Then he went back. And this time he handed the man a hundred dollars, cash, because he knew if he gave him the cash, he\'d show up.')}${line('pay','What\'s the next thing you\'ll pay for, just for you?',{ph:'A class. A coach. A room I have no business being in.'})}<div class="two">${line('payby','By what date?',{type:'date',min:local()})}${line('told','Who will you tell the date to?',{ph:'So you can\'t sneak out'})}</div></div>`],
+['taught','i',()=>`<div class="in"><h2>Find somebody honest.</h2>${say('Somebody ahead of you who will tell you the truth. Don\'t ask to pick their brain. It sounds like surgery.')}${line('taught','Who is it?')}<div class="lab"><span>Send them this</span><p class="msg">What\'s the one thing I\'m doing wrong?</p></div><div class="row"><button type="button" class="plain" data-copy="What's the one thing I'm doing wrong?">Copy it</button></div>${say('Fix it. Then tell them you fixed it. <strong>Do that twice and you\'ve got a mentor.</strong>')}</div>`],
+['time','i',()=>{const h=Math.floor(S.mins*365/60),w=(h/40);return `<div class="in"><h2>Same time. Every day.</h2>${say('I give Les Brown fifteen minutes every morning and fifteen every night.')}<div class="lab"><span>How many minutes a day are yours?</span><div class="chips" role="group" aria-label="Minutes a day">${[15,30,45,60].map(n=>`<button type="button" data-pick="mins" data-n="1" data-v="${n}" aria-pressed="${S.mins===n}">${n} minutes</button>`).join('')}</div></div>${line('when','What time?',{type:'time'})}<div class="box"><p>A year from now, that is</p><b class="num">${h} hours</b><p>${w>=2?`More than ${['zero','one','two','three','four','five','six','seven','eight','nine'][Math.floor(w)]} full work weeks`:'More than two full work weeks'}, just on you.</p></div></div>`}],
+['c','c',()=>`${pic('c','Commit to greatness, in giant gold and white letters','50% 50%',1)}<div class="in">${say('<strong>Commitment isn\'t a feeling. The feeling is gone by Thursday.</strong>','You\'ve been told to find your why. I love a good why. But why is a question, and at five in the morning you can talk yourself out of a question.','Because is an answer. When your why fades, your because has to carry you.')}</div>`],
+['because','c',()=>`${pic('bed','A dark bedroom with one line of gold light on the edge of the bed','60% 60%')}<div class="in"><h2>Your because has a face.</h2>${say('December 24th, 1988. I was ten years old, sitting on the edge of my bed. The tears on my face weren\'t mine. They were my mother\'s. I promised I\'d change her life. It took me fifteen years to keep it.')}${line('face','Whose face do you see?')}${line('because','I keep going because...',{area:1,max:140,ph:'Finish the sentence'})}</div>`],
+['quit','c',()=>`<div class="in"><h2>Put it where you quit.</h2>${say('Nobody ever got saved by a drawer. The sentence goes in the place where you usually give up.')}${chips('quit',Object.keys(PLACES),'Where do you quit?')}${line('quitown','Somewhere else?',{ph:'The parking lot at the gym'})}${S.quit||has('quitown')?`<div class="box"><p>${has('quitown')?`Write it on a card tonight and leave it there: ${esc(one('quitown'))}.`:PLACES[S.quit]}</p>${has('because')?`<p style="font:400 27px/1.25 var(--hand);color:var(--glow)">I keep going because ${esc(one('because').replace(/^i keep going because\s*/i,''))}</p>`:''}</div>`:''}</div>`],
+['push','c',()=>`<div class="in"><h2>Get pushed.</h2>${say('Not who likes you. Not who claps for you. Who looks at your best work and says, do it again?')}${line('push','Who gets permission to call you out?')}<div class="lab"><span>Tell them, just like this</span><p class="msg">${call}</p></div><div class="row"><button type="button" class="plain" data-copy="${esc(call)}">Copy it</button></div>${say('Then the hard part. Don\'t get mad.','And you are going to miss a day. <strong>One miss is life. Two is a new habit.</strong>')}</div>`],
+['k','k',()=>`${pic('k','Kindred spirits, in giant gold and white letters','50% 50%',1)}<div class="in">${say('A kindred spirit isn\'t somebody who likes what you like. That\'s a book club. It\'s somebody chasing the same standard, awake at the same hour, for the same reason.','You can have five thousand contacts and nobody to call.','<strong>Fans clap when you win. A kindred spirit picks up when you call.</strong>')}</div>`],
+['up','k',()=>`${pic('phone','A phone ringing in the dark at three in the morning','62% 40%')}<div class="in"><h2>Call up.</h2>${say('Kobe Bryant used to call Michael Jordan at three in the morning. Not to say what\'s up. Post-up moves. Footwork. Most people never reach up. They\'ve already decided the answer is no.')}${line('up','Who is ahead of you, and could answer?')}${line('upask','What\'s the real question? Ask about the footwork.',{area:1})}</div>`],
+['pickup','k',()=>`<div class="in"><h2>Pick up.</h2>${say('Six rings. Nothing to prove. Michael could have blocked the number. Somebody is trying to reach you right now, and you\'re treating it like an aggravation.','<strong>You might be the only Michael they\'ve got.</strong>')}${line('down','Who has been trying to reach you?',{ph:'The new hire. Your kid.'})}${line('owe','Who did you say you\'d call back?',{small:'If you were wrong, say it before they have to.'})}</div>`],
+['call1','k',()=>`<div class="in"><h2>Now, one name.</h2>${say('Not a famous one. A real one, with a number in your phone. Somebody you could call at three in the morning.')}${line('call1','The one I\'ll call',{max:40})}${say('You\'re going to need that number sooner than you think.')}</div>`],
+['card','',()=>{const L=[['m','My one thing','one','one'],['i','My next $100','pay','pay'],['c','My because','because','because'],['k','The one I\'ll call','call1','call1']], n=L.filter(x=>has(x[2])).length;return `<div class="in" style="max-width:1000px"><h1>${has('name')?`${esc(one('name'))}, that\'s yours.`:'That\'s yours.'}</h1>${say(n===4?'You showed up with my four letters. That isn\'t my MICK Factor anymore. Read it out loud, just like it\'s written.':`You\'ve got ${n} of 4. Fill in what\'s missing and come right back.`)}<div class="blocks">${L.map(([k,t,f,go])=>`<div><b aria-hidden="true">${k.toUpperCase()}</b><section><span>${t}</span>${has(f)?`<q>${esc(one(f))}</q>`:`<button type="button" data-go="${go}">Fill this in</button>`}</section></div>`).join('')}</div>${n?`<div class="row"><button type="button" class="gold" data-shot>Make my picture</button></div><div class="shotbox"></div>`:''}</div>`}],
+['call','',()=>`${pic('les','Les Brown and Mick Hunt on stage, holding Mick\'s book','78% 22%')}<div class="in"><h1>Make the call.</h1>${say('Three of those answers can wait until Monday. One of them can\'t.')}<div class="lab"><span>Send this to ${has('call1')?esc(one('call1')):'the name next to your K'}</span><p class="msg">${text()}</p></div><div class="row"><button type="button" class="gold" data-copy="${esc(text())}">Copy the message</button><a class="plain" href="sms:?&body=${encodeURIComponent(text())}">Open my texts</a></div>${say('Don\'t fix it. Don\'t add a joke to make it less weird. Researchers tested this with more than 5,900 people. We underestimate how much people appreciate hearing from us.')}<label class="tick"><input type="checkbox" id="sent" data-c="sent" ${S.sent?'checked':''}>I sent it</label>${say('<strong>Now the real one.</strong> Before your head hits the pillow tonight, don\'t text them.')}<label class="tick"><input type="checkbox" id="called" data-c="called" ${S.called?'checked':''}>I made the call</label></div>`],
+['month','',()=>{S.start=S.start||local();const a=new Date(S.start+'T12:00:00'),t=local();const rows=Array.from({length:30},(_,n)=>{const d=new Date(a);d.setDate(d.getDate()+n);return local(d)}),past=rows.filter(d=>d<t),late=LET.filter(([k])=>past.length>=2&&past.slice(-2).every(d=>!(S.days[d]||'').includes(k))&&!(S.days[t]||'').includes(k)).map(([k])=>k.toUpperCase()),total=rows.reduce((s,d)=>s+(S.days[d]||'').length,0),w=LET.find(x=>x[0]===S.which);return `<div class="in"><h2>Thirty days.</h2>${say('Tap each letter you moved today. The only rule: <strong>never miss two in a row.</strong>')}<div class="box"><b class="num">${total} ${total===1?'move':'moves'}</b><p>${late.length?`You\'ve missed ${late.join(' and ')} two days running. Do ${late.length>1?'those':'that one'} first today.`:w?`You said ${w[0].toUpperCase()} was your problem. Start there every morning.`:'Start with the one that stings.'}</p></div><div class="days">${rows.map((d,n)=>`<div class="${d===t?'now':d>t?'far':''}"><span>${d===t?'Today':'Day '+(n+1)}</span>${LET.map(([k,l])=>`<button type="button" data-day="${d}" data-l="${k}" aria-pressed="${(S.days[d]||'').includes(k)}" aria-label="Day ${n+1}, ${l}" ${d>t?'disabled':''}>${k.toUpperCase()}</button>`).join('')}</div>`).join('')}</div></div>`}],
+['teach','',()=>`<div class="in"><h1>Pass it on.</h1>${say('You don\'t need slides. You need four questions and a napkin. Ask your family at dinner. Ask your team on Monday. Then be quiet and listen.')}<div class="ask"><p>What\'s the one thing you want to be great at?</p><p>What\'s the next thing you\'ll invest in for yourself, and when?</p><p>Finish this: I keep going because...</p><p>Who could you call at three in the morning?</p></div><div class="row"><a class="gold" href="/speaking#the-mick-factor">Bring Mick to your team</a><button type="button" class="plain" data-clear>Start over</button></div><div class="wipe"></div><img src="img/mh.svg" alt="Mick Hunt" width="76" height="53" style="margin-top:12px"></div>`]
+];
+const NEED={m:['one','small'],i:['pay','payby','taught','when'],c:['because','quit','push'],k:['up','down','call1']}, NEXT={m:'Name it',count:'On to I',time:'On to C',push:'On to K',call1:'See my MICK Factor',card:'Make the call',call:'My 30 days',month:'Pass it on'};
+const idx=()=>Math.max(0,V.findIndex(v=>v[0]===S.at));
+const paint=()=>{const [id,letter]=V[idx()];$('.top').hidden=$('.foot').hidden=id==='cover';for(const b of all('.keys button')){const k=b.dataset.go,n=NEED[k],f=n.filter(x=>x==='quit'?S.quit||has('quitown'):has(x)).length/n.length*100;b.style.setProperty('--f',f+'%');b.toggleAttribute('aria-current',k===letter)}$('.where').textContent=letter?LET.find(x=>x[0]===letter)[1]:id==='which'?'Start here':'Yours';$('.foot .gold').textContent=NEXT[id]||'Next';$('.foot .gold').hidden=id==='teach'};
+const draw=(top=true)=>{$('main').innerHTML=V[idx()][2]();paint();if(top){scrollTo(0,0);$('main').focus({preventScroll:true})}};
+const go=id=>{S.at=id;keep();draw()};
+let tm;const note=t=>{const n=$('.note');n.textContent=t;n.classList.add('on');clearTimeout(tm);tm=setTimeout(()=>n.classList.remove('on'),2200)};
+/* His four answers as a picture they can keep or post. */
+async function shot(){
+  await Promise.all(['400 90px Anton','400 60px "Sedgwick Ave"','700 30px Archivo'].map(f=>document.fonts.load(f,'MICK')));
+  const c=document.createElement('canvas'),x=c.getContext('2d'),W=c.width=1080,H=c.height=1350;x.fillStyle='#0A0E1A';x.fillRect(0,0,W,H);
+  for(const [a,b] of [[90,330],[1000,760]]){const g=x.createLinearGradient(a,0,b,H);g.addColorStop(0,'rgba(217,164,60,.20)');g.addColorStop(1,'rgba(217,164,60,0)');x.fillStyle=g;x.beginPath();x.moveTo(a-30,0);x.lineTo(a+30,0);x.lineTo(b+50,H);x.lineTo(b-50,H);x.fill()}
+  const im=src=>new Promise(r=>{const i=new Image;i.onload=()=>r(i);i.onerror=()=>r(null);i.src=src}),logo=await im('img/logo.svg'),mh=await im('img/mh.svg');if(logo)x.drawImage(logo,70,52,300,124);
+  x.fillStyle='#FAFAF7';let s=88;const T=has('name')?`BUILT BY ${one('name').toUpperCase()}`:'I BUILT MINE';do{x.font=`400 ${s}px Anton`;s-=2}while(x.measureText(T).width>W-140);x.fillText(T,70,300);
+  const L=[['M','My one thing',one('one')],['I','My next $100',one('pay')],['C','My because',one('because')],['K','The one I\'ll call',one('call1')]];
+  L.forEach(([l,t,a],n)=>{const y=350+n*222;x.fillStyle='#1A2236';x.fillRect(230,y,W-300,200);x.fillStyle='#F2DDB6';x.fillRect(230,y,6,200);const g=x.createLinearGradient(0,y,0,y+200);g.addColorStop(0,'#F2C777');g.addColorStop(1,'#B97A1E');x.fillStyle=g;x.font='400 196px Anton';x.textAlign='center';x.fillText(l,146,y+186);x.textAlign='left';x.fillStyle='#C9D0DF';x.font='700 28px Archivo';x.fillText(t,264,y+46);x.fillStyle='#F0C46A';
+    let z=64,rows;for(;;z-=3){x.font=`400 ${z}px "Sedgwick Ave"`;rows=[];let r='';for(const w of (a||'').split(/\s+/)){const q=r?r+' '+w:w;if(x.measureText(q).width>W-370&&r){rows.push(r);r=w}else r=q}rows.push(r);if(rows.length*z*1.08<=128&&rows.every(q=>x.measureText(q).width<=W-370)||z<24)break}
+    rows.forEach((r,k)=>x.fillText(r,264,y+62+z*.92+k*z*1.08))});
+  x.font='700 27px Archivo';x.fillStyle='#C9D0DF';x.fillText('Build yours at mickhuntofficial.com',70,1300);if(mh)x.drawImage(mh,W-150,1256,80,56);return c.toDataURL('image/png')}
+document.addEventListener('click',async e=>{
+  const b=e.target.closest('button');if(!b)return;const d=b.dataset;
+  if(d.step){const n=idx()+Number(d.step);if(V[n])go(V[n][0])}
+  else if(d.go)go(d.go);
+  else if(d.pick){S[d.pick]=d.n?Number(d.v):S[d.pick]===d.v?'':d.v;if(d.pick==='quit')S.quitown='';if(d.pick==='reps')S.count=Math.min(S.count,S.reps);keep();const y=scrollY;draw(false);scrollTo(0,y);$(`[data-pick="${d.pick}"][data-v="${CSS.escape(d.v)}"]`)?.focus({preventScroll:true})}
+  else if('rep' in d){if(S.count<S.reps)S.count++;keep();const y=scrollY;draw(false);scrollTo(0,y);$('[data-rep]').focus({preventScroll:true})}
+  else if('zero' in d){S.count=0;keep();draw(false)}
+  else if(d.copy){try{await navigator.clipboard.writeText(d.copy);note('Copied. Paste it and send it.')}catch{note('Press and hold the message to copy it.')}}
+  else if('shot' in d){b.disabled=true;b.textContent='Making it...';try{const u=await shot();$('.shotbox').innerHTML=`<div class="say"><img class="shot" alt="Your four answers as a picture"><p>Press and hold the picture to save it or send it. On a computer, right click it.</p></div>`;$('.shot').src=u;$('.shot').scrollIntoView({block:'center'})}catch{note('That did not work. Take a screenshot instead.')}b.disabled=false;b.textContent='Make my picture'}
+  else if(d.day){const v=S.days[d.day]||'';S.days[d.day]=v.includes(d.l)?v.replace(d.l,''):v+d.l;keep();const y=scrollY;draw(false);scrollTo(0,y);$(`[data-day="${d.day}"][data-l="${d.l}"]`).focus({preventScroll:true})}
+  else if('clear' in d)$('.wipe').innerHTML='<div class="sure"><p>This clears every answer on this device. There is no getting them back.</p><div class="row"><button type="button" class="gold" data-wipe>Clear it all</button><button type="button" class="plain" data-nowipe>Keep my answers</button></div></div>';
+  else if('nowipe' in d)$('.wipe').innerHTML='';
+  else if('wipe' in d){S={at:'cover',reps:30,mins:30,count:0,days:{}};keep();draw()}
+});
+document.addEventListener('input',e=>{const d=e.target.dataset;if(d.k){S[d.k]=e.target.value;if(d.k==='quitown'&&e.target.value.trim())S.quit=''}else if(d.c)S[d.c]=e.target.checked;else return;keep();paint();window.claude?.hot?.snapshot(()=>S)});
+document.addEventListener('change',e=>{if(e.target.dataset.k==='quitown'){const y=scrollY;draw(false);scrollTo(0,y)}});
+document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.matches('input[data-k]')){e.preventDefault();e.target.blur()}});
+load();const boot=s=>{if(s&&typeof s==='object'&&s.at)S={...S,...s};draw(false)};
+window.claude?.hot?.snapshot?.(()=>S);
+if(window.claude?.hot?.ready)window.claude.hot.ready(boot);else boot(window.claude?.hot?.data);
+}
+</script>
+</body>
+</html>

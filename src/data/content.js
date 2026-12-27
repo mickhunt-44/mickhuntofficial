@@ -2,13 +2,25 @@
 
 export const KEYNOTES = [
   {
+    slug: 'the-mick-factor',
+    title: 'The MICK Factor',
+    tag: 'Signature keynote',
+    hook: 'What changes when you walk in?',
+    summary: 'Les Brown gave Mick four letters. Your people leave with their own.',
+    detail:
+      'Les Brown took Mick\'s name and handed it back to him as a standard: Master what you love, Invest in yourself, Commit to greatness, Kindred spirits. Now Mick hands it to your room. The room works through it one letter at a time, pen in hand, and by the end every person has four answers of their own, in their own handwriting, and one phone call to make before bed. It has his name on it, and it is not about him.',
+    takeaways: ['Their own MICK Factor: four answers, written down before they leave', 'One move for each letter that fits inside a normal day', 'The name of the person who will hold them to it, and the nerve to call'],
+    audiences: 'Company meetings, sales kickoffs, association conferences, schools and teams',
+    framework: 'the-mick-factor',
+  },
+  {
     slug: 'the-human-standard',
     title: 'The Human Standard',
-    tag: 'New for 2026',
+    tag: 'AI and leadership',
     hook: 'AI raised the floor. Now what is a leader for?',
     summary: 'What leaders still owe their people when AI does more of the work.',
     detail:
-      'Harvard and BCG handed 758 consultants AI. The weakest performers jumped 43%. When a machine can make anyone sound capable, sounding capable stops being the job. This keynote gives leadership teams the four standards that only people can hold: understanding, judgment, care and ownership. Mick builds AI for a living, so this is not fear and it is not hype. It is the playbook for a culture where AI raises capability, not just presentation.',
+      'Harvard and BCG tested AI on 758 consultants. The weakest performers jumped 43%. When a machine can make anyone sound capable, sounding capable stops being the job. This keynote gives leadership teams the four standards that only people can hold: understanding, judgment, care and ownership. Mick builds AI for a living, so this is not fear and it is not hype. It is the playbook for a culture where AI raises capability, not just presentation.',
     takeaways: ['The four human standards AI cannot carry for you', 'How to tell real capability from polished output', 'A team agreement for using AI with your name on it'],
     audiences: 'Executive teams, all-hands, association conferences, AI and innovation summits',
     framework: 'the-human-standard',
@@ -29,7 +41,7 @@ export const KEYNOTES = [
   {
     slug: 'lead-loud',
     title: 'Lead Loud',
-    tag: 'Signature',
+    tag: 'Visible leadership',
     hook: 'Decide Loud. Say It Loud. Prove It Loud.',
     summary: 'The playbook for leaders who refuse to whisper.',
     detail:

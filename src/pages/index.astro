@@ -111,7 +111,7 @@ const chapters = [
       <div class="ed-two-head">
         <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>01</p>
         <h2 class="ed-h rv">The Human <em>Standard.</em></h2>
-        <p class="ed-sub rv">Harvard and BCG handed 758 consultants AI. The weakest performers jumped 43%. When a machine can make anyone sound capable, sounding capable stops being the job.</p>
+        <p class="ed-sub rv">Harvard and BCG tested AI on 758 consultants. The weakest performers jumped 43%. When a machine can make anyone sound capable, sounding capable stops being the job.</p>
         <div class="hm-clip rv-clip">
           <Video url={VIDEOS.humanStandard} still="/img/human-standard-still.webp" alt="Mick Hunt delivering The Human Standard masterclass" title="The Human Standard masterclass" position="0% 30%" />
         </div>
@@ -384,15 +384,15 @@ const chapters = [
   .hm-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,80px);align-items:end}
   .hm-head .ed-h{max-width:18ch}
   .hm-head .ed-sub{margin:0 0 8px}
-  .hm-talks{list-style:none;margin:clamp(56px,7vw,96px) 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(217,164,60,.35)}
+  .hm-talks{list-style:none;margin:clamp(56px,7vw,96px) 0 0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-top:1px solid rgba(217,164,60,.35)}
   .hm-talks li+li{border-left:1px solid rgba(250,250,247,.08)}
-  .hm-talks a{position:relative;height:100%;display:flex;flex-direction:column;gap:12px;padding:28px 24px 32px;color:inherit;text-decoration:none;transition:background .35s ease}
+  .hm-talks a{position:relative;height:100%;display:flex;flex-direction:column;gap:12px;padding:28px 20px 32px;color:inherit;text-decoration:none;transition:background .35s ease}
   .hm-talks li:first-child a{padding-left:0}
   .hm-talks a::before{content:"";position:absolute;left:0;right:0;top:-1px;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .5s cubic-bezier(.2,.7,.2,1)}
   .hm-talks a:hover::before{transform:scaleX(1)}
   .hm-talk-n{font-family:var(--display);font-size:clamp(48px,4.6vw,68px);line-height:.85;color:transparent;-webkit-text-stroke:1.2px rgba(217,164,60,.6)}
   .hm-talk-tag{font-size:11.5px;font-weight:700;letter-spacing:.22em;text-transform:uppercase;color:var(--gold)}
-  .hm-talks strong{font-family:var(--display);font-weight:400;font-size:clamp(26px,2.3vw,34px);line-height:1;text-transform:uppercase;color:var(--bone)}
+  .hm-talks strong{font-family:var(--display);font-weight:400;font-size:clamp(25px,2vw,32px);line-height:1;text-transform:uppercase;color:var(--bone)}
   .hm-talk-hook{font-size:16px;line-height:1.5;font-style:italic;color:var(--mist)}
   .hm-talk-go{margin-top:auto;font-size:22px;color:var(--gold);transition:transform .35s ease}
   .hm-talks a:hover .hm-talk-go{transform:translateX(6px)}
@@ -443,8 +443,8 @@ const chapters = [
 
   @media (max-width:1100px){
     .hm-talks{grid-template-columns:repeat(2,minmax(0,1fr))}
-    .hm-talks li:nth-child(3){border-left:0}
-    .hm-talks li:nth-child(3) a{padding-left:0}
+    .hm-talks li:nth-child(odd){border-left:0}
+    .hm-talks li:nth-child(odd) a{padding-left:0}
     .hm-talks li:nth-child(n+3){border-top:1px solid rgba(250,250,247,.08)}
   }
   @media (max-width:960px){
