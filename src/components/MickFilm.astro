@@ -1,0 +1,27 @@
+---
+// The MICK Factor film in a pop-up player. Put it once on a page; any button with data-mick-film opens it.
+// The film file loads only when someone presses play. Captions are in the picture.
+---
+<dialog class="mfd" aria-label="The MICK Factor film">
+  <button class="mfd-x" type="button" aria-label="Close the film"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" aria-hidden="true"><path d="M5 5l14 14M19 5L5 19" /></svg></button>
+  <video src="/video/mick-factor-film.mp4" poster="/img/mick-factor-still.webp" width="1280" height="720" preload="none" playsinline controls></video>
+</dialog>
+<script>
+  const box = document.querySelector<HTMLDialogElement>('.mfd');
+  const film = box?.querySelector('video');
+  if (box && film) {
+    document.querySelectorAll<HTMLElement>('[data-mick-film]').forEach((b) => b.addEventListener('click', () => { box.showModal(); film.play().catch(() => {}); }));
+    box.querySelector('.mfd-x')?.addEventListener('click', () => box.close());
+    box.addEventListener('click', (e) => { if (e.target === box) box.close(); });
+    box.addEventListener('close', () => film.pause());
+  }
+  // The silent background loop stays still for anyone who has asked for less motion.
+  if (matchMedia('(prefers-reduced-motion: reduce)').matches) document.querySelectorAll<HTMLVideoElement>('video[autoplay]').forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
+</script>
+<style is:global>
+.mfd{width:min(1120px,calc(100vw - 32px));max-width:none;max-height:none;padding:0;border:0;border-radius:16px;overflow:visible;background:transparent;color:var(--bone)}
+.mfd::backdrop{background:rgba(5,7,13,.9)}
+.mfd video{display:block;width:100%;height:auto;max-height:82vh;aspect-ratio:16/9;border-radius:16px;background:#000}
+.mfd-x{position:absolute;right:0;top:-56px;width:46px;height:46px;border-radius:50%;border:1.5px solid rgba(250,250,247,.5);background:var(--midnight);color:var(--bone);display:grid;place-items:center;cursor:pointer}
+.mfd-x:hover{border-color:var(--gold);color:var(--gold)}
+</style>

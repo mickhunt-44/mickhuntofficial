@@ -64,6 +64,7 @@ export const ORGS = ['Nationwide', "McDonald's", 'Chase', 'AT&T', 'BNY Mellon', 
 
 export const NAV = [
   { href: '/speaking', label: 'Speaking' },
+  { href: '/frameworks/the-mick-factor', label: 'The MICK Factor' },
   { href: '/ai-leadership', label: 'AI + Leadership' },
   { href: '/programs', label: 'Work with Mick' },
   { href: '/book', label: 'Book' },

@@ -13,7 +13,7 @@ const chapters = [
   { id: 'bring', n: '', label: 'Bring it in' },
 ];
 ---
-<Base title={`${f.name}: Mick Hunt's Leadership Framework`} description="The MICK Factor, given to Mick Hunt by Les Brown: Master what you love, Invest in yourself, Commit to greatness, Kindred spirits." crumbs={crumbs} jsonld={[definedTermSchema(f)]} type="article">
+<Base image="/og/the-mick-factor.jpg" title={`${f.name}: Mick Hunt's Leadership Framework`} description="The MICK Factor, given to Mick Hunt by Les Brown: Master what you love, Invest in yourself, Commit to greatness, Kindred spirits." crumbs={crumbs} jsonld={[definedTermSchema(f)]} type="article">
 <EdMotion chapters={chapters} railStart="gift" />
 <div class="ed mf">
 
@@ -153,7 +153,7 @@ const chapters = [
   <!-- 04 Bring it in -->
   <section id="bring" class="ed-close mf-close">
     <div class="wrap mf-bring">
-      <figure class="mf-bring-photo rv-clip"><img src="/img/hero-mick-room.webp" alt="Mick Hunt with a microphone, speaking to a room of leaders" loading="lazy" width="1350" height="1800" /></figure>
+      <figure class="mf-bring-photo rv-clip"><img src="/img/mick-blazer-sitting.webp" alt="Mick Hunt in a blue blazer, sitting in a leather chair" loading="lazy" width="972" height="1619" /></figure>
       <div>
         <h2 class="rv">Your people already know <em>which letter you skip.</em></h2>
         <p class="ed-sub rv">So get in front of it. Put Mick in the room and give everybody the same four letters to lead by.</p>
@@ -237,7 +237,7 @@ document.querySelectorAll('.mf-film').forEach((fig) => {
 .mf-doors{margin-top:34px}
 .mf-doors .ed-list-row{padding:22px 0}
 .mf-bring-photo{margin:0;border-radius:18px;overflow:hidden}
-.mf-bring-photo img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:50% 40%}
+.mf-bring-photo img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 22%}
 .mf-def{border-top:1px solid var(--line);padding:64px 0 72px}
 .mf-def-in{display:grid;grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr);gap:20px clamp(32px,6vw,96px)}
 .mf .mf-def h2{font-family:var(--body);font-size:16px;letter-spacing:0;text-transform:none;line-height:1.5}
@@ -247,7 +247,7 @@ document.querySelectorAll('.mf-film').forEach((fig) => {
 @media (max-width:960px){
   .mf-hero-grid,.mf-bring,.mf-def-in{grid-template-columns:minmax(0,1fr)}
   .mf-more{grid-column:1}
-    .mf-bring-photo img{aspect-ratio:1;object-position:50% 25%}
+    .mf-bring-photo img{aspect-ratio:1;object-position:50% 14%}
   .mf-l{grid-template-columns:minmax(0,1fr) minmax(0,3fr)}
   .mf-big{font-size:clamp(120px,24vw,220px)}
   .mf-side{grid-column:2}

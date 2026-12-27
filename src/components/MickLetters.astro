@@ -1,0 +1,21 @@
+---
+// The four letters in one row. Each links to its part of the MICK Factor page.
+const FOUR = [['master', 'M', 'aster what you love'], ['invest', 'I', 'nvest in yourself'], ['commit', 'C', 'ommit to greatness'], ['kindred', 'K', 'indred spirits']];
+---
+<nav class="ml" aria-label="The four letters of the MICK Factor">
+  {FOUR.map(([id, l, rest], i) => <a class="rv" style={`--d:${i}`} href={`/frameworks/the-mick-factor#${id}`}><span><b>{l}</b>{rest}</span></a>)}
+</nav>
+<style is:global>
+.ml{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(217,164,60,.35)}
+.ml a{padding:26px 20px 30px 0;color:var(--bone)}
+.ml a+a{padding-left:clamp(14px,2vw,28px);border-left:1px solid rgba(250,250,247,.1)}
+.ml b{font-weight:400;color:var(--gold)}
+.ml span{font-family:var(--display);text-transform:uppercase;font-size:clamp(18px,1.8vw,26px);line-height:1.1;transition:color .3s ease}
+.ml a:hover span,.ml a:focus-visible span{color:var(--gold)}
+@media (max-width:640px){
+  .ml{grid-template-columns:minmax(0,1fr)}
+  .ml a,.ml a+a{padding:15px 0;border-left:0}
+  .ml a+a{border-top:1px solid rgba(250,250,247,.1)}
+  .ml span{font-size:26px}
+}
+</style>

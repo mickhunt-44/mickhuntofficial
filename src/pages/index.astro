@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import Video from '../components/Video.astro';
 import EdMotion from '../components/EdMotion.astro';
 import Quotes from '../components/Quotes.astro';
+import MickFilm from '../components/MickFilm.astro';
+import MickLetters from '../components/MickLetters.astro';
 import { SPEAKING_QUOTES } from '../data/testimonials.js';
 import { CREDENTIALS, VIDEOS, LINKS, ORGS } from '../lib/site.js';
 import { KEYNOTES } from '../data/content.js';
@@ -31,12 +33,13 @@ const mentors = [
 
 const chapters = [
   { id: 'standard', n: '01', label: 'The Human Standard' },
-  { id: 'work', n: '02', label: 'Work with Mick' },
-  { id: 'keynotes', n: '03', label: 'Keynotes' },
-  { id: 'story', n: '04', label: 'The story' },
-  { id: 'book', n: '05', label: 'Book + podcast' },
-  { id: 'gravity', n: '06', label: 'Gravity Greenville' },
-  { id: 'desk', n: '07', label: 'Latest thinking' },
+  { id: 'mick-factor', n: '02', label: 'The MICK Factor' },
+  { id: 'work', n: '03', label: 'Work with Mick' },
+  { id: 'keynotes', n: '04', label: 'Keynotes' },
+  { id: 'story', n: '05', label: 'The story' },
+  { id: 'book', n: '06', label: 'Book + podcast' },
+  { id: 'gravity', n: '07', label: 'Gravity Greenville' },
+  { id: 'desk', n: '08', label: 'Latest thinking' },
 ];
 ---
 <Base description="Mick Hunt is a keynote speaker, USA TODAY bestselling author and AI founder. He helps leaders hold the human standard while AI changes the work.">
@@ -128,11 +131,31 @@ const chapters = [
     </div>
   </section>
 
-  <!-- 02 Work with Mick -->
+  <!-- 02 The MICK Factor -->
+  <section id="mick-factor" class="hm-mf">
+    <div class="hm-mf-stage">
+      <video class="hm-mf-loop" src="/video/mick-factor-loop.mp4" poster="/img/mick-factor-loop-poster.webp" width="1280" height="720" autoplay muted loop playsinline aria-hidden="true" tabindex="-1"></video>
+      <div class="wrap hm-mf-in">
+        <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>02</p>
+        <h2 class="rv"><img src="/img/mick-factor-logo.svg" alt="The MICK Factor" /></h2>
+        <p class="hm-mf-line rv" style="--d:1">Les Brown took Mick's own name and handed it back to him as a standard to live up to.</p>
+        <div class="btn-row rv" style="--d:2">
+          <button class="btn btn-gold btn-lg" type="button" data-mick-film>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="#0A0E1A" aria-hidden="true"><polygon points="5 3 21 12 5 21 5 3" /></svg>
+            Watch the film
+          </button>
+          <a class="btn btn-ghost btn-lg" href="/frameworks/the-mick-factor">See the four letters</a>
+        </div>
+      </div>
+    </div>
+    <div class="wrap"><MickLetters /></div>
+  </section>
+
+  <!-- 03 Work with Mick -->
   <section id="work" class="ed-ch ed-ch-navy">
     <div class="wrap ed-two">
       <div class="ed-two-head">
-        <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>02</p>
+        <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>03</p>
         <h2 class="ed-h rv">Bring the standard into <em>your building.</em></h2>
         <p class="ed-sub rv">On the stage, inside your leadership team, or in the systems your people use every day.</p>
       </div>
@@ -150,12 +173,12 @@ const chapters = [
     </div>
   </section>
 
-  <!-- 03 Keynotes -->
+  <!-- 04 Keynotes -->
   <section id="keynotes" class="ed-ch ed-ch-dark">
     <div class="wrap">
       <div class="hm-head">
         <div>
-          <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>03</p>
+          <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>04</p>
           <h2 class="ed-h rv">Leadership doesn't need more motivation. <em>It needs standards.</em></h2>
         </div>
         <p class="ed-sub rv" style="--d:1">Every talk runs Q&amp;A throughout, lands the big moment early, and leaves your people with a framework they use the next day.</p>
@@ -185,7 +208,7 @@ const chapters = [
     </div>
   </section>
 
-  <!-- 04 The story -->
+  <!-- 05 The story -->
   <section id="story" class="ed-ch ed-ch-navy hm-story">
     <div class="wrap hm-story-grid">
       <figure class="hm-story-photo rv-clip">
@@ -193,7 +216,7 @@ const chapters = [
         <figcaption>Les Brown, who wrote the foreword, in conversation with Mick at Lead Loud.</figcaption>
       </figure>
       <div class="hm-story-copy">
-        <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>04</p>
+        <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>05</p>
         <h2 class="ed-h rv">He never had a leader. So he became the one his family needed.</h2>
         <p class="ed-sub rv">At ten years old, Mick made a promise to his mother. Les Brown, Daymond John, Robert Irvine and Chris Voss helped him keep it.</p>
         <a class="link-arrow rv" href="/about">Read Mick's story</a>
@@ -221,10 +244,10 @@ const chapters = [
     </div>
   </section>
 
-  <!-- 05 Book + podcast -->
+  <!-- 06 Book + podcast -->
   <section id="book" class="ed-ch ed-ch-navy">
     <div class="wrap">
-      <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>05</p>
+      <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>06</p>
       <div class="hm-pair">
         <article class="hm-spread rv">
           <img src="/img/book-cover.webp" alt="How to Be a Good Leader When You've Never Had One, by Mick Hunt" width="180" height="269" loading="lazy" class="hm-cover" />
@@ -248,11 +271,11 @@ const chapters = [
     </div>
   </section>
 
-  <!-- 06 Gravity Greenville -->
+  <!-- 07 Gravity Greenville -->
   <section id="gravity" class="ed-ch ed-ch-warm">
     <div class="wrap hm-grav">
       <div class="hm-grav-copy">
-        <p class="ed-num rv" aria-hidden="true"><span>March 18 + 19, 2027</span>06</p>
+        <p class="ed-num rv" aria-hidden="true"><span>March 18 + 19, 2027</span>07</p>
         <h2 class="ed-h rv">Greenville <em>has pull.</em></h2>
         <p class="ed-sub rv">Two days in one room with Mick, Daymond John, Robert Irvine and Chris Voss. Built for the founders and leaders of the Upstate. Bring a real business problem. Leave with a plan.</p>
         <ul class="hm-grav-days rv">
@@ -270,11 +293,11 @@ const chapters = [
     </div>
   </section>
 
-  <!-- 07 Latest thinking -->
+  <!-- 08 Latest thinking -->
   <section id="desk" class="ed-ch ed-ch-dark">
     <div class="wrap ed-two">
       <div class="ed-two-head">
-        <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>07</p>
+        <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>08</p>
         <h2 class="ed-h rv">From Mick's <em>desk.</em></h2>
         <a class="link-arrow rv" href="/blog" style="margin-top:20px;display:inline-flex">All articles</a>
       </div>
@@ -307,6 +330,7 @@ const chapters = [
       </div>
     </div>
   </section>
+  <MickFilm />
 </div>
 </Base>
 
@@ -345,6 +369,17 @@ const chapters = [
   .hm-four li{display:flex;align-items:baseline;gap:22px;padding:18px 0;border-bottom:1px solid rgba(250,250,247,.1);font-family:var(--display);font-size:clamp(46px,5.4vw,82px);line-height:1;text-transform:uppercase;color:var(--bone)}
   .hm-four li span{font-size:18px;color:rgba(250,250,247,.4);min-width:30px}
   .hm-four li.gold{color:var(--gold)}
+
+  /* The MICK Factor: the film's silent loop fills the screen, the logo sits on it */
+  .hm-mf{position:relative;padding-bottom:clamp(56px,7vw,96px);background:var(--midnight);scroll-margin-top:72px}
+  .hm-mf-stage{position:relative;min-height:min(780px,calc(100vh - 170px));display:flex;align-items:center;overflow:hidden}
+  .hm-mf-loop{position:absolute;inset:0 0 0 auto;width:74%;height:100%;object-fit:cover;object-position:50% 25%}
+  .hm-mf-stage::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--midnight) 26%,rgba(10,14,26,.72) 42%,rgba(10,14,26,.08) 68%),linear-gradient(0deg,var(--midnight) 0,transparent 24%,transparent 80%,var(--midnight) 100%)}
+  .hm-mf-in{position:relative;z-index:1;width:100%;padding-top:72px;padding-bottom:64px;display:flex;flex-direction:column;align-items:flex-start;gap:26px}
+  .hm-mf-in .ed-num{margin:0}
+  .hm-mf h2{width:min(100%,clamp(330px,35vw,500px))}
+  .hm-mf h2 img{width:100%;height:auto}
+  .hm-mf-line{max-width:27ch;font-size:clamp(21px,1.9vw,27px);line-height:1.4;font-weight:600;color:var(--bone)}
 
   .hm-head{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,.9fr);gap:clamp(24px,5vw,80px);align-items:end}
   .hm-head .ed-h{max-width:18ch}
@@ -420,6 +455,13 @@ const chapters = [
     .hm-head,.hm-quotes,.hm-pair,.hm-grav,.hm-story-grid{grid-template-columns:1fr}
     .hm-mentors{grid-template-columns:1fr}
     .hm-grav-video{margin:0 auto}
+  }
+  @media (max-width:760px){
+    .hm-mf-stage{min-height:0;flex-direction:column;align-items:stretch}
+    .hm-mf-loop{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:4/3}
+    .hm-mf h2{width:100%;max-width:420px}
+    .hm-mf-stage::after{background:linear-gradient(0deg,transparent,transparent)}
+    .hm-mf-in{padding-top:28px;padding-bottom:44px}
   }
   @media (max-width:560px){
     .hm-talks{grid-template-columns:1fr}

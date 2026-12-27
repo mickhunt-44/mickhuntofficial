@@ -1,22 +1,125 @@
 ---
 import Base from '../../layouts/Base.astro';
-import PageHero from '../../components/PageHero.astro';
-import { FRAMEWORKS } from '../../data/frameworks.js';
+import EdMotion from '../../components/EdMotion.astro';
+import MickFilm from '../../components/MickFilm.astro';
+import MickLetters from '../../components/MickLetters.astro';
+import { FRAMEWORKS, bySlug } from '../../data/frameworks.js';
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Frameworks', href: '/frameworks' }];
 const itemList = { '@context': 'https://schema.org', '@type': 'ItemList', name: "Mick Hunt's leadership frameworks", itemListElement: FRAMEWORKS.map((f, i) => ({ '@type': 'ListItem', position: i + 1, url: 'https://mickhuntofficial.com/frameworks/' + f.slug, name: f.name })) };
+
+// The MICK Factor leads the page. The rest sit under the problem they solve.
+const groups = [
+  { id: 'standard', a: 'Raise', b: 'the standard.', s: 'For the team that has started to settle.', list: ['the-human-standard', 'the-dependability-standard', 'small-things-all-things'] },
+  { id: 'decide', a: 'Make', b: 'the call.', s: 'For the decision everybody is waiting on.', list: ['the-bed-has-got-to-go', 'the-70-percent-rule', 'lead-loud'] },
+  { id: 'yourself', a: 'Lead yourself', b: 'first.', s: 'For the leader holding everybody else up.', list: ['the-power-of-because', 'the-emotion-of-leadership', 'equip-360'] },
+  { id: 'room', a: 'Win', b: 'the room.', s: 'For the meeting, the pitch and the big day.', list: ['four-leadership-traits', 'the-emotion-of-sales', 'performing-when-it-matters-most'] },
+];
+// A framework added later without a group still shows, at the end of the last one.
+const placed = new Set(groups.flatMap((g) => g.list).concat('the-mick-factor'));
+groups[groups.length - 1].list.push(...FRAMEWORKS.filter((f) => !placed.has(f.slug)).map((f) => f.slug));
+const others = FRAMEWORKS.length - 1;
+const word = ['', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten', 'eleven', 'twelve', 'thirteen', 'fourteen', 'fifteen'][others] || others;
+const chapters = [{ id: 'more', n: '', label: 'Pick your problem' }, ...groups.map((g) => ({ id: g.id, n: '', label: `${g.a} ${g.b}`.replace('.', '') }))];
 ---
-<Base title="Leadership Frameworks" description="Mick Hunt's leadership frameworks: The Human Standard, The B.E.D. Has Got to Go, Lead Loud, The Dependability Standard, The 70% Rule, The MICK Factor and more." crumbs={crumbs} jsonld={[itemList]}>
-  <PageHero image="/img/les-brown-fireside.webp" pos="50% 35%" eyebrow="Frameworks" title="Ideas you can" gold="use on Monday." lede="Every keynote, program and book chapter runs on these. Each one is short enough to remember and specific enough to act on." />
-  <section class="section">
-    <div class="wrap grid" style="--min:300px">
-      {FRAMEWORKS.map((f, i) => (
-        <a class="card" href={`/frameworks/${f.slug}`}>
-          <span class={`tag ${f.badge ? 'new' : ''}`}>{f.badge || `Framework ${String(i + 1).padStart(2, '0')}`}</span>
-          <h2 class="h3" style="font-size:28px">{f.name}</h2>
-          <p>{f.short}</p>
-          <span class="link-arrow push">Read it</span>
-        </a>
+<Base title="Leadership Frameworks" description="Mick Hunt's leadership frameworks, led by The MICK Factor, named by Les Brown. Plus The Human Standard, The B.E.D. Has Got to Go, Lead Loud, The 70% Rule and more." crumbs={crumbs} jsonld={[itemList]}>
+<EdMotion chapters={chapters} railStart="more" />
+<div class="ed fw">
+
+  <!-- The MICK Factor leads -->
+  <header class="ed-hero fw-hero">
+    <div class="wrap fw-hero-grid">
+      <div class="ed-hero-copy">
+        <p class="ed-dateline rv">Start here</p>
+        <h1 class="rv" style="--d:1">It starts with <em>his name.</em></h1>
+        <p class="ed-hero-lede rv" style="--d:2">Every keynote, program and book chapter runs on Mick's frameworks. This is the one to learn first. Les Brown gave it to him, one letter at a time.</p>
+        <div class="btn-row rv" style="--d:3"><a class="btn btn-gold btn-lg" href="/frameworks/the-mick-factor">Learn The MICK Factor</a></div>
+      </div>
+      <figure class="fw-film rv" style="--d:2">
+        <img src="/img/mick-factor-still.webp" alt="Les Brown and Mick Hunt" width="1280" height="720" fetchpriority="high" />
+        <img class="fw-film-logo" src="/img/mick-factor-logo.svg" alt="The MICK Factor" />
+        <button class="fw-play" type="button" data-mick-film aria-label="Play the MICK Factor film"><svg width="30" height="30" viewBox="0 0 24 24" fill="#0A0E1A" aria-hidden="true"><polygon points="7 4 20 12 7 20 7 4" /></svg></button>
+      </figure>
+    </div>
+    <div class="wrap fw-letters"><MickLetters /></div>
+  </header>
+
+  <!-- The rest, by problem -->
+  <section id="more" class="ed-ch ed-ch-dark">
+    <div class="wrap">
+      <h2 class="ed-h rv">Now pick the problem <em>in front of you.</em></h2>
+      <p class="ed-sub rv">The other {word}. Each one is short enough to remember and specific enough to use on Monday.</p>
+      {groups.map((g) => (
+        <div class="ed-two fw-group" id={g.id}>
+          <div class="ed-two-head">
+            <h3 class="rv">{g.a} <em>{g.b}</em></h3>
+            <p class="rv">{g.s}</p>
+          </div>
+          <ul class="ed-list">
+            {g.list.map((s) => bySlug[s]).map((f, i) => (
+              <li class="rv" style={`--d:${i}`}>
+                <a class="ed-list-row fw-row" href={`/frameworks/${f.slug}`}>
+                  <span class="ed-list-t"><strong>{f.name}</strong><span>{f.short}</span></span>
+                  <span class="ed-list-arrow" aria-hidden="true">&rarr;</span>
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
       ))}
     </div>
   </section>
+
+  <!-- Book -->
+  <section class="ed-close fw-close">
+    <div class="wrap fw-bring">
+      <figure class="fw-bring-photo rv-clip"><img src="/img/mick-blazer-sitting.webp" alt="Mick Hunt in a blue blazer, sitting in a leather chair" loading="lazy" width="972" height="1619" /></figure>
+      <div>
+        <h2 class="rv">Reading it is a start. <em>Living it takes a room.</em></h2>
+        <p class="ed-sub rv">Bring Mick in and your people leave with one framework they all share and use the next day.</p>
+        <div class="btn-row rv">
+          <a class="btn btn-gold btn-lg" href="/speaking#book">Book Mick to Speak</a>
+          <a class="btn btn-ghost btn-lg" href="/programs">Bring Mick to your team</a>
+        </div>
+      </div>
+    </div>
+  </section>
+  <MickFilm />
+</div>
 </Base>
+<style>
+  .fw{overflow-x:clip}
+  .fw-hero{padding:36px 0 0}
+  .fw-hero-grid{display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);gap:clamp(32px,4.5vw,72px);align-items:center}
+  .fw-hero h1{font-size:clamp(50px,6.4vw,96px)}
+  .fw .ed-hero-lede{text-wrap:balance}
+  .fw-film{position:relative;margin:0;aspect-ratio:16/9;border-radius:18px;overflow:hidden;background:#111;box-shadow:0 50px 90px -45px rgba(0,0,0,.95)}
+  .fw-film>img:first-child{width:100%;height:100%;object-fit:cover}
+  .fw-film::after{content:"";position:absolute;inset:50% 0 0 0;background:linear-gradient(0deg,rgba(10,14,26,.92),transparent)}
+  .fw-film-logo{position:absolute;z-index:1;left:50%;bottom:5%;width:31%;height:auto;transform:translateX(-50%)}
+  .fw-play{position:absolute;z-index:2;left:50%;top:44%;width:84px;height:84px;margin:-42px 0 0 -42px;border-radius:50%;border:0;background:var(--gold);display:grid;place-items:center;cursor:pointer;transition:transform .15s}
+  .fw-play:hover{transform:scale(1.06)}
+  .fw-play:focus-visible{outline:3px solid var(--bone);outline-offset:4px}
+  .fw-letters{margin-top:clamp(40px,5vw,72px)}
+  .fw .ed-h{max-width:22ch}
+  .fw-group{padding:clamp(48px,6vw,84px) 0 0;scroll-margin-top:72px}
+  .fw-group .ed-two-head{top:110px}
+  .fw-group h3{font-size:clamp(38px,4vw,60px);line-height:1}
+  .fw-group .ed-two-head p{margin-top:14px;font-size:18px;line-height:1.55;color:var(--mist);max-width:36ch}
+  .fw-row{grid-template-columns:minmax(0,1fr) 28px;padding:24px 0}
+  .fw .fw-close{padding:clamp(88px,10vw,140px) 0}
+  .fw-bring{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:clamp(32px,6vw,96px);align-items:center}
+  .fw .fw-close h2{font-size:clamp(44px,5.4vw,82px);line-height:.95}
+  .fw .fw-close .ed-sub{margin-left:0}
+  .fw .fw-close .btn-row{justify-content:flex-start;margin-top:36px}
+  .fw-bring-photo{margin:0;border-radius:18px;overflow:hidden}
+  .fw-bring-photo img{width:100%;height:auto;aspect-ratio:3/4;object-fit:cover;object-position:50% 22%}
+  @media (max-width:960px){
+    .fw-hero-grid,.fw-bring{grid-template-columns:minmax(0,1fr)}
+    .fw-bring-photo img{aspect-ratio:1;object-position:50% 14%}
+    .fw-group .ed-list{margin-top:4px}
+  }
+  @media (max-width:640px){
+    .fw-hero{padding-top:24px}
+    .fw-play{width:60px;height:60px;margin:-30px 0 0 -30px}
+  }
+</style>

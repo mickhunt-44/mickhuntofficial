@@ -3,6 +3,21 @@
 
 export const FRAMEWORKS = [
   {
+    slug: 'the-mick-factor',
+    name: 'The MICK Factor',
+    short: 'Master what you love. Invest in yourself. Commit to greatness. Kindred spirits.',
+    def: "The MICK Factor is Mick Hunt's foundational leadership framework, named and given to him by his mentor Les Brown. It stands for Master what you love, Invest in yourself, Commit to greatness and Kindred spirits.",
+    // This framework has its own page: src/pages/frameworks/the-mick-factor.astro
+    ownPage: true,
+    body: [],
+    parts: [
+      { name: 'Master what you love', text: 'Talent gets you in the room. Mastery gets you asked back.' },
+      { name: 'Invest in yourself', text: 'Your skills compound or they decay. There is no neutral.' },
+      { name: 'Commit to greatness', text: 'Greatness requires you to keep going.' },
+      { name: 'Kindred spirits', text: 'Your character decides who walks with you.' },
+    ],
+  },
+  {
     slug: 'the-human-standard',
     name: 'The Human Standard',
     badge: 'New for 2026',
@@ -111,21 +126,6 @@ export const FRAMEWORKS = [
       'Put a checkpoint on the calendar to review the call.',
     ],
     tool: 'decision-making',
-  },
-  {
-    slug: 'the-mick-factor',
-    name: 'The MICK Factor',
-    short: 'Master what you love. Invest in yourself. Commit to greatness. Kindred spirits.',
-    def: "The MICK Factor is Mick Hunt's foundational leadership framework, named and given to him by his mentor Les Brown. It stands for Master what you love, Invest in yourself, Commit to greatness and Kindred spirits.",
-    // This framework has its own page: src/pages/frameworks/the-mick-factor.astro
-    ownPage: true,
-    body: [],
-    parts: [
-      { name: 'Master what you love', text: 'Talent gets you in the room. Mastery gets you asked back.' },
-      { name: 'Invest in yourself', text: 'Your skills compound or they decay. There is no neutral.' },
-      { name: 'Commit to greatness', text: 'Greatness requires you to keep going.' },
-      { name: 'Kindred spirits', text: 'Your character decides who walks with you.' },
-    ],
   },
   {
     slug: 'the-power-of-because',
