@@ -24,9 +24,17 @@ function firstTouch() {
 
 // Mick's private podcast invite goes straight to HQ, which checks the invite code.
 const HQ_INVITE_URL = 'https://hq.mickhuntofficial.com/api/public/guest-invite';
+// A yes from the guest page goes to Kris the same way.
+const HQ_YES_URL = 'https://hq.mickhuntofficial.com/api/public/guest-yes';
 
 export async function submitToCRM(form, data, page) {
-  const res = form === 'podcast_vip'
+  const res = form === 'guest_yes'
+    ? await fetch(HQ_YES_URL, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({ ...data, weeks: [].concat(data.weeks || []) }),
+      })
+    : form === 'podcast_vip'
     ? await fetch(HQ_INVITE_URL, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },

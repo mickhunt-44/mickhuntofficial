@@ -221,12 +221,29 @@
           "value": "no-referrer"
         }
       ]
+    },
+    {
+      "source": "/guest(.*)",
+      "headers": [
+        {
+          "key": "X-Robots-Tag",
+          "value": "noindex, nofollow"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "no-referrer"
+        }
+      ]
     }
   ],
   "rewrites": [
     {
       "source": "/podcast/invite/:code",
       "destination": "/podcast/invite"
+    },
+    {
+      "source": "/guest/:code",
+      "destination": "/guest"
     }
   ]
 }
