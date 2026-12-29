@@ -28,6 +28,7 @@ export const LINKS = {
   gravity: 'https://gravitygreenville.com',
   robertIrvineFoundation: 'https://www.robertirvinefoundation.org/',
   tia: 'https://theintelligentagent.ai',
+  fortune: 'https://fortune.com/2025/09/06/podcast-mick-hunt-top-insurance-salesman-no-one-apple-podcasts-millions-a-year-gen-z-need-a-phone-find-your-because-mick-unplugged/', // Fortune feature on Mick, Sept 6, 2025
 };
 
 // Video links. Leave as null until Mick uploads to YouTube or Vimeo.

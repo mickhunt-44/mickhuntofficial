@@ -48,9 +48,12 @@ const chapters = [
 
   <!-- Opening -->
   <header class="hm-hero">
-    <figure class="hm-hero-photo">
-      <img src="/img/hero-mick-room.webp" alt="Mick Hunt with a microphone, speaking to a room of leaders" width="1350" height="1800" fetchpriority="high" />
-    </figure>
+    <div class="hm-hero-film" data-opening>
+      <picture>
+        <source media="(max-width:960px)" srcset="/img/home-opening-phone.webp" width="1170" height="1500" />
+        <img src="/img/home-opening-computer.webp" alt="Mick Hunt with a microphone, speaking to a room of leaders" width="1776" height="1350" fetchpriority="high" />
+      </picture>
+    </div>
     <div class="wrap hm-hero-in">
       <div class="hm-hero-copy">
         <p class="ed-dateline rv">The voice of modern leadership</p>
@@ -63,15 +66,21 @@ const chapters = [
             Watch the reel
           </a>
         </div>
-        <p class="hm-les rv" style="--d:4">Trained by Les Brown. Called <b>"The Chosen One"</b> by Les Brown himself.</p>
       </div>
     </div>
-    <a class="ed-scroll" href="#proof" aria-label="Keep reading"><span></span></a>
+    <div class="hm-now">
+      <div class="wrap hm-now-row">
+        <a href={LINKS.fortune} rel="noopener"><span>In the news</span><b>Featured in Fortune</b></a>
+        <a href="/book"><span>The book</span><b>USA TODAY bestseller</b></a>
+        <a class="hm-now-next" href={LINKS.gravity} rel="noopener"><span>Next on stage</span><b>Gravity Greenville, March 18 and 19</b><i>Get passes</i></a>
+      </div>
+    </div>
   </header>
 
   <!-- Proof -->
   <section id="proof" class="hm-proof" aria-label="Proof">
     <div class="wrap">
+      <p class="hm-les rv">Trained by Les Brown. Called <b>"The Chosen One"</b> by Les Brown himself.</p>
       <div class="ed-stats" style="--n:4">
         {stats.map((s, i) => (
           <div class="ed-stat rv" style={`--d:${i}`}>
@@ -334,17 +343,60 @@ const chapters = [
 </div>
 </Base>
 
+<script>
+  // The opening footage loads after the page does, and only where it helps. Everyone else keeps the still photo:
+  // reduced motion, data saver, slow connections, browsers that block it, or a file that fails to load.
+  const film = document.querySelector<HTMLElement>('[data-opening]');
+  const still = window.matchMedia('(prefers-reduced-motion: reduce)');
+  const net = (navigator as any).connection;
+  const light = net && (net.saveData || /(^|-)2g$|^3g$/.test(net.effectiveType || ''));
+  if (film && !still.matches && !light) {
+    const start = () => {
+      const v = document.createElement('video');
+      v.muted = true;
+      v.loop = true;
+      v.playsInline = true;
+      v.setAttribute('muted', '');
+      v.setAttribute('playsinline', '');
+      v.setAttribute('aria-hidden', 'true');
+      v.tabIndex = -1;
+      v.src = window.matchMedia('(max-width:960px)').matches ? '/video/home-opening-phone.mp4' : '/video/home-opening-computer.mp4';
+      v.addEventListener('playing', () => v.classList.add('on'), { once: true });
+      v.addEventListener('error', () => v.remove(), { once: true });
+      film.append(v);
+      const play = () => { v.play().catch(() => {}); };
+      // Rest when it is off screen.
+      if ('IntersectionObserver' in window) new IntersectionObserver((e) => (e[0].isIntersecting ? play() : v.pause())).observe(film);
+      else play();
+      still.addEventListener('change', () => { if (still.matches) v.remove(); });
+    };
+    if (document.readyState === 'complete') start();
+    else window.addEventListener('load', start, { once: true });
+  }
+</script>
+
 <style>
-  /* Hero: copy left, photo bleeding off the right edge */
-  .hm-hero{position:relative;min-height:calc(100vh - 72px);display:flex;align-items:center;padding:48px 0 96px;overflow:hidden}
-  .hm-hero-photo{position:absolute;top:0;right:0;bottom:0;width:48%;margin:0}
-  .hm-hero-photo img{width:100%;height:100%;object-fit:cover;object-position:30% 26%;animation:ed-settle 2.4s cubic-bezier(.2,.7,.2,1) both}
-  .hm-hero-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--midnight) 0,rgba(10,14,26,.55) 22%,transparent 55%),linear-gradient(0deg,var(--midnight) 0,transparent 28%)}
-  .hm-hero-in{position:relative;z-index:1;width:100%}
+  /* Opening: real stage footage bleeding off the right edge, over the still photo it falls back to */
+  .hm-hero{position:relative;min-height:calc(100vh - 72px);display:flex;flex-direction:column;justify-content:space-between;overflow:hidden;background:var(--midnight)}
+  .hm-hero-film{position:absolute;top:0;right:0;width:76%;height:100%}
+  .hm-hero-film img,.hm-hero-film :global(video){position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:60% 30%}
+  .hm-hero-film :global(video){opacity:0;transition:opacity .5s ease}
+  .hm-hero-film :global(video.on){opacity:1}
+  .hm-hero::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(90deg,var(--midnight) 24%,rgba(10,14,26,.9) 38%,rgba(10,14,26,.5) 52%,rgba(10,14,26,0) 70%),linear-gradient(0deg,rgba(10,14,26,.9) 0,transparent 26%)}
+  .hm-hero-in{position:relative;z-index:1;width:100%;flex:1;display:flex;align-items:center;padding-top:40px;padding-bottom:32px}
   .hm-hero-copy{max-width:640px;display:flex;flex-direction:column;gap:24px}
   .hm-hero h1{margin:0;font-size:clamp(50px,6.6vw,100px);line-height:.92}
-  .hm-les{margin:6px 0 0;font-size:15px;color:rgba(250,250,247,.62)}
-  .hm-les b{color:var(--bone)}
+  .hm-now{position:relative;z-index:1;border-top:1px solid rgba(217,164,60,.4);background:rgba(10,14,26,.78);backdrop-filter:blur(10px)}
+  .hm-now-row{display:grid;grid-template-columns:auto auto 1fr;gap:clamp(28px,4.4vw,72px);padding-top:20px;padding-bottom:22px;align-items:center}
+  .hm-now a{display:grid;gap:5px;color:inherit;text-decoration:none}
+  .hm-now span{font-size:13px;font-weight:600;color:var(--gold)}
+  .hm-now b{font-family:var(--display);font-weight:400;font-size:25px;line-height:1.05;text-transform:uppercase;color:var(--bone);transition:color .25s ease}
+  .hm-now a:hover b{color:var(--gold)}
+  .hm-now-next{grid-template-columns:1fr auto;align-items:center;justify-self:end;column-gap:28px!important}
+  .hm-now-next i{grid-row:1/3;grid-column:2;font-style:normal;font-weight:700;font-size:16px;color:var(--bone);border:1.5px solid rgba(250,250,247,.55);border-radius:6px;padding:12px 18px;transition:border-color .25s ease}
+  .hm-now-next:hover i{border-color:var(--gold)}
+  .hm-les{margin:0 auto;padding:clamp(48px,6vw,80px) 0 clamp(40px,5vw,64px);max-width:30ch;text-align:center;font-size:clamp(22px,2.1vw,30px);line-height:1.4;font-weight:600;color:rgba(250,250,247,.78)}
+  .hm-les b{color:var(--gold)}
 
   .hm-proof{padding:0 0 clamp(64px,8vw,96px)}
   .hm-ticker{margin-top:clamp(40px,5vw,64px);overflow:hidden;mask-image:linear-gradient(90deg,transparent,#000 10%,#000 90%,transparent)}
@@ -442,16 +494,29 @@ const chapters = [
   .ed-close h2{font-size:clamp(46px,6.4vw,96px)}
 
   @media (max-width:1100px){
+    .hm-now b{font-size:21px}
     .hm-talks{grid-template-columns:repeat(2,minmax(0,1fr))}
     .hm-talks li:nth-child(odd){border-left:0}
     .hm-talks li:nth-child(odd) a{padding-left:0}
     .hm-talks li:nth-child(n+3){border-top:1px solid rgba(250,250,247,.08)}
   }
   @media (max-width:960px){
-    .hm-hero{min-height:0;flex-direction:column;align-items:stretch;padding-top:0}
-    .hm-hero-photo{position:relative;width:100%;height:min(56vh,480px)}
-    .hm-hero-photo::after{background:linear-gradient(0deg,var(--midnight) 0,transparent 45%)}
-    .hm-hero-in{margin-top:-90px}
+    .hm-hero{min-height:0}
+    .hm-hero-film{width:100%;height:470px}
+    .hm-hero-film img,.hm-hero-film :global(video){object-position:50% 20%}
+    .hm-hero::after{inset:0 0 auto 0;height:472px;background:linear-gradient(0deg,var(--midnight) 0,rgba(10,14,26,.8) 26%,rgba(10,14,26,0) 56%)}
+    .hm-hero-in{padding-top:292px;padding-bottom:28px}
+    .hm-hero-copy{gap:18px;max-width:none}
+    .hm-hero h1{font-size:clamp(40px,13.6vw,72px)}
+    .hm-hero .ed-dateline{font-size:11.5px;letter-spacing:.2em;gap:10px}
+    .hm-hero .ed-dateline::before{width:24px}
+    .hm-hero .ed-hero-lede{font-size:18px;order:5}
+    :global(html.ed-motion .ed .hm-hero) .ed-hero-lede.rv{opacity:1;transform:none}
+    .hm-hero .btn-row{display:grid;grid-template-columns:1fr;gap:10px}
+    .hm-hero .btn{justify-content:center;width:100%}
+    .hm-now-row{grid-template-columns:1fr 1fr;gap:18px 20px}
+    .hm-now b{font-size:21px}
+    .hm-now-next{grid-column:1/3;justify-self:stretch;border-top:1px solid rgba(250,250,247,.12);padding-top:16px}
     .hm-head,.hm-quotes,.hm-pair,.hm-grav,.hm-story-grid{grid-template-columns:1fr}
     .hm-mentors{grid-template-columns:1fr}
     .hm-grav-video{margin:0 auto}
@@ -474,5 +539,5 @@ const chapters = [
     .hm-grav-days{grid-template-columns:1fr}
     .hm-grav-days li+li{padding-left:0;border-left:0}
   }
-  @media (prefers-reduced-motion:reduce){.hm-ticker-track{animation:none}.hm-hero-photo img{animation:none}}
+  @media (prefers-reduced-motion:reduce){.hm-ticker-track{animation:none}}
 </style>
