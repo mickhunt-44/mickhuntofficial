@@ -54,20 +54,34 @@ export function parse(xml) {
   }).filter((e) => /^[\w-]{11}$/.test(e.id) && e.date && e.title && !/#shorts|\btrailer\b/i.test(e.title));
 }
 
-// How long a video runs, from its own page. Read only as far as needed, and remembered: a length never changes.
+// What a video's own page says: how long it runs, its title and when it went up. Remembered, since none of it changes.
 const known = new Map();
-async function runs(id) {
+async function look(id) {
   if (known.has(id)) return known.get(id);
   try {
     const res = await fetch(`https://www.youtube.com/watch?v=${id}&hl=en`, { signal: AbortSignal.timeout(4000) });
     if (!res.ok) return null;
     const html = await res.text();
-    if (/"isUpcoming":true/.test(html)) return 0;            // a premiere that has not aired yet
-    const m = html.match(/"lengthSeconds":"(\d+)"/);
-    if (!m) return null;
-    known.set(id, +m[1]);
-    return +m[1];
+    if (/"isUpcoming":true/.test(html)) return { sec: 0 };   // a premiere that has not aired yet
+    const get = (re) => (html.match(re) || [])[1] || '';
+    const sec = +get(/"lengthSeconds":"(\d+)"/);
+    if (!sec) return null;
+    const up = new Date(get(/itemprop="datePublished" content="([^"]+)"/));
+    const v = { sec, up, title: unescape(get(/<meta name="title" content="([^"]*)"/)) };
+    known.set(id, v);
+    return v;
   } catch { return null; }
+}
+// YouTube's feeds can run up to fifteen minutes behind. The channel page doesn't, so on a drop morning
+// the newest videos there are checked too, until that day's episode is in.
+export async function fromChannel(have) {
+  try {
+    const res = await fetch('https://www.youtube.com/@MickUnpluggedPodcast/videos?hl=en', { signal: AbortSignal.timeout(4000) });
+    if (!res.ok) return [];
+    const ids = [...new Set([...(await res.text()).matchAll(/"videoId":"([\w-]{11})"/g)].map((m) => m[1]))].slice(0, 4).filter((id) => !have.has(id));
+    const seen = await Promise.all(ids.map(async (id) => ({ id, ...(await look(id)) })));
+    return seen.filter((v) => v.sec >= FULL && v.title && !isNaN(v.up)).map((v) => ({ id: v.id, up: v.up, date: eastern(v.up).date, title: v.title }));
+  } catch { return []; }
 }
 // Went up in the 6 AM hour on a drop day: the tie-breaker when YouTube won't say how long a video runs.
 const onDrop = (up) => { const e = eastern(up); return DROP.days.includes(e.day) && e.sec >= DROP.at && e.sec < DROP.at + 3600; };
@@ -82,16 +96,18 @@ const read = async (url) => {
 const byDate = (a, b) => (b.up || 0) - (a.up || 0) || b.date.localeCompare(a.date);
 const finish = (list) => list.sort(byDate).slice(0, SHOW).map((e) => ({ id: e.id, date: e.date, ...split(e.title) }));
 
-export async function latestEpisodes() {
+export async function latestEpisodes(now = new Date()) {
   const [listed, uploads] = (await Promise.allSettled(FEEDS.map(read))).map((r) => r.value || []);
   const have = new Set(listed.map((e) => e.id));
   // Only uploads newer than the sixth listed episode can make the page, so only those are looked up.
   const floor = [...listed].sort(byDate)[SHOW - 1]?.up || 0;
   const extra = await Promise.all(uploads.filter((e) => !have.has(e.id) && e.up > floor).map(async (e) => {
-    const s = await runs(e.id);
-    return (s === null ? onDrop(e.up) : s >= FULL) ? e : null;
+    const v = await look(e.id);
+    return (v ? v.sec >= FULL : onDrop(e.up)) ? e : null;
   }));
   const all = [...listed, ...extra.filter(Boolean)];
+  // keepFor() says one minute only while a drop is due and not in yet.
+  if (all.length && keepFor(now, all.sort(byDate)[0].date) === 60) all.push(...await fromChannel(new Set([...listed, ...uploads].map((e) => e.id))));
   if (all.length < SHOW) return { live: false, episodes: finish([...LAST_KNOWN]) };
   return { live: true, episodes: finish(all) };
 }
