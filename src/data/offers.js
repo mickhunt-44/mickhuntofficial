@@ -99,7 +99,7 @@ export const OFFERS = [
       { t: 'Rehearse', d: 'Run it with Mick until it sounds like you on your best day.' },
       { t: 'Showtime', d: 'Walk on ready. Walk off with a talk you can give for years.' },
     ],
-    proof: [{ v: '15,000', l: 'Largest live audience' }, { v: 'Les Brown', l: 'Trained by, and called "The Chosen One"' }, { v: '4', l: 'Signature keynotes built the same way' }],
+    proof: [{ v: '15,000', l: 'Largest live audience' }, { v: 'Les Brown', l: 'Trained by, and called "The Chosen One"' }, { v: '5', l: 'Signature keynotes built the same way' }],
     form: 'keynote_coaching',
   },
   {

@@ -89,6 +89,7 @@ export const FOOTER = [
   {
     title: 'Ideas',
     links: [
+      { href: '/frameworks/the-mick-factor', label: 'The MICK Factor' },
       { href: '/frameworks', label: 'Frameworks' },
       { href: '/tools', label: 'Free leadership tools' },
       { href: '/blog', label: 'Articles' },

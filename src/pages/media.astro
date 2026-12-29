@@ -7,6 +7,7 @@ import Video from '../components/Video.astro';
 import { VIDEOS } from '../lib/site.js';
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Media', href: '/media' }];
 const topics = [
+  { t: 'The MICK Factor', s: 'Master what you love, Invest in yourself, Commit to greatness, Kindred spirits', href: '/frameworks/the-mick-factor' },
   'What AI is exposing about leadership, and what leaders still owe their people',
   'How to lead when you never had a leader to learn from',
   'Why most companies "transform" by remaking the bed',
@@ -22,7 +23,7 @@ const topics = [
       <div class="stack">
         <Video url={VIDEOS.speakerReel} still="https://i.ytimg.com/vi/lZd8ravuf4k/hqdefault.jpg" alt="Mick Hunt speaker and media reel" title="Speaker and media reel" label="Speaker and media reel" />
         <h2 style="font-size:36px;margin-top:12px">Interview topics</h2>
-        <ul class="checks">{topics.map((t) => <li>{t}</li>)}</ul>
+        <ul class="checks">{topics.map((t) => typeof t === 'string' ? <li>{t}</li> : <li><span><a href={t.href}>{t.t}</a>: {t.s}</span></li>)}</ul>
         <div class="card solid" style="margin-top:12px">
           <h3 style="font-family:var(--body);text-transform:none;font-size:19px;font-weight:800;letter-spacing:0">Bios and photos</h3>
           <p>Short and medium bios, an introduction script and photos live in the speaker kit.</p>
