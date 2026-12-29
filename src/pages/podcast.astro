@@ -4,10 +4,11 @@ import Field from '../components/Field.astro';
 import CrmForm from '../components/CrmForm.astro';
 import EdMotion from '../components/EdMotion.astro';
 import Video from '../components/Video.astro';
+import Episodes from '../components/Episodes.astro';
 import { LINKS, VIDEOS } from '../lib/site.js';
 import { podcastSchema } from '../lib/schema.js';
 const crumbs = [{ name: 'Home', href: '/' }, { name: 'Podcast', href: '/podcast' }];
-const guests = ['Gov. Wes Moore', 'Les Brown', 'Sanya Richards-Ross', 'Daymond John', 'Giada De Laurentiis', 'Darryl Strawberry', 'Gary Vee', "Kevin O'Leary", 'Rickey Smiley', 'D.L. Hughley', 'Robert Irvine', 'Earthquake'];
+const guests = ['Gov. Wes Moore', 'Les Brown', 'Sanya Richards-Ross', 'Daymond John', 'Giada De Laurentiis', 'Darryl Strawberry', 'Gary Vee', "Kevin O'Leary", 'Rickey Smiley', 'D.L. Hughley', 'Robert Irvine', 'Earthquake', 'Jesse Cole', 'Annika Sorenstam', 'Terrell Suggs'];
 const platforms = [
   { href: LINKS.apple, t: 'Apple Podcasts', s: 'Subscribe and never miss an episode.' },
   { href: LINKS.spotify, t: 'Spotify', s: 'Listen on the go, follow the show.' },
@@ -15,10 +16,11 @@ const platforms = [
 ];
 const chapters = [
   { id: 'trailer', n: '01', label: 'The trailer' },
-  { id: 'guests', n: '02', label: 'The guests' },
-  { id: 'room', n: '03', label: 'The room' },
-  { id: 'listen', n: '04', label: 'Listen' },
-  { id: 'partners', n: '05', label: 'Partners' },
+  { id: 'episodes', n: '02', label: 'New episodes' },
+  { id: 'guests', n: '03', label: 'The guests' },
+  { id: 'room', n: '04', label: 'The room' },
+  { id: 'listen', n: '05', label: 'Listen' },
+  { id: 'partners', n: '06', label: 'Partners' },
   { id: 'guest', n: '', label: 'Be a guest' },
 ];
 ---
@@ -79,11 +81,33 @@ const chapters = [
     </div>
   </section>
 
-  <!-- 02 Guests -->
-  <section id="guests" class="ed-ch ed-ch-dark">
+  <!-- 02 Recent episodes -->
+  <section id="episodes" class="ed-ch ed-ch-warm">
     <div class="wrap">
       <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>02</p>
-      <h2 class="ed-h rv">Who has sat <em>across the table.</em></h2>
+      <div class="pc-trailer-head">
+        <h2 class="ed-h rv">Fresh off <em>the mic.</em></h2>
+        <p class="ed-sub rv" style="--d:1">New episodes every Monday and Thursday, 6 AM ET.</p>
+      </div>
+      <Episodes />
+    </div>
+  </section>
+
+  <!-- 03 Guests -->
+  <section id="guests" class="ed-ch ed-ch-dark">
+    <div class="wrap">
+      <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>03</p>
+      <div class="pc-trailer-head">
+        <h2 class="ed-h rv">Who has sat <em>across the table.</em></h2>
+        <p class="ed-sub rv" style="--d:1">Ten of them, in their own words. What they had to push through, and what it built.</p>
+      </div>
+      <figure class="pc-reel rv-clip" data-reel-box>
+        <video poster="/img/podcast-guest-reel-poster.webp" preload="none" playsinline data-reel aria-label="Mick Unplugged guests in their own words: Sanya Richards-Ross, Giada De Laurentiis, Earthquake, Kevin O'Leary, Annika Sorenstam, Terrell Suggs, Robert Irvine, Jesse Cole, Les Brown and Daymond John">
+          <source src="/video/podcast-guest-reel-phone.mp4" type="video/mp4" media="(max-width:620px)" />
+          <source src="/video/podcast-guest-reel.mp4" type="video/mp4" />
+        </video>
+        <button type="button" class="pc-play" data-play><i aria-hidden="true"></i><span>Watch with sound</span></button>
+      </figure>
       <p class="pc-wall" aria-label={guests.join(', ') + ' and 200 more'}>
         {guests.map((g, i) => <span class={'pc-name rv' + (i % 2 ? ' dim' : '')} style={`--d:${i}`} aria-hidden="true">{g}</span>)}
         <span class="pc-name gold rv" style={`--d:${guests.length}`} aria-hidden="true">and 200+ more.</span>
@@ -91,11 +115,11 @@ const chapters = [
     </div>
   </section>
 
-  <!-- 02 The room -->
+  <!-- 04 The room -->
   <section id="room" class="ed-ch ed-ch-navy">
     <div class="wrap ed-two pc-room">
       <div class="ed-two-head">
-        <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>03</p>
+        <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>04</p>
         <h2 class="ed-h rv">No scripts. <em>No polish.</em></h2>
         <p class="ed-sub rv">The best answers come after the rehearsed ones run out. Mick keeps asking until the real story shows up: the failure, the bet, the moment it almost ended.</p>
       </div>
@@ -107,13 +131,13 @@ const chapters = [
     </div>
   </section>
 
-  <!-- 03 Listen -->
+  <!-- 05 Listen -->
   <section id="listen" class="ed-ch ed-ch-dark">
     <div class="wrap ed-two">
       <div class="ed-two-head">
-        <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>04</p>
+        <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>05</p>
         <h2 class="ed-h rv">Pick your <em>platform.</em></h2>
-        <p class="ed-sub rv">New conversations every week.</p>
+        <p class="ed-sub rv">New episodes every Monday and Thursday, 6 AM ET.</p>
       </div>
       <ol class="ed-list">
         {platforms.map((p, i) => (
@@ -129,12 +153,12 @@ const chapters = [
     </div>
   </section>
 
-  <!-- 04 Partners -->
+  <!-- 06 Partners -->
   <section id="partners" class="ed-ch ed-ch-warm">
     <div class="wrap">
       <div class="pc-partner ed-glass rv">
         <div>
-          <p class="ed-num" aria-hidden="true"><span>Sponsors and partners</span>05</p>
+          <p class="ed-num" aria-hidden="true"><span>Sponsors and partners</span>06</p>
           <h2 class="ed-h">Put your brand in front of <em>leaders who act.</em></h2>
         </div>
         <div class="pc-partner-copy">
@@ -176,6 +200,23 @@ const chapters = [
 <script>
   // Respect reduced motion: hold the loop on its poster frame.
   const loop = document.querySelector<HTMLVideoElement>('.pc-loop');
+  // The guest reel: phones get the tall cut and its own cover.
+  const reel = document.querySelector<HTMLVideoElement>('[data-reel]'), play = document.querySelector<HTMLButtonElement>('[data-play]');
+  if (reel && play) {
+    if (window.matchMedia('(max-width:620px)').matches) reel.poster = '/img/podcast-guest-reel-poster-phone.webp';
+    const go = () => { document.querySelectorAll('video').forEach((v) => v !== reel && !v.muted && v.pause()); document.dispatchEvent(new Event('mh:quiet')); reel.controls = true; play.hidden = true; reel.play(); };
+    play.addEventListener('click', go);
+    reel.addEventListener('click', () => { if (!reel.controls) go(); });
+    reel.addEventListener('ended', () => { reel.controls = false; play.hidden = false; reel.load(); });
+  }
+  // One voice at a time: starting any of the three players stops the other two. The trailer goes back to its picture.
+  const trailer = document.querySelector<HTMLElement>('.pc-trailer .media');
+  if (trailer) {
+    const rest = [...trailer.childNodes];
+    const stopTrailer = () => { if (trailer.querySelector('iframe')) trailer.replaceChildren(...rest); };
+    document.addEventListener('mh:quiet', stopTrailer); document.addEventListener('mh:episode', stopTrailer);
+    trailer.querySelector('[data-video]')?.addEventListener('click', () => { reel?.pause(); document.dispatchEvent(new Event('mh:trailer')); });
+  }
   if (loop && window.matchMedia('(prefers-reduced-motion: reduce)').matches) { loop.removeAttribute('autoplay'); loop.pause(); }
 </script>
 </Base>
@@ -214,6 +255,13 @@ const chapters = [
   .pc-trailer-head .ed-sub{margin:0 0 8px}
   .pc-trailer-video{margin-top:clamp(40px,5vw,72px);border-radius:20px;overflow:hidden;box-shadow:0 60px 120px -60px rgba(0,0,0,.95),0 0 0 1px rgba(217,164,60,.18)}
   .pc-trailer-video :global(.media){border-radius:0}
+  .pc-reel{position:relative;margin:clamp(40px,5vw,72px) 0 0}
+  .pc-reel video{display:block;width:100%;aspect-ratio:16/9;border-radius:20px;background:#000;cursor:pointer;box-shadow:0 60px 120px -60px rgba(0,0,0,.95),0 0 0 1px rgba(217,164,60,.18)}
+  .pc-play{position:absolute;left:24px;bottom:24px;border:0;border-radius:999px;background:var(--gold);color:var(--midnight);cursor:pointer;display:flex;align-items:center;gap:14px;padding:16px 26px 16px 22px;font:inherit;font-weight:700;font-size:17px;box-shadow:0 18px 50px rgba(0,0,0,.6);transition:transform .25s}
+  .pc-play:hover{transform:scale(1.03)}
+  .pc-play:focus-visible{outline:3px solid #fff;outline-offset:4px}
+  .pc-play[hidden]{display:none}
+  .pc-play i{width:0;height:0;border-left:17px solid var(--midnight);border-top:11px solid transparent;border-bottom:11px solid transparent}
   .pc-shots{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:18px;margin-top:clamp(0px,4vw,64px)}
   .pc-shot{margin:0;border-radius:18px;overflow:hidden;box-shadow:0 40px 70px -40px rgba(0,0,0,.95);background:#111}
   .pc-shot img{width:100%;height:100%;object-fit:cover;display:block}
@@ -235,6 +283,11 @@ const chapters = [
     .pc-shots{grid-template-columns:1fr}
     .pc-shot:not(.big){grid-column:1}
     .pc-cap{grid-column:1;grid-row:auto}
+  }
+  @media (max-width:620px){
+    .pc-reel{margin-left:-20px;margin-right:-20px}
+    .pc-reel video{border-radius:0;aspect-ratio:4/5}
+    .pc-play{position:static;margin:16px 20px 0;width:calc(100% - 40px);justify-content:center}
   }
   @media (prefers-reduced-motion:reduce){.pc-dot,.pc-wave span,.pc-cover,.pc-monitor{animation:none}}
 </style>
