@@ -107,7 +107,7 @@ const chapters = [
   <section id="episodes" class="ed-ch ed-ch-warm">
     <div class="wrap">
       <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>03</p>
-      <h2 class="ed-h rv">Fresh from <em>the chair.</em></h2>
+      <h2 class="ed-h rv">Fresh off <em>the mic.</em></h2>
       <Episodes />
     </div>
   </section>
@@ -201,7 +201,7 @@ const chapters = [
   const reel = document.querySelector<HTMLVideoElement>('[data-reel]'), play = document.querySelector<HTMLButtonElement>('[data-play]');
   if (reel && play) {
     if (window.matchMedia('(max-width:620px)').matches) reel.poster = '/img/podcast-guest-reel-poster-phone.webp';
-    const go = () => { document.querySelectorAll('video').forEach((v) => v !== reel && !v.muted && v.pause()); reel.controls = true; play.hidden = true; reel.play(); };
+    const go = () => { document.querySelectorAll('video').forEach((v) => v !== reel && !v.muted && v.pause()); document.dispatchEvent(new Event('mh:quiet')); reel.controls = true; play.hidden = true; reel.play(); };
     play.addEventListener('click', go);
     reel.addEventListener('click', () => { if (!reel.controls) go(); });
     reel.addEventListener('ended', () => { reel.controls = false; play.hidden = false; reel.load(); });
