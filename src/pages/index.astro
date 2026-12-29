@@ -392,7 +392,7 @@ const chapters = [
       v.setAttribute('playsinline', '');
       v.setAttribute('aria-hidden', 'true');
       v.tabIndex = -1;
-      v.src = window.matchMedia('(max-width:960px)').matches ? '/video/home-opening-phone.mp4' : '/video/home-opening-computer.mp4';
+      v.src = window.matchMedia('(max-width:960px)').matches ? '/video/home-opening-phone-2.mp4' : '/video/home-opening-computer-2.mp4';
       v.addEventListener('playing', () => v.classList.add('on'), { once: true });
       v.addEventListener('error', () => v.remove(), { once: true });
       film.append(v);
