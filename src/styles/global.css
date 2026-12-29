@@ -200,6 +200,8 @@ figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
 .hp{position:absolute;left:-5000px;width:1px;height:1px;overflow:hidden}
 .check{display:flex;gap:10px;align-items:flex-start;font-size:15px;color:var(--mist)}
 .check input{margin-top:4px;accent-color:var(--gold);width:18px;height:18px}
+.nl-name{flex:1 1 calc(50% - 5px);min-width:0}
+@media (max-width:540px){.nl-name{flex-basis:100%}}
 .form-status{grid-column:1/-1;font-size:15px;min-height:1em}
 .form-status.err{color:#FF9B8A}
 .form-done{display:none;border:1px solid var(--gold);border-radius:var(--radius);padding:32px;background:rgba(217,164,60,.06)}

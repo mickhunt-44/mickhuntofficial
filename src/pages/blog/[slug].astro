@@ -43,8 +43,12 @@ const crumbs = [{ name: 'Home', href: '/' }, { name: 'Articles', href: '/blog' }
         <p style="color:var(--bone);font-weight:800;font-size:19px">Get the weekly leadership note</p>
         <p>One idea you can use this week. No fluff.</p>
         <div style="display:flex;gap:10px;flex-wrap:wrap">
+          <label class="sr-only" for="post-nl-first">First name</label>
+          <input id="post-nl-first" class="nl-name" type="text" name="first_name" required autocomplete="given-name" maxlength="60" placeholder="First name" style="font:inherit;padding:13px 14px;border-radius:6px;border:1px solid rgba(250,250,247,.22);background:rgba(255,255,255,.04);color:#FAFAF7" />
+          <label class="sr-only" for="post-nl-last">Last name</label>
+          <input id="post-nl-last" class="nl-name" type="text" name="last_name" required autocomplete="family-name" maxlength="60" placeholder="Last name" style="font:inherit;padding:13px 14px;border-radius:6px;border:1px solid rgba(250,250,247,.22);background:rgba(255,255,255,.04);color:#FAFAF7" />
           <label class="sr-only" for="post-nl">Email address</label>
-          <input id="post-nl" type="email" name="email" required placeholder="you@company.com" style="flex:1 1 220px;font:inherit;padding:13px 14px;border-radius:6px;border:1px solid rgba(250,250,247,.22);background:rgba(255,255,255,.04);color:#FAFAF7" />
+          <input id="post-nl" type="email" name="email" required autocomplete="email" placeholder="you@company.com" style="flex:1 1 220px;font:inherit;padding:13px 14px;border-radius:6px;border:1px solid rgba(250,250,247,.22);background:rgba(255,255,255,.04);color:#FAFAF7" />
           <input class="hp" tabindex="-1" autocomplete="off" name="website_url" aria-hidden="true" />
           <button class="btn btn-gold" type="submit">Subscribe</button>
         </div>
