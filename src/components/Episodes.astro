@@ -47,7 +47,7 @@ const first = episodes[0];
     let playing = false;
     const poster = $('[data-ep-now]');
     // One voice at a time: when the guest reel starts, the episode player goes back to its picture.
-    document.addEventListener('mh:quiet', () => { if (!playing) return; screen.replaceChildren(poster); playing = false; describe(list.querySelector<HTMLElement>(`a[data-id="${poster.dataset.id}"]`)!, 'Newest episode'); });
+    for (const what of ['mh:quiet', 'mh:trailer']) document.addEventListener(what, () => { if (!playing) return; screen.replaceChildren(poster); playing = false; describe(list.querySelector<HTMLElement>(`a[data-id="${poster.dataset.id}"]`)!, 'Newest episode'); });
 
     // The big picture is missing on a few older videos: fall back to the size every video has.
     const watchImage = (img: HTMLImageElement) => {
@@ -65,7 +65,7 @@ const first = episodes[0];
       list.querySelectorAll('li').forEach((li) => li.classList.toggle('on', li.contains(a)));
     };
     const play = (id: string, title: string) => {
-      document.querySelectorAll('video').forEach((v) => !v.muted && v.pause());
+      document.querySelectorAll('video').forEach((v) => !v.muted && v.pause()); document.dispatchEvent(new Event('mh:episode'));
       const f = document.createElement('iframe');
       f.src = `https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0&playsinline=1`;
       f.title = title; f.allow = 'autoplay; encrypted-media; picture-in-picture; fullscreen'; f.allowFullscreen = true; f.referrerPolicy = 'strict-origin-when-cross-origin';
@@ -110,6 +110,9 @@ const first = episodes[0];
       const io = new IntersectionObserver((en) => { if (en.some((x) => x.isIntersecting)) { io.disconnect(); refresh(); } }, { rootMargin: '1200px' });
       io.observe(box);
     } else refresh();
+    // A tab left open catches up when someone comes back to it.
+    let looked = Date.now();
+    document.addEventListener('visibilitychange', () => { if (!document.hidden && Date.now() - looked > 60000) { looked = Date.now(); refresh(); } });
   }
 </script>
 <style>
