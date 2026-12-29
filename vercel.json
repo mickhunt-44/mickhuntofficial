@@ -4,6 +4,16 @@
   "trailingSlash": false,
   "redirects": [
     {
+      "source": "/api/public/unsubscribe/:id",
+      "destination": "https://hq.mickhuntofficial.com/api/public/unsubscribe/:id",
+      "permanent": false
+    },
+    {
+      "source": "/api/unsubscribe/:email/:signature",
+      "destination": "https://hq.mickhuntofficial.com/api/unsubscribe/:email/:signature",
+      "permanent": false
+    },
+    {
       "source": "/course/:slug/:rest+",
       "destination": "https://hq.mickhuntofficial.com/course/:slug/:rest+",
       "permanent": false
