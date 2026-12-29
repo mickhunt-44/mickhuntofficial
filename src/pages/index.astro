@@ -6,7 +6,7 @@ import Quotes from '../components/Quotes.astro';
 import MickFilm from '../components/MickFilm.astro';
 import MickLetters from '../components/MickLetters.astro';
 import { SPEAKING_QUOTES } from '../data/testimonials.js';
-import { CREDENTIALS, VIDEOS, LINKS, ORGS } from '../lib/site.js';
+import { CREDENTIALS, VIDEOS, LINKS, ORGS, PRINT } from '../lib/site.js';
 import { KEYNOTES } from '../data/content.js';
 import { POSTS, fmtDate } from '../lib/blog.js';
 const latest = POSTS.slice(0, 3);
@@ -39,7 +39,8 @@ const chapters = [
   { id: 'story', n: '05', label: 'The story' },
   { id: 'book', n: '06', label: 'Book + podcast' },
   { id: 'gravity', n: '07', label: 'Gravity Greenville' },
-  { id: 'desk', n: '08', label: 'Latest thinking' },
+  { id: 'print', n: '08', label: 'In print' },
+  { id: 'desk', n: '09', label: 'Latest thinking' },
 ];
 ---
 <Base description="Mick Hunt is a keynote speaker, USA TODAY bestselling author and AI founder. He helps leaders hold the human standard while AI changes the work.">
@@ -302,11 +303,42 @@ const chapters = [
     </div>
   </section>
 
-  <!-- 08 Latest thinking -->
-  <section id="desk" class="ed-ch ed-ch-dark">
+  <!-- 08 In print -->
+  <section id="print" class="ed-ch ed-ch-navy">
     <div class="wrap ed-two">
       <div class="ed-two-head">
         <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>08</p>
+        <h2 class="ed-h rv">In print.</h2>
+        <a class="hm-fortune rv" href={LINKS.fortune} rel="noopener">
+          <span class="hm-post-k">Featured in</span>
+          <b>Fortune</b>
+          <span class="hm-fortune-t">From top insurance salesman to podcast host, and why you need to find your because.</span>
+          <span class="hm-fortune-d">By Preston Fore, September 6, 2025</span>
+          <span class="hm-fortune-go">Read the feature <i aria-hidden="true">→</i></span>
+        </a>
+      </div>
+      <div>
+        <p class="ed-k rv">Written by Mick for Forbes councils</p>
+        <ol class="ed-list hm-print">
+          {PRINT.map((a, i) => (
+            <li class="rv" style={`--d:${i}`}>
+              <a class="ed-list-row" href={a.url} rel="noopener">
+                <span class="ed-list-i">{String(i + 1).padStart(2, '0')}</span>
+                <span class="ed-list-t"><em class="hm-post-k">{a.outlet} · {a.date}</em><strong>{a.title}</strong></span>
+                <span class="ed-list-arrow" aria-hidden="true">→</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 09 Latest thinking -->
+  <section id="desk" class="ed-ch ed-ch-dark">
+    <div class="wrap ed-two">
+      <div class="ed-two-head">
+        <p class="ed-num rv" aria-hidden="true"><span>Chapter</span>09</p>
         <h2 class="ed-h rv">From Mick's <em>desk.</em></h2>
         <a class="link-arrow rv" href="/blog" style="margin-top:20px;display:inline-flex">All articles</a>
       </div>
@@ -490,6 +522,14 @@ const chapters = [
   .hm-grav-video{max-width:320px;width:100%;margin-left:auto;border-radius:18px;overflow:hidden;box-shadow:0 50px 90px -45px rgba(0,0,0,.95)}
   .hm-grav-video :global(.media){border-radius:0}
 
+  .hm-fortune{margin-top:36px;display:flex;flex-direction:column;gap:12px;max-width:460px;padding:30px 32px 28px;border-radius:18px;background:var(--bone);color:var(--midnight);text-decoration:none;transition:transform .35s var(--ease)}
+  .hm-fortune:hover{transform:translateY(-3px)}
+  .hm-fortune .hm-post-k{color:#7a5510!important}
+  .hm-fortune b{font-family:var(--display);font-weight:400;font-size:clamp(64px,6.4vw,96px);line-height:.95;text-transform:uppercase}
+  .hm-fortune-t{font-size:18px;line-height:1.5}
+  .hm-fortune-d{font-size:15px;color:#4a5163}
+  .hm-fortune-go{margin-top:6px;font-weight:800;font-size:16px}
+  .hm-print{margin-top:18px}
   .hm-post-k{font-style:normal;font-size:12px!important;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--gold)!important}
   .ed-close h2{font-size:clamp(46px,6.4vw,96px)}
 

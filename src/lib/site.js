@@ -108,3 +108,12 @@ export const FOOTER = [
     ],
   },
 ];
+
+// Articles Mick wrote. Title, outlet and date as each page shows them (opened December 28, 2026).
+export const PRINT = [
+  { title: 'The Layoff Is Over, So Why Is Everyone Still Doing The Same Work?', outlet: 'Forbes Business Council', date: 'December 17, 2026', url: 'https://www.forbes.com/councils/forbesbusinesscouncil/2026/12/17/the-layoff-is-over-so-why-is-everyone-still-doing-the-same-work/' },
+  { title: 'Are You Still Neglecting This Key Leadership Metric?', outlet: 'Forbes Business Council', date: 'March 3, 2026', url: 'https://www.forbes.com/councils/forbesbusinesscouncil/2026/03/03/are-you-still-neglecting-this-key-leadership-metric/' },
+  { title: 'Why The Emotion Of Leadership Matters Just As Much As Strategy', outlet: 'Forbes Business Council', date: 'June 13, 2025', url: 'https://www.forbes.com/councils/forbesbusinesscouncil/2025/06/13/why-the-emotion-of-leadership-matters-just-as-much-as-strategy/' },
+  { title: 'A Winning Playbook For Leading The Return To Office', outlet: 'Forbes Coaches Council', date: 'March 11, 2025', url: 'https://www.forbes.com/councils/forbescoachescouncil/2025/03/11/a-winning-playbook-for-leading-the-return-to-office/' },
+  { title: 'To Be A Great Leader, First Focus On Being Good', outlet: 'Forbes Business Council', date: 'September 30, 2024', url: 'https://www.forbes.com/councils/forbesbusinesscouncil/2024/09/30/to-be-a-great-leader-first-focus-on-being-good/' },
+];
